@@ -42,19 +42,19 @@ window closes. Newest entries go at the top of each section.
 | 2026-12-07 | Short requests: act with sensible defaults, then report choices and trade-offs; ask only for real choices (installs, accounts, personal data) | — |
 | 2026-12-07 | Mock-ups and placeholders never invent facts (handles, numbers, names) | — |
 | 2026-12-07 | (If the project reports measured numbers) uncertainty to 2 significant digits, value to the same decimal place, e.g. 12.19 ± 0.12 | — |
+| 2026-12-07 | Access to a user's repo from this machine's account (PasiekaFUW) goes through a collaborator invite by default, not a second SSH key | When a push says "not found", ask the user to add PasiekaFUW as collaborator |
 
 **Environment facts (save re-discovering them):**
 
 | Item | Value |
 |---|---|
-| Notes repo | `/Users/grze/Desktop/Repos/Przepisy`, origin `git@github.com:Jedrzejowsk/Przepisy.git`, branch `master`. The local SSH key signs in as **PasiekaFUW**, which cannot see this repo (GitHub says "not found"): push needs a collaborator invite or a second key with a host alias |
+| Notes repo | `/Users/grze/Desktop/Repos/Przepisy`, origin `git@github.com:Jedrzejowsk/Przepisy.git`, branch `master`. The local SSH key signs in as **PasiekaFUW**, added as collaborator (default for user repos); push works, `master` tracks `origin/master` |
 | Env | no special rule |
 | Brain | clone at `/Users/grze/Desktop/Repos/Przepisy/Brain` (gitignored); synced at `1c33bf9` (updated by `/prime` and `/collapse`). Clone via SSH: HTTPS reports "not found" because the repo is private |
 | Recipe book PDF | `cd workplace/ksiazka && python3 md2tex.py && latexmk przepisnik.tex` (TeX Live 2025, LuaLaTeX via `latexmkrc`, A5). Page theme (frame, seigaiha waves, wind swirls) in `ksiazka/design/przepisnik-theme.sty`. Always build with `-interaction=nonstopmode` when scripted: a TeX error otherwise waits for input and hangs. The .tex is generated from `workplace/source/przepisnik.md`: edit the markdown, not the .tex |
 | Efficient batch ingest | Parallel read-only reader subagents grouped by topic return drafts, and the main session writes the pages. That keeps the raw text out of the main context |
 
 **Open items:**
-- Push blocked: give PasiekaFUW access to `Jedrzejowsk/Przepisy` (or set up a second SSH key), then push `master`.
 - Peanut-butter curry: step 4 (tomatoes and coconut milk after the stock, chicken back) was written by analogy; the "by analogy" note was removed from the book in the de-AI pass. Confirm or correct.
 - Overnight marinade: amounts of sesame oil and the powders are not set; decide whether the red chicken curry (own short soy marinade) should use it too.
 - Acknowledgements are worded gender-neutrally; switch to first person if the user wants.
