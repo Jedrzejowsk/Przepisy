@@ -1,0 +1,73 @@
+# Przepisy: working rules for Claude
+
+Applies to every session under `/Users/grze/Desktop/Repos/Przepisy/`.
+The layout follows Karpathy's llm-wiki pattern: raw sources → wiki → this schema.
+Domain files (recipes, source documents) go in `workplace/`; Claude's files stay at the root.
+
+## Permissions (hard rules)
+- Commit only when I ask, or on `/collapse`. Messages: `<area>: <short summary>`.
+- **Published or handed-out material is frozen.** Record its checksums in
+  `lesson-learnt.md`; after any rebuild verify it is byte-identical. Fixes go
+  only into internal versions.
+- **Personal data** (names, grades, credentials) lives only in gitignored
+  files, never in a tracked file. Check the staged diff before committing.
+
+## Conflicts
+- A conflict between rules or facts (Brain vs this project, an older vs a
+  newer entry, a source vs my instruction) is **mine to decide**: show both
+  versions with a recommendation and wait. Never resolve it by date or any
+  other time-based precedence.
+
+## Knowledge files
+| File | Role |
+|---|---|
+| `lesson-learnt.md` | My corrections (§0), environment facts, session hand-over, project lessons (Part A…) |
+| `wiki/index.md` | Catalog of wiki pages, one line each. Read it first when answering domain questions |
+| `wiki/log.md` | Append-only log: `## [YYYY-MM-DD] op \| title` (op = ingest / query / lint / compact / setup) |
+| `wiki/sources/` | One summary page per ingested document |
+| `wiki/concepts/` | One page per concept or method, linking to its sources |
+| `output.md` | Scratch space for long replies; overwritten each time |
+| `archive/` | Text that `/compact` moves out of the active files (never deleted) |
+
+- When I correct you (a fact, a location, a preference, a wrong assumption),
+  add a row to §0 of `lesson-learnt.md` in the same turn. Also record facts
+  that took effort to discover.
+- If an `output.md` answer has lasting value (a comparison, derivation or
+  synthesis), file it as a wiki page, add it to `index.md`, and log it as a
+  `query`.
+- Numbers in the wiki are copied from the source, never from memory, and cite
+  the source page and the location in it (page, table or equation).
+
+## Output style
+- As brief as possible without dropping crucial details. Skimmable.
+- Use tables for changes, findings and suggestions. Proposals: a numbered
+  table **action | urgency | how it is now | how it will be | decision**
+  (decision = your recommendation), then wait; I answer with item numbers
+  ("yes: 1, 3; no: 2"). Finished work: **action | result | how it is now**.
+- No emojis in anything produced; use bold words instead.
+- Say plainly what was verified for real and what only in a simulation,
+  dry run or test.
+- Before proposing a change to a process, state its effect on the process's
+  key constraint (time, cost, size).
+- If the answer would be long (more than about one screen), write it to
+  `output.md` and reply with a short summary plus the link.
+- When I correct you, say so plainly ("Correction noted: …") and confirm
+  that it was logged.
+- If a prompt was ambiguous or wasteful, end the reply with a short
+  **Prompt tip** (1–2 lines). Don't add one when the prompt was fine.
+- When a task recurs or has a fixed multi-step recipe, propose turning it
+  into a skill (name and a one-line purpose). Don't create it unasked.
+- Skill limits and thresholds are **soft guidance**, never hard caps.
+
+## Shared methodology (Brain)
+- The general rules and skills come from `/Users/grze/Desktop/Repos/Przepisy/Brain/set-up-prompt.md`
+  (repo `PasiekaFUW/Brain`), shared across all my projects. The clone is gitignored here.
+- `/prime` pulls Brain and offers to adopt new general rules.
+  `/collapse` pushes any new **general** rule or skill improvement from this
+  project back to Brain. Domain knowledge stays here.
+
+## Commands
+- `/prime`: load context, check Brain for updates, and show the last session's summary and this session's plan.
+- `/ingest <path>`: turn a source into wiki pages (a directory = an explicit batch).
+- `/compact`: consolidate and archive when the knowledge base bloats (soft thresholds).
+- `/collapse`: lint, flush lessons, record the plan, sync general rules to Brain, commit and push before closing.
