@@ -42,7 +42,9 @@ window closes. Newest entries go at the top of each section.
 | 2026-12-07 | Short requests: act with sensible defaults, then report choices and trade-offs; ask only for real choices (installs, accounts, personal data) | — |
 | 2026-12-07 | Mock-ups and placeholders never invent facts (handles, numbers, names) | — |
 | 2026-12-07 | (If the project reports measured numbers) uncertainty to 2 significant digits, value to the same decimal place, e.g. 12.19 ± 0.12 | — |
-| 2026-12-07 | Access to a user's repo from this machine's account (PasiekaFUW) goes through a collaborator invite by default, not a second SSH key | When a push says "not found", ask the user to add PasiekaFUW as collaborator |
+| 2026-12-07 | Access to a user's repo from this machine's account (PasiekaFUW) goes through a collaborator invite by default, not a second SSH key | When a push says "not found", ask the user to add PasiekaFUW as collaborator; Brain: synced |
+| 2026-12-07 | Recipes in progress live in `workplace/idea/<name>.md`; they enter the book only when finished and accepted. Skills `/idea` and `/accept` are project-local | Brain: no |
+| 2026-12-07 | Book recipes are changed through `workplace/rework/<slug>.md` (exact copy, edited while cooking), injected back at status `rework accepted`. Skill `/rework` is project-local | Brain: no |
 
 **Environment facts (save re-discovering them):**
 
@@ -50,7 +52,7 @@ window closes. Newest entries go at the top of each section.
 |---|---|
 | Notes repo | `/Users/grze/Desktop/Repos/Przepisy`, origin `git@github.com:Jedrzejowsk/Przepisy.git`, branch `master`. The local SSH key signs in as **PasiekaFUW**, added as collaborator (default for user repos); push works, `master` tracks `origin/master` |
 | Env | no special rule |
-| Brain | clone at `/Users/grze/Desktop/Repos/Przepisy/Brain` (gitignored); synced at `1c33bf9` (updated by `/prime` and `/collapse`). Clone via SSH: HTTPS reports "not found" because the repo is private |
+| Brain | clone at `/Users/grze/Desktop/Repos/Przepisy/Brain` (gitignored); synced at `ee03ea7` (updated by `/prime` and `/collapse`). Clone via SSH: HTTPS reports "not found" because the repo is private |
 | Recipe book PDF | `cd workplace/ksiazka && python3 md2tex.py && latexmk przepisnik.tex` (TeX Live 2025, LuaLaTeX via `latexmkrc`, A5). Page theme (frame, seigaiha waves, wind swirls) in `ksiazka/design/przepisnik-theme.sty`. Always build with `-interaction=nonstopmode` when scripted: a TeX error otherwise waits for input and hangs. The .tex is generated from `workplace/source/przepisnik.md`: edit the markdown, not the .tex |
 | Efficient batch ingest | Parallel read-only reader subagents grouped by topic return drafts, and the main session writes the pages. That keeps the raw text out of the main context |
 
@@ -58,15 +60,18 @@ window closes. Newest entries go at the top of each section.
 - Peanut-butter curry: step 4 (tomatoes and coconut milk after the stock, chicken back) was written by analogy; the "by analogy" note was removed from the book in the de-AI pass. Confirm or correct.
 - Overnight marinade: amounts of sesame oil and the powders are not set; decide whether the red chicken curry (own short soy marinade) should use it too.
 - Acknowledgements are worded gender-neutrally; switch to first person if the user wants.
+- Idea `szakszuka.md`: first attempt pending (cumin amount, time under the lid, mascarpone amount, honey). Book gets a new chapter **Śniadania** for it at /accept.
+- Idea `tost-mascarpone-miod.md`: not cooked yet; base (toast vs options 1–7) open.
+- Skills `/idea`, `/accept`, `/rework` exist but `/accept` and `/rework` have not had a real run yet.
 
 **Last session (2026-12-07):**
-- Workspace set up; the Apple Notes recipe list was turned into an edited recipe book (markdown as the single source), with gaps filled from the user's answers.
-- The book was made to read as written by a person: AI phrasing removed, acknowledgements added, author named.
-- A LaTeX build produces an A5 PDF with a Susanoo-inspired theme (frame, seigaiha waves, wind spirals).
-- The user's overnight soy marinade became a base recipe used by the wok dishes.
+- Repo push fixed by a collaborator invite, now the default (also synced to Brain).
+- New pipeline for growing the book: `idea/` for new dishes, `rework/` for changing existing recipes while cooking, both entering the book only when accepted; skills kept local.
+- First ideas started: mascarpone with honey and heat (from a pizza), and the user's own shakshuka with mascarpone as a modifier.
 
 **Plan for next session (set by user 2026-12-07):**
-none
+1. Log shakshuka attempt 1.
+2. Add shakshuka into the recipe book.
 
 ---
 

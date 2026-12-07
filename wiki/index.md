@@ -5,6 +5,8 @@ A personal collection of cooking recipes, techniques and ingredients.
 One line per page: `[title](path)` — summary · sources · last updated.
 Claude reads this first when answering domain questions.
 The recipe book itself: `workplace/source/przepisnik.md`; PDF built in `workplace/ksiazka/` (`md2tex.py` → `przepisnik.tex` → `przepisnik.pdf`; theme in `design/`).
+Recipes in progress: `workplace/idea/` (one file each; into the book only when accepted).
+Book recipes being reworked: `workplace/rework/` (back into the book at status `rework accepted`).
 
 ## Sources (1)
 - [Apple Notes recipe list](sources/Own-notes_apple-notes-recipes.md) — ~40 tested recipes, edited into the book · `workplace/source/source.md` · 2026-12-07

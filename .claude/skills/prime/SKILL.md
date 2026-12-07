@@ -24,6 +24,8 @@ Load context for work in `/Users/grze/Desktop/Repos/Przepisy/` with as few token
    both and let the user decide; never pick one by date. After adopting or
    declining, update the synced hash.
    If the pull fails, say so in one line and carry on.
+4b. **Reworks:** `grep -l "status: rework accepted" workplace/rework/*.md`. If any, add a line
+   "Rework accepted: <files>; inject now?" to the reply (`/rework` skill, part C).
 5. Do **not** list, grep or read code trees, git logs, wiki pages or other
    files. Open them only when a task needs them.
 6. Reply in about 8 lines or fewer, in this shape:

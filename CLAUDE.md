@@ -27,6 +27,8 @@ Domain files (recipes, source documents) go in `workplace/`; Claude's files stay
 | `wiki/sources/` | One summary page per ingested document |
 | `wiki/concepts/` | One page per concept or method, linking to its sources |
 | `output.md` | Scratch space for long replies; overwritten each time |
+| `workplace/idea/` | One `<name>.md` per recipe in progress: origin, baseline, attempts log, open questions. Moves into the book only when finished and I accept it |
+| `workplace/rework/` | Exact copy of a book recipe (`/rework <name>`), changed while cooking; injected back into the book when its status is `rework accepted` |
 | `archive/` | Text that `/compact` moves out of the active files (never deleted) |
 
 - When I correct you (a fact, a location, a preference, a wrong assumption),

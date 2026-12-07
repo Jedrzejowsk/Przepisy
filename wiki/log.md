@@ -28,3 +28,14 @@ Page number in white disc on wave band; swirl tails removed; title page: full pa
 New base recipe "Marynata nocna do mięsa"; 5 wok recipes point to it; pork tenderloin in talarki; title page without corner spirals.
 
 ## [2026-12-07] lint | recipe count 40→41 on source page; notes-repo origin row updated; no orphans, no contradictions
+
+## [2026-12-07] query | idea: tost z mascarpone i miodem
+New folder workplace/idea/ for recipes in progress; first file tost-mascarpone-miod.md (untested baseline).
+
+## [2026-12-07] setup | rework/ folder and /rework skill
+Book recipes copied exactly into workplace/rework/, changed while cooking, injected back at status "rework accepted".
+
+## [2026-12-07] query | idea: Szakszuka
+Spun off from tost-mascarpone-miod option 8; mascarpone as a modifier at the bottom; toast idea kept.
+
+## [2026-12-07] lint | idea/ and rework/ pipeline added to index; no orphans, no contradictions
