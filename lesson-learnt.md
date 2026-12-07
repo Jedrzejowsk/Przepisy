@@ -8,6 +8,11 @@ window closes. Newest entries go at the top of each section.
 
 | Date | Correction / knowledge | Apply as |
 |---|---|---|
+| 2026-12-07 | A document built from my sources contains only what the sources say: no added information, intros or filler | Book: `md2tex.py` adds layout only; Brain: synced |
+| 2026-12-07 | Generated files are never edited by hand: change the source (markdown) or the generator, then rebuild | `przepisnik.tex` is generated; Brain: synced |
+| 2026-12-07 | Scripted builds run non-interactively (`-interaction=nonstopmode`); otherwise a TeX error waits for input and the build hangs | Environment table → Recipe book PDF; Brain: synced |
+| 2026-12-07 | Design changes are judged on rendered pages; check mechanically for near-empty spill-over pages after each layout change | Book build |
+| 2026-12-07 | Recipe book must read as written by a person: no mention of AI except the acknowledgements page (ChatGPT, Claude, forums; everything cooked; the user cooks by eye and keeps checking, so amounts vary); no marketing adjectives, "fancy/pro/supreme" labels, editor or second-person notes, em dashes | Edit `workplace/source/przepisnik.md`, then rebuild; Brain: synced |
 | 2026-12-07 | Project skills load only when Claude Code is started in `/Users/grze/Desktop/Repos/Przepisy`; elsewhere run them by reading their SKILL.md | — |
 | 2026-12-07 | Claude files (CLAUDE.md, lessons, wiki, skills) at the repo root; domain files in a subfolder; no symlink/stub workarounds | Set-up Step 2 |
 | 2026-12-07 | Session hand-over: `/collapse` writes a concept-level "Last session" summary and **asks me** for the next session's plan; `/prime` shows both, with details only on request | The blocks at the end of §0 |
@@ -42,22 +47,59 @@ window closes. Newest entries go at the top of each section.
 
 | Item | Value |
 |---|---|
-| Notes repo | `/Users/grze/Desktop/Repos/Przepisy`, origin none (local only) |
+| Notes repo | `/Users/grze/Desktop/Repos/Przepisy`, origin `git@github.com:Jedrzejowsk/Przepisy.git`, branch `master`. The local SSH key signs in as **PasiekaFUW**, which cannot see this repo (GitHub says "not found"): push needs a collaborator invite or a second key with a host alias |
 | Env | no special rule |
-| Brain | clone at `/Users/grze/Desktop/Repos/Przepisy/Brain` (gitignored); synced at `271a29a` (updated by `/prime` and `/collapse`). Clone via SSH: HTTPS reports "not found" because the repo is private |
+| Brain | clone at `/Users/grze/Desktop/Repos/Przepisy/Brain` (gitignored); synced at `1c33bf9` (updated by `/prime` and `/collapse`). Clone via SSH: HTTPS reports "not found" because the repo is private |
+| Recipe book PDF | `cd workplace/ksiazka && python3 md2tex.py && latexmk przepisnik.tex` (TeX Live 2025, LuaLaTeX via `latexmkrc`, A5). Page theme (frame, seigaiha waves, wind swirls) in `ksiazka/design/przepisnik-theme.sty`. Always build with `-interaction=nonstopmode` when scripted: a TeX error otherwise waits for input and hangs. The .tex is generated from `workplace/source/przepisnik.md`: edit the markdown, not the .tex |
 | Efficient batch ingest | Parallel read-only reader subagents grouped by topic return drafts, and the main session writes the pages. That keeps the raw text out of the main context |
 
 **Open items:**
-_(none yet)_
+- Push blocked: give PasiekaFUW access to `Jedrzejowsk/Przepisy` (or set up a second SSH key), then push `master`.
+- Peanut-butter curry: step 4 (tomatoes and coconut milk after the stock, chicken back) was written by analogy; the "by analogy" note was removed from the book in the de-AI pass. Confirm or correct.
+- Overnight marinade: amounts of sesame oil and the powders are not set; decide whether the red chicken curry (own short soy marinade) should use it too.
+- Acknowledgements are worded gender-neutrally; switch to first person if the user wants.
 
 **Last session (2026-12-07):**
-- Workspace set up from the set-up prompt.
+- Workspace set up; the Apple Notes recipe list was turned into an edited recipe book (markdown as the single source), with gaps filled from the user's answers.
+- The book was made to read as written by a person: AI phrasing removed, acknowledgements added, author named.
+- A LaTeX build produces an A5 PDF with a Susanoo-inspired theme (frame, seigaiha waves, wind spirals).
+- The user's overnight soy marinade became a base recipe used by the wok dishes.
 
-**Plan for next session (set by user):**
-_(not set)_
+**Plan for next session (set by user 2026-12-07):**
+none
 
 ---
 
 # Part A: Recipes
 
-_(Decisions, status and open issues about the recipe collection.)_
+**Book:** `workplace/source/przepisnik.md`, edited from `workplace/source/source.md` (raw Apple Notes export, never modified). Pre-decision version: `archive/przepisnik-2026-12-07-v1.md`.
+
+**Decisions on the source's gaps (2026-12-07, U1–U17):**
+
+| # | Recipe | Decision |
+|---|---|---|
+| U1 | Peanut-butter curry | Method like the other curries: meat fried and removed, vegetables, stock, then peanut butter right after (easier: pre-mix it with the stock). Step 4 order is by analogy |
+| U2 | Rabbit broth | Method like other stocks; kombu only at the very end, heat off. User: rabbit is a bad base |
+| U3 | 16-portion stir-fry | Stock split ~700 ml sauce / ~300 ml tofu cream (depends on blending, blender size). Batches = as much as fits without meat stacking; no fixed ⅓. Rice: link to rice with cloves |
+| U4 | Noodle stir-fry | The 250–300 ml stock is one amount, not two |
+| U5 | Honey-gochujang | Emphasise balancing seasoning by tasting |
+| U6 | Korean stir-fry | Stock added to the list, amount not set |
+| U7 | Fish & tofu | Oyster sauce added to the sauce step |
+| U8 | Red chicken curry | "cukier palmowy" removed |
+| U9 | Chili paste | "pasta chili z czosnkiem" = "ostra pasta paprykowa": same paste |
+| U10 | Dorada stock | Shiitake and kaffir for the last 5–10 min |
+| U11 | Rice | Vinegar after cooking, at the end; amount unknown, add and taste (too sour easily) |
+| U12 | Chicken-thigh broth | "All at once" variant discarded |
+| U13 | Beef stocks | Keep both; shank (longer) is better but more time-consuming |
+| U14 | Overnight marinade | Belongs to beef shank |
+| U15 | Matcha–yuzu cake | Only the big version was actually made |
+| U16 | Pike-perch curry | "Bulion z sandacza i kurczaka" = a mix of two stocks |
+| U17 | Hokkaido stir-fry | Chickpeas added at the end, with pak choi |
+
+**User's cooking method (2026-12-07):** meat for the wok is cut into strips and marinated overnight in ~100 ml soy sauce per 1.2 kg, with sesame oil, garlic powder, ginger powder, optionally lemongrass powder and fish sauce, water to cover; potato starch is mixed in the next morning before frying. Book: base recipe "Marynata nocna do mięsa", used by the 16-portion stir-fry, noodle stir-fry, honey-gochujang, hokkaido and duck (soy scaled per kg; each recipe keeps its own starch amount). Gochujang marinades (Korean stir-fry, dak galbi), fish and the pork-in-peanut-sauce marinade were left as they were. Pork tenderloin is cut into talarki.
+
+# Part B: Book build and design
+
+- Layout: `md2tex.py` reads `workplace/source/przepisnik.md` and writes the `.tex`; per recipe, "**Label:** text" lines before the first step go into a tinted ingredients box, later ones become notes; each recipe starts on a new page.
+- Theme decisions (user, 2026-12-07): Susanoo motif; seigaiha band at the bottom; page number in a white disc on the band; spirals in the top corners without tails; title page: pale waves over the whole page, white title panel, plain corners; running head = chapter name centred between accent rules (the left-aligned grey head looked accidental).
+- LaTeX pitfalls met: `\setlength` with arithmetic needs `\dimexpr` (calc not loaded); conditionals inside TikZ/pgfmath in the shipout hook broke when a page ended mid-list ("Extra \else"): choose pieces before drawing; longtable `\endhead` repeated a stray header above a recipe title, so headers are not repeated.

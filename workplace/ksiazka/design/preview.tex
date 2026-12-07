@@ -1,0 +1,15 @@
+% Standalone preview of the page theme: one normal page and one title page.
+% Build from this folder:  lualatex preview.tex
+\documentclass[11pt]{article}
+\usepackage[a5paper,top=18mm,bottom=24mm,left=16mm,right=16mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Pagella}
+\usepackage{przepisnik-theme}
+\pagestyle{empty}
+\begin{document}
+\themebigwaves
+\vspace*{0.25\textheight}
+\begin{center}{\fontsize{36}{42}\selectfont\bfseries\color{accent} Przepiśnik\par}\end{center}
+\newpage
+{\Large\bfseries\color{accent} Tytuł przepisu\par}
+\end{document}

@@ -1,0 +1,3 @@
+# Build settings for the book: LuaLaTeX, and the theme package from design/.
+$pdf_mode = 4;   # lualatex
+ensure_path('TEXINPUTS', './design//');
