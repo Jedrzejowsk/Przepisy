@@ -26,7 +26,7 @@ Domain files (recipes, source documents) go in `workplace/`; Claude's files stay
 | `wiki/log.md` | Append-only log: `## [YYYY-MM-DD] op \| title` (op = ingest / query / lint / compact / setup) |
 | `wiki/sources/` | One summary page per ingested document |
 | `wiki/concepts/` | One page per concept or method, linking to its sources |
-| `output.md` | Scratch space for long replies; overwritten each time |
+| `output.md` | Answers file: every answer goes here by default, **newest on top** (never overwrite); cleared by `/collapse` |
 | `workplace/idea/` | One `<name>.md` per recipe in progress: origin, baseline, attempts log, open questions. Moves into the book only when finished and I accept it |
 | `workplace/rework/` | Exact copy of a book recipe (`/rework <name>`), changed while cooking; injected back into the book when its status is `rework accepted` |
 | `archive/` | Text that `/compact` moves out of the active files (never deleted) |
@@ -51,8 +51,11 @@ Domain files (recipes, source documents) go in `workplace/`; Claude's files stay
   dry run or test.
 - Before proposing a change to a process, state its effect on the process's
   key constraint (time, cost, size).
-- If the answer would be long (more than about one screen), write it to
-  `output.md` and reply with a short summary plus the link.
+- **Answers go to `output.md`, not to chat**, unless I ask for the answer in
+  chat. Write each new answer at the **top** of the file (newest first, under a
+  `## <YYYY-MM-DD HH:MM> <topic>` heading, time from `date`, so updates are
+  visible); never overwrite older answers. The chat reply
+  only says the answer is in `output.md`, plus any question I must answer.
 - When I correct you, say so plainly ("Correction noted: …") and confirm
   that it was logged.
 - If a prompt was ambiguous or wasteful, end the reply with a short
@@ -72,4 +75,4 @@ Domain files (recipes, source documents) go in `workplace/`; Claude's files stay
 - `/prime`: load context, check Brain for updates, and show the last session's summary and this session's plan.
 - `/ingest <path>`: turn a source into wiki pages (a directory = an explicit batch).
 - `/compact`: consolidate and archive when the knowledge base bloats (soft thresholds).
-- `/collapse`: lint, flush lessons, record the plan, sync general rules to Brain, commit and push before closing.
+- `/collapse`: lint, flush lessons, record the plan, sync general rules to Brain, commit and push, then clear `output.md`.

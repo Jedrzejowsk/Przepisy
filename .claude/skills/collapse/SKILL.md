@@ -1,6 +1,6 @@
 ---
 name: collapse
-description: Prepare to close the session. Lint the knowledge base, write every unrecorded correction and lesson into lesson-learnt.md, summarise the session, ask the user for the next session's plan, commit and push the notes repo, and sync general rules to Brain. Use when the user types /collapse.
+description: Prepare to close the session. Lint the knowledge base, write every unrecorded correction and lesson into lesson-learnt.md, summarise the session, ask the user for the next session's plan, commit and push the notes repo, and sync general rules to Brain, then clear output.md. Use when the user types /collapse.
 disable-model-invocation: true
 ---
 
@@ -53,9 +53,10 @@ Do this before step 2 so that the summary and plan are committed.
 
 ## 2. Commit and push the notes repo
 ```bash
-cd /Users/grze/Desktop/Repos/Przepisy && git add -A . && git commit -m "<area>: <short summary>" && git push
+cd /Users/grze/Desktop/Repos/Przepisy && git add -A . && git commit -m "<area>: <short summary>"
 ```
-- No remote is set yet: skip `git push` until `git remote -v` shows one.
+- Push (`git push`) only if a remote is configured; with no remote, commit
+  and skip the push.
 - `git add -A .` stages only the workspace (it may be a subfolder of a
   larger repo). Check `git status --short --ignored .` for new files an
   allow-list `.gitignore` would silently drop.
@@ -81,6 +82,14 @@ are committed too.
    proposed again), update the "Brain synced at" hash, and commit and push
    the notes repo again.
 
+## 2c. Clear `output.md`
+Only after steps 1 and 2b. Go through every entry in `output.md` and make sure
+its lasting knowledge is forwarded: corrections and project facts to
+`lesson-learnt.md`, syntheses to the wiki (logged as `query`), general rules
+to Brain (step 2b, accepted or declined). Then empty the file and commit
+(`<area>: clear output.md`). If anything could not be forwarded, keep that
+entry and list it in the report.
+
 ## 3. Report
 Reply with a table of the lessons added, the recorded plan, the notes commit
-hash and push status, and the Brain sync. Keep it under 10 lines.
+hash and push status, the Brain sync, the `output.md` clearing. Keep it under 10 lines.

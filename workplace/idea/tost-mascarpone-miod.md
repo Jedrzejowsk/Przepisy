@@ -29,7 +29,7 @@ Rdzeń połączenia z pizzy: **ostre mięso + słodki miód + zimne, kremowe mas
 | 5 | Wersja koreańska | Kleksy mascarpone, a zamiast samego miodu miód z gochujang (połączenie znane z przepisów z woka) | inny smak ostrości | mały |
 | 6 | Makaron | Mascarpone roztopione w sosie z ostrym salami i chili jako kremowe zakończenie; miód kroplą na koniec, ostrożnie | daleko – mascarpone traci kontrast „zimne na gorącym” | średni |
 | 7 | Dip | Mascarpone + miód + płatki chili; do brzegów pizzy, grissini, grzanek | składniki te same, forma inna | minimalny |
-| 8 | Szakszuka | Pikantny sos pomidorowy z jajkami; po zdjęciu z ognia kleksy mascarpone, opcj. kropla miodu z chili; pieczywo do maczania; **osobny pomysł:** `szakszuka.md` | inny smak ostrości, ten sam kontrast | średni |
+| 8 | Szakszuka | Pikantny sos pomidorowy z jajkami; po zdjęciu z ognia kleksy mascarpone, opcj. kropla miodu z chili; pieczywo do maczania; **osobny pomysł:** `archive/idea/szakszuka.md` (w książce od 2026-12-08) | inny smak ostrości, ten sam kontrast | średni |
 
 - **Kontrast temperatur:** w opcjach 1–5 mascarpone dodawać po pieczeniu, na zimno – tak jak na pizzy.
 - **Ostrość:** domowa pasta chili z czosnkiem wmieszana w miód działa w każdej opcji.

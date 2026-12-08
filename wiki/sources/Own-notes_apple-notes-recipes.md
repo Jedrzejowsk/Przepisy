@@ -18,7 +18,7 @@ formatting, emojis, repeated blocks, no ordering. Edited form: `workplace/source
 
 | Quantity | Value | Where |
 |---|---|---|
-| Recipes (sections) in the book | 41 (incl. overnight marinade added 2026-12-07) | `przepisnik.md` `##` headings |
+| Recipes (sections) in the book | 42 (incl. overnight marinade added 2026-12-07; szakszuka accepted from `workplace/idea/` 2026-12-08) | `przepisnik.md` `##` headings |
 | Mains by protein | chicken 15, turkey 2, beef 3, pork 1, pork-or-beef 1, duck 1, fish 3 | counted from the book |
 | Typical batch | 6 portions; also 8, 6–8, up to 16 | recipe headers |
 | Gaps / inconsistencies | 17, all decided by the user 2026-12-07 | `lesson-learnt.md` Part A |

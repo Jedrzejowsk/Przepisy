@@ -39,3 +39,8 @@ Book recipes copied exactly into workplace/rework/, changed while cooking, injec
 Spun off from tost-mascarpone-miod option 8; mascarpone as a modifier at the bottom; toast idea kept.
 
 ## [2026-12-07] lint | idea/ and rework/ pipeline added to index; no orphans, no contradictions
+## [2026-12-08] query | idea: Szakszuka – próba 1
+## [2026-12-08] query | idea: Szakszuka – próba 1, wynik i przygotowanie
+## [2026-12-08] query | idea: Szakszuka – próba 1 jako wersja wyjściowa
+## [2026-12-08] ingest | accepted: Szakszuka z mascarpone i miodem (new chapter 2 Śniadania; chapters 2–8 → 3–9)
+## [2026-12-08] lint | no orphans, no duplicate §0 rows, no stale chapter refs; source index line refreshed

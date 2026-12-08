@@ -15,9 +15,12 @@ Load context for work in `/Users/grze/Desktop/Repos/Przepisy/` with as few token
      other parts later, only when a task needs them.
 3. Read `wiki/index.md` and the last 5 entries of `wiki/log.md`
    (`grep "^## \[" wiki/log.md | tail -5`).
-4. **Brain check:** `git -C /Users/grze/Desktop/Repos/Przepisy/Brain pull -q`, then
-   `git -C /Users/grze/Desktop/Repos/Przepisy/Brain log --oneline <synced-hash>..HEAD` (the hash is in the
-   §0 environment table). If there are new commits, read only their diff to
+4. **Brain check:** if `/Users/grze/Desktop/Repos/Przepisy/Brain` is missing, clone
+   `git@github.com:PasiekaFUW/Brain.git` there. Then `git -C /Users/grze/Desktop/Repos/Przepisy/Brain fetch -q`
+   and `git -C /Users/grze/Desktop/Repos/Przepisy/Brain pull -q`, and compare
+   `git -C /Users/grze/Desktop/Repos/Przepisy/Brain log --oneline <synced-hash>..origin/HEAD` (the hash is in the
+   §0 environment table); always report whether Brain was updated since the
+   last sync, even when nothing changed. If there are new commits, read only their diff to
    `set-up-prompt.md`, then list the new general rules or skill changes and
    offer to adopt them into this project (its `CLAUDE.md`, §0 and
    `.claude/skills/`). If a new rule conflicts with a project rule, show

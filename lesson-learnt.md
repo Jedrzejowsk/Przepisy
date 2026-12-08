@@ -8,6 +8,10 @@ window closes. Newest entries go at the top of each section.
 
 | Date | Correction / knowledge | Apply as |
 |---|---|---|
+| 2026-12-08 | Book chapter order: bases (stocks, pastes, marinades) → breakfast → dinner chapters → desserts → other (methods, e.g. fish) | New chapters placed accordingly; Brain: no |
+| 2026-12-08 | Answers go to the top of `output.md` (newest first, never overwritten, headings `## YYYY-MM-DD HH:MM <topic>`), not to chat, unless I ask for chat; chat only points there. `/collapse` clears it after its knowledge reaches lessons, wiki and Brain | `CLAUDE.md` → Output style; `/collapse` step 2c; Brain: synced |
+| 2026-12-08 | When I edit generated output and call it the new standard, update the generator until it reproduces my version byte for byte, checked by comparing the output | `md2tex.py`; Brain: synced |
+| 2026-12-08 | Before adding downloaded files, compare checksums with existing copies; copy with `cp -n` | Brain: synced |
 | 2026-12-07 | A document built from my sources contains only what the sources say: no added information, intros or filler | Book: `md2tex.py` adds layout only; Brain: synced |
 | 2026-12-07 | Generated files are never edited by hand: change the source (markdown) or the generator, then rebuild | `przepisnik.tex` is generated; Brain: synced |
 | 2026-12-07 | Scripted builds run non-interactively (`-interaction=nonstopmode`); otherwise a TeX error waits for input and the build hangs | Environment table → Recipe book PDF; Brain: synced |
@@ -22,7 +26,7 @@ window closes. Newest entries go at the top of each section.
 | 2026-12-07 | When a skill handles one source per run, a directory argument is an explicit batch | — |
 | 2026-12-07 | Back up skills under git when they're created (project-local `.claude/skills/`) | — |
 | 2026-12-07 | Notes and meta files live outside code repos; ask before writing in protected repos; raw sources are forbidden | `CLAUDE.md` → Permissions |
-| 2026-12-07 | Output style: brief, tables, long output goes to `output.md`, "Correction noted", prompt tips, propose skills for recurring tasks | `CLAUDE.md` → Output style |
+| 2026-12-07 | Output style: brief, tables, answers go to `output.md` (not chat), "Correction noted", prompt tips, propose skills for recurring tasks | `CLAUDE.md` → Output style |
 | 2026-12-07 | Conflicts (Brain vs project, old vs new entry) are mine to decide; never resolve by date | `CLAUDE.md` → Conflicts |
 | 2026-12-07 | Proposals as a numbered table (action \| urgency \| now \| will be \| decision + recommendation), answered with item numbers; finished work as a table | `CLAUDE.md` → Output style |
 | 2026-12-07 | No emojis in produced material; bold words instead | — |
@@ -52,28 +56,31 @@ window closes. Newest entries go at the top of each section.
 |---|---|
 | Notes repo | `/Users/grze/Desktop/Repos/Przepisy`, origin `git@github.com:Jedrzejowsk/Przepisy.git`, branch `master`. The local SSH key signs in as **PasiekaFUW**, added as collaborator (default for user repos); push works, `master` tracks `origin/master` |
 | Env | no special rule |
-| Brain | clone at `/Users/grze/Desktop/Repos/Przepisy/Brain` (gitignored); synced at `ee03ea7` (updated by `/prime` and `/collapse`). Clone via SSH: HTTPS reports "not found" because the repo is private |
+| Brain | clone at `/Users/grze/Desktop/Repos/Przepisy/Brain` (gitignored); synced at `719a102` (updated by `/prime` and `/collapse`). Clone via SSH: HTTPS reports "not found" because the repo is private |
 | Recipe book PDF | `cd workplace/ksiazka && python3 md2tex.py && latexmk przepisnik.tex` (TeX Live 2025, LuaLaTeX via `latexmkrc`, A5). Page theme (frame, seigaiha waves, wind swirls) in `ksiazka/design/przepisnik-theme.sty`. Always build with `-interaction=nonstopmode` when scripted: a TeX error otherwise waits for input and hangs. The .tex is generated from `workplace/source/przepisnik.md`: edit the markdown, not the .tex |
 | Efficient batch ingest | Parallel read-only reader subagents grouped by topic return drafts, and the main session writes the pages. That keeps the raw text out of the main context |
 
 **Open items:**
 - Peanut-butter curry: step 4 (tomatoes and coconut milk after the stock, chicken back) was written by analogy; the "by analogy" note was removed from the book in the de-AI pass. Confirm or correct.
 - Overnight marinade: amounts of sesame oil and the powders are not set; decide whether the red chicken curry (own short soy marinade) should use it too.
-- Acknowledgements are worded gender-neutrally; switch to first person if the user wants.
-- Idea `szakszuka.md`: first attempt pending (cumin amount, time under the lid, mascarpone amount, honey). Book gets a new chapter **Śniadania** for it at /accept.
+- Szakszuka (in the book since 2026-12-08): turmeric amount and minutes under the lid not given; honey with or without chili untested.
+- Skill `/accept`: chapter renumbering is not in its steps; add "renumber only `# N.` headings, TOC lines and `#N-…` anchors" if it recurs.
 - Idea `tost-mascarpone-miod.md`: not cooked yet; base (toast vs options 1–7) open.
-- Skills `/idea`, `/accept`, `/rework` exist but `/accept` and `/rework` have not had a real run yet.
+- Skill `/rework` has not had a real run yet (`/idea` and `/accept` ran on szakszuka 2026-12-08).
 
-**Last session (2026-12-07):**
-- Repo push fixed by a collaborator invite, now the default (also synced to Brain).
-- New pipeline for growing the book: `idea/` for new dishes, `rework/` for changing existing recipes while cooking, both entering the book only when accepted; skills kept local.
-- First ideas started: mascarpone with honey and heat (from a pizza), and the user's own shakshuka with mascarpone as a modifier.
+**Last session (2026-12-08):**
+- Adopted the newer shared rules from Brain (answers file newest-on-top, generator follows user edits, checksums for downloads, skill updates); kept the book's acknowledgements as they are.
+- First full run of the idea pipeline: shakshuka logged, made the baseline, and accepted into the book.
+- Book got a breakfast chapter and a fixed chapter order (bases, breakfast, dinners, desserts, other).
 
-**Plan for next session (set by user 2026-12-07):**
-1. Log shakshuka attempt 1.
-2. Add shakshuka into the recipe book.
+**Plan for next session (set by user 2026-12-08):**
+1. Cook mascarpone toast.
 
 ---
+
+**Brain rules declined (2026-12-08, do not propose again):**
+- "Claude never writes an AI acknowledgment": the book's existing acknowledgements page stays as it is (user's decision).
+- Heavy-job RAM/temperature checks, GUI sample files and minimal GUI steps, virtualenv/kernelspec paths after moves, symbolic checks of source formulas: not relevant to this repo.
 
 # Part A: Recipes
 
@@ -107,4 +114,5 @@ window closes. Newest entries go at the top of each section.
 
 - Layout: `md2tex.py` reads `workplace/source/przepisnik.md` and writes the `.tex`; per recipe, "**Label:** text" lines before the first step go into a tinted ingredients box, later ones become notes; each recipe starts on a new page.
 - Theme decisions (user, 2026-12-07): Susanoo motif; seigaiha band at the bottom; page number in a white disc on the band; spirals in the top corners without tails; title page: pale waves over the whole page, white title panel, plain corners; running head = chapter name centred between accent rules (the left-aligned grey head looked accidental).
+- Renumbering chapters: a regex on `^N\. \*\*` also matches recipe steps with a bold lead word; restrict it to the TOC block (before the first `---`) and to `# N.` headings, then diff against the backup (2026-12-08).
 - LaTeX pitfalls met: `\setlength` with arithmetic needs `\dimexpr` (calc not loaded); conditionals inside TikZ/pgfmath in the shipout hook broke when a page ended mid-list ("Extra \else"): choose pieces before drawing; longtable `\endhead` repeated a stray header above a recipe title, so headers are not repeated.

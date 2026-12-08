@@ -9,7 +9,7 @@ Recipes in progress: `workplace/idea/` (one file each; into the book only when a
 Book recipes being reworked: `workplace/rework/` (back into the book at status `rework accepted`).
 
 ## Sources (1)
-- [Apple Notes recipe list](sources/Own-notes_apple-notes-recipes.md) — ~40 tested recipes, edited into the book · `workplace/source/source.md` · 2026-12-07
+- [Apple Notes recipe list](sources/Own-notes_apple-notes-recipes.md) — ~40 tested recipes, edited into the book (42 with accepted ideas) · `workplace/source/source.md` · 2026-12-08
 
 ## Concepts (5)
 - [Cooking profile](concepts/cooking-profile.md) — how the user cooks: batch, protein, Asian-leaning, home stock · 1 source · 2026-12-07

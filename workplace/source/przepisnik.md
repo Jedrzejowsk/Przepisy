@@ -13,13 +13,14 @@ Gotuję raczej „na oko” i cały czas sprawdzam, co wychodzi: próbuję, popr
 ## Spis treści
 
 1. **Bazy:** [Paitan](#wywar-mętny-paitan-z-kurczaka) · [Rosół z resztek udek](#rosół-z-resztek-udek-kurczaka) · [Bulion z kaczki](#bulion-z-kaczki) · [Rosół z królika](#rosół-z-królika-z-kombu) · [Bulion wołowy](#bulion-wołowy-z-goleni) · [Wywar z pręgi](#wywar-wołowy-esencjonalny-z-pręgi) · [Stock z dorady](#stock-rybny-z-dorady-i-shiitake) · [Pasta chili](#pasta-chili-z-czosnkiem) · [Marynata nocna](#marynata-nocna-do-mięsa)
-2. **Wok:** [Stir-fry 16 porcji z kremem tofu](#chiński-stir-fry-z-kremem-tofu--16-porcji) · [Stir-fry z makaronem](#chiński-stir-fry-z-makaronem-i-sosem-z-fasoli-sojowej) · [Ryba i tofu](#stir-fry-z-rybą-i-tofu-w-sosie-czosnkowo-imbirowym) · [Dorada, tofu, edamame](#stir-fry-z-doradą-tofu-i-edamame) · [Hokkaido i batat](#stir-fry-z-kurczakiem-tofu-dynią-hokkaido-i-batatem) · [Honey-gochujang](#honey-gochujang-chicken-z-ciecierzycą-i-winem) · [Korean gochujang stir-fry](#korean-gochujang-stir-fry) · [Dak galbi](#dak-galbi) · [Wołowina gochujang](#wołowina-w-sosie-gochujang-z-miodem-i-sezamem) · [Tajski kurczak z bazylią](#tajski-kurczak-z-bazylią) · [Kaczka mango](#kaczka-w-ostrym-sosie-mango-paprykowym) · [Wieprzowina orzechowa](#wieprzowina-w-sosie-orzechowym)
-3. **Curry:** [Z masłem orzechowym](#curry-z-masłem-orzechowym-i-kurczakiem) · [Czerwone z kurczakiem](#czerwone-curry-z-kurczakiem-bakłażanem-i-cukinią) · [Czerwone z sandaczem](#czerwone-curry-z-sandaczem-bakłażanem-i-cukinią) · [Tikka masala](#tikka-masala)
-4. **Ramen:** [Doenjang ramen](#doenjang-ramen-z-kurczakiem-i-shimeji) · [Tajski ramen](#tajski-ramen-z-kurczakiem)
-5. **Gulasze i dania duszone:** [Gulasz meksykański](#gulasz-meksykański) · [Chili verde](#pulled-chicken-chili-verde) · [Ragu z indykiem](#włoski-gulasz-z-indykiem-i-fasolą) · [Goleń w sosie grzybowym](#goleń-wołowa-w-sosie-grzybowym) · [Kurczak cytrynowo-oliwkowy](#kurczak-w-sosie-cytrynowo-oliwkowym-z-kaparami) · [Kurczak musztardowo-cytrynowy](#kurczak-w-sosie-musztardowo-cytrynowym) · [Indyk romesco](#indyk-w-sosie-romesco) · [Kurczak w sosie grzybowym](#kurczak-w-sosie-grzybowym-z-puree-i-sałatką)
-6. **Dodatki:** [Ryż z goździkami](#ryż-z-goździkami) · [Ryż limonkowo-kolendrowy](#ryż-limonkowo-kolendrowy) · [Puree](#puree-ziemniaczane) · [Sałatka z dyni](#sałatka-z-dyni-jabłka-i-marchewki) · [Sałatka z rukolą](#sałatka-z-rukolą-i-pomidorem-malinowym)
-7. **Desery:** [Tort matcha–yuzu](#tort-matchayuzu)
-8. **Ryby:** [Zakup i filetowanie](#8-ryby-zakup-i-filetowanie)
+2. **Śniadania:** [Szakszuka](#szakszuka-z-mascarpone-i-miodem)
+3. **Wok:** [Stir-fry 16 porcji z kremem tofu](#chiński-stir-fry-z-kremem-tofu--16-porcji) · [Stir-fry z makaronem](#chiński-stir-fry-z-makaronem-i-sosem-z-fasoli-sojowej) · [Ryba i tofu](#stir-fry-z-rybą-i-tofu-w-sosie-czosnkowo-imbirowym) · [Dorada, tofu, edamame](#stir-fry-z-doradą-tofu-i-edamame) · [Hokkaido i batat](#stir-fry-z-kurczakiem-tofu-dynią-hokkaido-i-batatem) · [Honey-gochujang](#honey-gochujang-chicken-z-ciecierzycą-i-winem) · [Korean gochujang stir-fry](#korean-gochujang-stir-fry) · [Dak galbi](#dak-galbi) · [Wołowina gochujang](#wołowina-w-sosie-gochujang-z-miodem-i-sezamem) · [Tajski kurczak z bazylią](#tajski-kurczak-z-bazylią) · [Kaczka mango](#kaczka-w-ostrym-sosie-mango-paprykowym) · [Wieprzowina orzechowa](#wieprzowina-w-sosie-orzechowym)
+4. **Curry:** [Z masłem orzechowym](#curry-z-masłem-orzechowym-i-kurczakiem) · [Czerwone z kurczakiem](#czerwone-curry-z-kurczakiem-bakłażanem-i-cukinią) · [Czerwone z sandaczem](#czerwone-curry-z-sandaczem-bakłażanem-i-cukinią) · [Tikka masala](#tikka-masala)
+5. **Ramen:** [Doenjang ramen](#doenjang-ramen-z-kurczakiem-i-shimeji) · [Tajski ramen](#tajski-ramen-z-kurczakiem)
+6. **Gulasze i dania duszone:** [Gulasz meksykański](#gulasz-meksykański) · [Chili verde](#pulled-chicken-chili-verde) · [Ragu z indykiem](#włoski-gulasz-z-indykiem-i-fasolą) · [Goleń w sosie grzybowym](#goleń-wołowa-w-sosie-grzybowym) · [Kurczak cytrynowo-oliwkowy](#kurczak-w-sosie-cytrynowo-oliwkowym-z-kaparami) · [Kurczak musztardowo-cytrynowy](#kurczak-w-sosie-musztardowo-cytrynowym) · [Indyk romesco](#indyk-w-sosie-romesco) · [Kurczak w sosie grzybowym](#kurczak-w-sosie-grzybowym-z-puree-i-sałatką)
+7. **Dodatki:** [Ryż z goździkami](#ryż-z-goździkami) · [Ryż limonkowo-kolendrowy](#ryż-limonkowo-kolendrowy) · [Puree](#puree-ziemniaczane) · [Sałatka z dyni](#sałatka-z-dyni-jabłka-i-marchewki) · [Sałatka z rukolą](#sałatka-z-rukolą-i-pomidorem-malinowym)
+8. **Desery:** [Tort matcha–yuzu](#tort-matchayuzu)
+9. **Ryby:** [Zakup i filetowanie](#9-ryby-zakup-i-filetowanie)
 
 ---
 
@@ -129,7 +130,25 @@ Gotuję raczej „na oko” i cały czas sprawdzam, co wychodzi: próbuję, popr
 
 ---
 
-# 2. Wok
+# 2. Śniadania
+
+## Szakszuka z mascarpone i miodem
+*2 porcje (6 jajek) · ok. 1,5 h · z bajglem z makiem*
+
+**Sos:** masło klarowane · 1 cebula · ok. 10 g imbiru · 2 ząbki czosnku · 1 papryka · ½ pomidora malinowego · 1 puszka krojonych pomidorów (400 g) · trochę octu ryżowego · trochę sosu sojowego · 1 łyżka ostrej pasty paprykowej ([pasta chili](#pasta-chili-z-czosnkiem); ostrość zależy od pasty) · kmin rzymski na oko · kurkuma
+**Na wierzch:** 6 jajek (lepiej małe niż duże) · ok. 6 łyżeczek mascarpone (można więcej), na zimno · odrobina płynnego miodu · opcj. ok. ½ mozzarelli light (125 g po odsączeniu), rwanej
+**Podanie:** bajgiel z makiem zapiekany z obu stron
+
+1. Wszystko pokrój w kostkę. Paprykę: odetnij górę i dół, wytnij środek, ścianę boczną pokrój w paski, potem w kostkę.
+2. **Sos.** Na wolnym ogniu, na maśle klarowanym, smaż po kolei: cebula, imbir, czosnek, papryka, pomidor, pomidory z puszki, przyprawy. Mieszaj.
+3. **Odparowanie.** Smaż bez przykrycia. Próbuj robić w sosie dziury na jajka – gdy się utrzymują, sos jest gotowy.
+4. **Jajka.** Wbij jajka; upewnij się, że żadne nie jest zepsute, ale nie sprawdzaj ich nad patelnią. Opcj. mozzarella – można nią zrobić granice między jajkami.
+5. **Pod przykryciem.** Przykryj, można trochę podnieść ogień. Za długo – żółtka nie będą na miękko; za krótko – białko się nie zetnie.
+6. **Na koniec.** Mascarpone na zimno, łyżką; polej odrobiną płynnego miodu, jako akcent.
+
+---
+
+# 3. Wok
 
 ## Chiński stir-fry z kremem tofu – 16 porcji
 *Kurczak, warzywa, kremowy sos tofu · z ryżem jaśminowym z octem ryżowym i goździkami ([Ryż z goździkami](#ryż-z-goździkami))*
@@ -338,7 +357,7 @@ Po wszystkich partiach bardzo dokładnie wymieszaj całość w garnku.
 
 ---
 
-# 3. Curry
+# 4. Curry
 
 ## Curry z masłem orzechowym i kurczakiem
 *Bezglutenowe · duża porcja: 6–8 porcji · 40–50 min*
@@ -362,7 +381,7 @@ Po wszystkich partiach bardzo dokładnie wymieszaj całość w garnku.
 4. **Podanie.** Ryż jaśminowy lub basmati, świeża kolendra.
 
 ## Czerwone curry z sandaczem, bakłażanem i cukinią
-*Ryba: [zakup i filetowanie](#8-ryby-zakup-i-filetowanie)*
+*Ryba: [zakup i filetowanie](#9-ryby-zakup-i-filetowanie)*
 
 **Składniki:** 1 średni bakłażan · 1–2 cukinie · ok. 1–1,2 kg filetu z sandacza (lub 1 cała ryba, podzielona na filety) · sos sojowy · sake lub inny alkohol (opcj.) · 2–3 cm świeżego imbiru · 2–3 ząbki czosnku · olej sezamowy (do smażenia) · 1 puszka mleka kokosowego (ok. 400 ml) · 2–3 łyżki czerwonej pasty curry · 1 łyżka cukru brązowego / syropu z agawy / miodu (opcj.) · 1 szklanka bulionu (najlepiej warzywnego lub z kurczaka – może być mieszanka dwóch bulionów: z sandacza i z kurczaka) · 1 łyżeczka sosu rybnego (dodawaj kroplami i próbuj) · sok z 1 limonki / liście limonki · świeża kolendra · ocet ryżowy
 
@@ -388,7 +407,7 @@ Po wszystkich partiach bardzo dokładnie wymieszaj całość w garnku.
 
 ---
 
-# 4. Ramen
+# 5. Ramen
 
 ## Doenjang ramen z kurczakiem i shimeji
 *8 dużych porcji · ok. 1 h*
@@ -419,7 +438,7 @@ Po wszystkich partiach bardzo dokładnie wymieszaj całość w garnku.
 
 ---
 
-# 5. Gulasze i dania duszone
+# 6. Gulasze i dania duszone
 
 ## Gulasz meksykański
 *6 porcji · z ryżem, tortillami lub komosą ryżową*
@@ -528,7 +547,7 @@ Po wszystkich partiach bardzo dokładnie wymieszaj całość w garnku.
 
 ---
 
-# 6. Dodatki
+# 7. Dodatki
 
 ## Ryż z goździkami
 *Do stir-fry · 600 g ryżu*
@@ -577,7 +596,7 @@ Dynia + marchewka + jabłko – zetrzyj na tarce (grube oczka). **Sos:** sok z c
 
 ---
 
-# 7. Desery
+# 8. Desery
 
 ## Tort matcha–yuzu
 *Cytrynowy mus z zieloną herbatą na sezamowym spodzie · dwie wersje; sprawdzona w praktyce: duża (mała nieprzetestowana)*
@@ -625,7 +644,7 @@ Masa: gładka, płynna, ale gęsta jak jogurt grecki.
 
 ---
 
-# 8. Ryby: zakup i filetowanie
+# 9. Ryby: zakup i filetowanie
 
 **Kupowane ryby:** sandacz – go-to, 1–3 kg, celuj w 1,5 kg · pstrąg tęczowy (hodowlany) · okoń · łosoś bałtycki
 
