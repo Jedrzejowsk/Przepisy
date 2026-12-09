@@ -8,7 +8,7 @@ window closes. Newest entries go at the top of each section.
 
 | Date | Correction / knowledge | Apply as |
 |---|---|---|
-| 2026-12-09 | Obiad z innym mięsem, bazą lub warzywami niż w przepisie, ale tym samym schematem (np. indyk w marynacie + leczo + boczniaki = „Gulasz meksykański”) to **wariant przepisu z książki** → `/rework`, nie nowy pomysł. Dopasowanie oceniaj po schemacie dania, nie po liście składników | Przy ingest obiadu najpierw szukaj przepisu o tym samym schemacie; Brain: no |
+| 2026-12-09 | Obiad z innym mięsem, bazą lub warzywami niż w przepisie, ale tym samym schematem (np. indyk w marynacie + leczo + boczniaki = „Gulasz meksykański”) to **wariant przepisu z książki** → `/rework`, nie nowy pomysł. Dopasowanie oceniaj po schemacie dania, nie po liście składników | Przy ingest obiadu najpierw szukaj przepisu o tym samym schemacie; Brain: synced (general form) |
 | 2026-12-09 | Sprawdzone połączenia (mięso · baza · dodatek) są **w samym przepisie** (linia „*Sprawdzone: …*” pod tytułem), nie w zbiorczej tabeli rozdziału 1 | Każdy nowy sos dostaje tę linię; Brain: no |
 | 2026-12-09 | W książce pisz „opcjonalnie”, nigdy „opcj.”; legenda „Zapis:” usunięta (niepotrzebna) | `przepisnik.md`; Brain: no |
 | 2026-12-09 | Układ książki: 1 Instrukcja → 2 Bazy → 3 Śniadania → 4 Białko (4 strony, nie strona na każde mięso: Drób, Czerwone mięso, Ryby i zamienniki mięsa, Marynaty z tabelą czasów) → 5 Sosy (podrozdziały wg rodzaju dania: Stir-fry, Gochujang, Inne azjatyckie, Curry, Ramen, Gulasze, Sosy europejskie; bez kategorii „wok”) → 6 Dodatki → 7 Sałatki → 8 Desery. Nazwy sosów bez mięsa, blisko oryginału; dania, gdzie mięso dusi się w sosie, zachowują nazwę | `### Nazwa` = podrozdział (`md2tex.py`); Brain: no |
@@ -64,7 +64,7 @@ window closes. Newest entries go at the top of each section.
 |---|---|
 | Notes repo | `/Users/grze/Desktop/Repos/Przepisy`, origin `git@github.com:Jedrzejowsk/Przepisy.git`, branch `master`. The local SSH key signs in as **PasiekaFUW**, added as collaborator (default for user repos); push works, `master` tracks `origin/master` |
 | Env | no special rule |
-| Brain | clone at `/Users/grze/Desktop/Repos/Przepisy/Brain` (gitignored); synced at `9d09c6c` (updated by `/prime` and `/collapse`). Clone via SSH: HTTPS reports "not found" because the repo is private |
+| Brain | clone at `/Users/grze/Desktop/Repos/Przepisy/Brain` (gitignored); synced at `ec0bcb1` (updated by `/prime` and `/collapse`). Clone via SSH: HTTPS reports "not found" because the repo is private |
 | Recipe book PDF | `cd workplace/ksiazka && python3 md2tex.py && latexmk przepisnik.tex` (TeX Live 2025, LuaLaTeX via `latexmkrc`, A5). Page theme (frame, seigaiha waves, wind swirls) in `ksiazka/design/przepisnik-theme.sty`. Always build with `-interaction=nonstopmode` when scripted: a TeX error otherwise waits for input and hangs. The .tex is generated from `workplace/source/przepisnik.md`: edit the markdown, not the .tex |
 | Skills that can't be self-invoked | `/ingest`, `/collapse`, `/accept` have `disable-model-invocation`: only the user's typed command starts them; `/rework` and `/idea` Claude can run |
 | Efficient batch ingest | Parallel read-only reader subagents grouped by topic return drafts, and the main session writes the pages. That keeps the raw text out of the main context. Give each agent its own scratch subfolder: a shared one gets overwritten |
