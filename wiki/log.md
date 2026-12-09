@@ -49,3 +49,5 @@ Spun off from tost-mascarpone-miod option 8; mascarpone as a modifier at the bot
 ## [2026-12-09] ingest | książka: rozdz. Białko z podrozdziałami i tabelą czasów marynowania; Sosy w 7 podrozdziałach; nazwy sosów bez mięsa; połączenia w przepisach; „opcjonalnie”; strony poziome dla tabel
 ## [2026-12-09] ingest | książka: rozdz. 1 → Instrukcja; Białko na 4 stronach; poziomo tylko tabele; pasek fal na stronach poziomych
 ## [2026-12-09] lint | brak sierot i duplikatów §0; konflikt: kolejność rozdziałów (wiersz 2026-12-08 vs nowy układ) – do decyzji
+## [2026-12-09] lint | bez sierot, bez duplikatów §0, brak sprzeczności
+## [2026-12-09] ingest | obiad (indyk, leczo, boczniaki) = wariant „Gulasz meksykański” → rework `workplace/rework/gulasz-meksykanski.md`; decyzje otwarte

@@ -8,6 +8,7 @@ window closes. Newest entries go at the top of each section.
 
 | Date | Correction / knowledge | Apply as |
 |---|---|---|
+| 2026-12-09 | Obiad z innym mięsem, bazą lub warzywami niż w przepisie, ale tym samym schematem (np. indyk w marynacie + leczo + boczniaki = „Gulasz meksykański”) to **wariant przepisu z książki** → `/rework`, nie nowy pomysł. Dopasowanie oceniaj po schemacie dania, nie po liście składników | Przy ingest obiadu najpierw szukaj przepisu o tym samym schemacie; Brain: no |
 | 2026-12-09 | Sprawdzone połączenia (mięso · baza · dodatek) są **w samym przepisie** (linia „*Sprawdzone: …*” pod tytułem), nie w zbiorczej tabeli rozdziału 1 | Każdy nowy sos dostaje tę linię; Brain: no |
 | 2026-12-09 | W książce pisz „opcjonalnie”, nigdy „opcj.”; legenda „Zapis:” usunięta (niepotrzebna) | `przepisnik.md`; Brain: no |
 | 2026-12-09 | Układ książki: 1 Instrukcja → 2 Bazy → 3 Śniadania → 4 Białko (4 strony, nie strona na każde mięso: Drób, Czerwone mięso, Ryby i zamienniki mięsa, Marynaty z tabelą czasów) → 5 Sosy (podrozdziały wg rodzaju dania: Stir-fry, Gochujang, Inne azjatyckie, Curry, Ramen, Gulasze, Sosy europejskie; bez kategorii „wok”) → 6 Dodatki → 7 Sałatki → 8 Desery. Nazwy sosów bez mięsa, blisko oryginału; dania, gdzie mięso dusi się w sosie, zachowują nazwę | `### Nazwa` = podrozdział (`md2tex.py`); Brain: no |
@@ -65,26 +66,27 @@ window closes. Newest entries go at the top of each section.
 | Env | no special rule |
 | Brain | clone at `/Users/grze/Desktop/Repos/Przepisy/Brain` (gitignored); synced at `9d09c6c` (updated by `/prime` and `/collapse`). Clone via SSH: HTTPS reports "not found" because the repo is private |
 | Recipe book PDF | `cd workplace/ksiazka && python3 md2tex.py && latexmk przepisnik.tex` (TeX Live 2025, LuaLaTeX via `latexmkrc`, A5). Page theme (frame, seigaiha waves, wind swirls) in `ksiazka/design/przepisnik-theme.sty`. Always build with `-interaction=nonstopmode` when scripted: a TeX error otherwise waits for input and hangs. The .tex is generated from `workplace/source/przepisnik.md`: edit the markdown, not the .tex |
+| Skills that can't be self-invoked | `/ingest`, `/collapse`, `/accept` have `disable-model-invocation`: only the user's typed command starts them; `/rework` and `/idea` Claude can run |
 | Efficient batch ingest | Parallel read-only reader subagents grouped by topic return drafts, and the main session writes the pages. That keeps the raw text out of the main context. Give each agent its own scratch subfolder: a shared one gets overwritten |
 
 **Open items:**
-- Pomysł `chili-indyk-azjatycka-marynata.md`: wstrzymany na prośbę (marynata zrobiona 2026-12-09); otwarte pytania w pliku.
+- Rework `workplace/rework/gulasz-meksykanski.md` (status `w trakcie`): wariant z indykiem w marynacie, leczo, boczniakami, cukinią, rosołem kaczym, kaffir – zapisany tylko w notatce. Pytania do użytkownika: **A** czosnek 13 g / imbir 8 g w marynacie – proszek czy świeże? **B** kiedy leczo; czy „baza przypraw” = pasta paprykowa + kurkuma + kmin, a „dodać bazę” = rosół? **C** ilości (reszta „na oko”). **D** wynik, co zmienić, czas pod przykryciem.
+- Propozycje do decyzji (rekomendacja: tak dla wszystkich): **1** w przepisie gulaszu sekcja „Wariant (indyk, leczo):” + linia „Sprawdzone:” uzupełniona, wersja wołowa zostaje · **2** idea `chili-indyk-azjatycka-marynata.md` do `archive/idea/` (marynata zużyta w gulaszu) · **3** gramy z tej marynaty jako ilości „Marynaty nocnej” (jeśli A = proszek; zamyka punkt o ilościach marynaty) · **4** ½ gwiazdki anyżu w wariantach „Ryżu z goździkami” · **5** `/ingest`: krok 0 dopasowania po schemacie dania (idea / rework / spis treści) → trasa `/rework` lub `/idea`; koszt +1 przegląd spisu treści.
+- Skill `/accept`: must place new recipes into the new layout (Sosy subdivision, „Sprawdzone:” line, Baza/Mięso labels, Białko page); renumbering note no longer needed for `### ` subdivisions.
 - Peanut-butter curry: step 4 (tomatoes and coconut milk after the stock, chicken back) was written by analogy; confirm or correct.
-- Overnight marinade: amounts of sesame oil and the powders are not set.
+- Overnight marinade: amounts of sesame oil and the powders are not set (see item 3 above).
 - Szakszuka: turmeric amount and minutes under the lid not given; honey with or without chili untested.
-- Skill `/accept`: must place new recipes into the new layout (Sosy subdivision, „Sprawdzone:” line, Baza/Mięso labels, Białko page); renumbering note no longer needed for `### ` subdivisions. Update when next run.
 - Idea `tost-mascarpone-miod.md`: not cooked yet.
-- Skill `/rework` has not had a real run yet.
 - Doenjang ramen spills 13 words onto a second page (pre-existing; user: leave).
 
-**Last session (2026-12-09):**
-- Book rebuilt as a modular "compose your dinner" system: base → protein → sauce → side → salad, with each sauce listing only the combinations actually cooked.
-- Protein chapter with marinades and a sourced table of marinating times; sauces grouped by dish type; names describe the sauce, not the meat.
-- Layout polish for on-screen reading: hierarchical TOC, landscape pages only for tables, subtle link colour; repo switched to Polish.
-- Started (and paused) a turkey chili idea on an Asian marinade.
+**Last session (2026-12-09, wieczór):**
+- Pierwszy test pipeline'u „obiad → książka”: obiad z indykiem okazał się wariantem „Gulaszu meksykańskiego”, nie nowym pomysłem, więc poszedł do reworku (kopia przepisu + notatka z gotowania), książka nietknięta.
+- Wniosek o procesie: ingest obiadu musi najpierw szukać przepisu o tym samym schemacie dania (nie tylko po składnikach) i kierować do `/rework` lub `/idea`.
 
 **Plan for next session (set by user 2026-12-09):**
-1. Ingest an idea from a dinner and take it through the entire pipeline to verify how well it works.
+1. Dokończyć rework gulaszu (pytania A–D, decyzje 1–5, wstrzyknięcie do książki).
+2. Krok dopasowania w `/ingest`.
+3. Dostosować `/accept` do nowego układu książki.
 
 ---
 
