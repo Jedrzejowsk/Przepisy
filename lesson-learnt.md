@@ -11,11 +11,10 @@ window closes. Newest entries go at the top of each section.
 | 2026-12-09 | Sprawdzone połączenia (mięso · baza · dodatek) są **w samym przepisie** (linia „*Sprawdzone: …*” pod tytułem), nie w zbiorczej tabeli rozdziału 1 | Każdy nowy sos dostaje tę linię; Brain: no |
 | 2026-12-09 | W książce pisz „opcjonalnie”, nigdy „opcj.”; legenda „Zapis:” usunięta (niepotrzebna) | `przepisnik.md`; Brain: no |
 | 2026-12-09 | Układ książki: 1 Instrukcja → 2 Bazy → 3 Śniadania → 4 Białko (4 strony, nie strona na każde mięso: Drób, Czerwone mięso, Ryby i zamienniki mięsa, Marynaty z tabelą czasów) → 5 Sosy (podrozdziały wg rodzaju dania: Stir-fry, Gochujang, Inne azjatyckie, Curry, Ramen, Gulasze, Sosy europejskie; bez kategorii „wok”) → 6 Dodatki → 7 Sałatki → 8 Desery. Nazwy sosów bez mięsa, blisko oryginału; dania, gdzie mięso dusi się w sosie, zachowują nazwę | `### Nazwa` = podrozdział (`md2tex.py`); Brain: no |
-| 2026-12-09 | Spis treści hierarchiczny z wcięciami (rozdział → podrozdział kapitalikami → przepis); płaskie wpisy podrozdziałów wyglądały jak błąd formatowania | `md2tex.py` (tocloft); Brain: candidate (general: levels in a TOC must look different) |
+| 2026-12-09 | Spis treści hierarchiczny z wcięciami (rozdział → podrozdział kapitalikami → przepis); płaskie wpisy podrozdziałów wyglądały jak błąd formatowania | `md2tex.py` (tocloft); Brain: synced |
 | 2026-12-09 | Książka głównie na ekran: **tylko tabele** na poziomych stronach A5 (tytuł przepisu idzie z nimi, gdy tabela otwiera przepis), reszta pionowo; druk – zajmiemy się, gdy będzie potrzebny. Na stronach poziomych motyw rysuje osobny, szerszy pasek fal | `md2tex.py` `\landscapeon`, `przepisnik-theme.sty` `\theme@wideband`; Brain: no |
 | 2026-12-09 | Linki w tekście książki wyróżnione subtelnie: kolor akcentu (bez ramek i podkreśleń); spis treści bez zmian | `md2tex.py` `\linktext`; Brain: no |
 | 2026-12-09 | Repo język: polski (reguła lokalna) – czat, `output.md`, nowe strony wiki, wpisy logu i lekcji po polsku | `CLAUDE.md` → Output style; Brain: no |
-| 2026-12-08 | Book chapter order: bases (stocks, pastes, marinades) → breakfast → dinner chapters → desserts → other (methods, e.g. fish) | New chapters placed accordingly; Brain: no |
 | 2026-12-08 | Answers go to the top of `output.md` (newest first, never overwritten, headings `## YYYY-MM-DD HH:MM <topic>`), not to chat, unless I ask for chat; chat only points there. `/collapse` clears it after its knowledge reaches lessons, wiki and Brain | `CLAUDE.md` → Output style; `/collapse` step 2c; Brain: synced |
 | 2026-12-08 | When I edit generated output and call it the new standard, update the generator until it reproduces my version byte for byte, checked by comparing the output | `md2tex.py`; Brain: synced |
 | 2026-12-08 | Before adding downloaded files, compare checksums with existing copies; copy with `cp -n` | Brain: synced |
@@ -26,7 +25,7 @@ window closes. Newest entries go at the top of each section.
 | 2026-12-07 | Recipe book must read as written by a person: no mention of AI except the acknowledgements page (ChatGPT, Claude, forums; everything cooked; the user cooks by eye and keeps checking, so amounts vary); no marketing adjectives, "fancy/pro/supreme" labels, editor or second-person notes, em dashes | Edit `workplace/source/przepisnik.md`, then rebuild; Brain: synced |
 | 2026-12-07 | Project skills load only when Claude Code is started in `/Users/grze/Desktop/Repos/Przepisy`; elsewhere run them by reading their SKILL.md | — |
 | 2026-12-07 | Claude files (CLAUDE.md, lessons, wiki, skills) at the repo root; domain files in a subfolder; no symlink/stub workarounds | Set-up Step 2 |
-| 2026-12-07 | Session hand-over: `/collapse` writes a concept-level "Last session" summary and **asks me** for the next session's plan; `/prime` shows both, with details only on request | The blocks at the end of §0 |
+| 2026-12-07 | Session hand-over: `/collapse` writes a concept-level "Last session" summary and **asks me** for the next session's plan (the question always offers **None**); `/prime` shows both, with details only on request | The blocks at the end of §0 |
 | 2026-12-07 | Skill limits and thresholds are **soft guidance**, never hard caps | Phrase thresholds as "consider when ~…" |
 | 2026-12-07 | Name wiki source pages by the **real first author**, not the raw filename | `raw_path` keeps the original filename |
 | 2026-12-07 | Ingest: cover all topics evenly by default, and create concept pages generously | Unless I say otherwise |
@@ -51,7 +50,8 @@ window closes. Newest entries go at the top of each section.
 | 2026-12-07 | Session scratch folders vanish: save reusable generators and scripts into the project before the session ends | — |
 | 2026-12-07 | Rebuilds change bytes even when content is identical: compare content (text or rendered pixels) and restore unchanged files so commits show only real changes | `/collapse` step 2 |
 | 2026-12-07 | Short requests: act with sensible defaults, then report choices and trade-offs; ask only for real choices (installs, accounts, personal data) | — |
-| 2026-12-07 | Mock-ups and placeholders never invent facts (handles, numbers, names) | — |
+| 2026-12-07 | Mock-ups and placeholders never invent facts (handles, numbers, names); example values in questions (folder names, labels) are neutral placeholders like `<name>`, never invented personal names | — |
+| 2026-12-09 | Forms that need personal data (national ID numbers, names): the generator asks the user for that data at run time and writes only to a git-ignored folder; Claude checks the layout with dummy data in a preview mode and never copies personal data into documents | Brain: synced (adopted) |
 | 2026-12-07 | (If the project reports measured numbers) uncertainty to 2 significant digits, value to the same decimal place, e.g. 12.19 ± 0.12 | — |
 | 2026-12-07 | Access to a user's repo from this machine's account (PasiekaFUW) goes through a collaborator invite by default, not a second SSH key | When a push says "not found", ask the user to add PasiekaFUW as collaborator; Brain: synced |
 | 2026-12-07 | Recipes in progress live in `workplace/idea/<name>.md`; they enter the book only when finished and accepted. Skills `/idea` and `/accept` are project-local | Brain: no |
@@ -63,13 +63,11 @@ window closes. Newest entries go at the top of each section.
 |---|---|
 | Notes repo | `/Users/grze/Desktop/Repos/Przepisy`, origin `git@github.com:Jedrzejowsk/Przepisy.git`, branch `master`. The local SSH key signs in as **PasiekaFUW**, added as collaborator (default for user repos); push works, `master` tracks `origin/master` |
 | Env | no special rule |
-| Brain | clone at `/Users/grze/Desktop/Repos/Przepisy/Brain` (gitignored); synced at `e2b2941` (updated by `/prime` and `/collapse`). Clone via SSH: HTTPS reports "not found" because the repo is private |
+| Brain | clone at `/Users/grze/Desktop/Repos/Przepisy/Brain` (gitignored); synced at `9d09c6c` (updated by `/prime` and `/collapse`). Clone via SSH: HTTPS reports "not found" because the repo is private |
 | Recipe book PDF | `cd workplace/ksiazka && python3 md2tex.py && latexmk przepisnik.tex` (TeX Live 2025, LuaLaTeX via `latexmkrc`, A5). Page theme (frame, seigaiha waves, wind swirls) in `ksiazka/design/przepisnik-theme.sty`. Always build with `-interaction=nonstopmode` when scripted: a TeX error otherwise waits for input and hangs. The .tex is generated from `workplace/source/przepisnik.md`: edit the markdown, not the .tex |
-| Efficient batch ingest | Parallel read-only reader subagents grouped by topic return drafts, and the main session writes the pages. That keeps the raw text out of the main context |
+| Efficient batch ingest | Parallel read-only reader subagents grouped by topic return drafts, and the main session writes the pages. That keeps the raw text out of the main context. Give each agent its own scratch subfolder: a shared one gets overwritten |
 
 **Open items:**
-- **Konflikt do decyzji:** wiersz §0 z 2026-12-08 (kolejność: bazy → śniadania → obiady → desery → inne/metody, np. ryby) vs nowy układ z 2026-12-09 (Instrukcja na początku, ryby w Białku, brak „inne”). Rekomendacja: zastąpić stary wiersz nowym.
-- Reguły z Brain (commity do `f71b2a6`, z `/prime` 2026-12-09) nieprzyjęte ani odrzucone: 1 „None” w pytaniu o plan, 2 neutralne placeholdery, 3 formularze z danymi osobowymi, 4 osobny scratch dla agentów. Rekomendacja: tak 1, 2, 4; nie 3.
 - Pomysł `chili-indyk-azjatycka-marynata.md`: wstrzymany na prośbę (marynata zrobiona 2026-12-09); otwarte pytania w pliku.
 - Peanut-butter curry: step 4 (tomatoes and coconut milk after the stock, chicken back) was written by analogy; confirm or correct.
 - Overnight marinade: amounts of sesame oil and the powders are not set.

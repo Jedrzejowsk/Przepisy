@@ -46,7 +46,8 @@ At the end of §0, keep these two blocks, replacing the previous versions:
 - **Ask the user** what the plan for the next session is. Use AskUserQuestion
   with `multiSelect: true` and 2–4 candidate goals taken from the open items
   and from where this session stopped. The "Other" option lets them type a
-  free plan. Record their answer in their own terms. Don't invent a plan.
+  free plan. Always include a **None** option. Record their answer in their own
+  terms. Don't invent a plan.
 - If the user skips the question, write `_(not set)_`.
 
 Do this before step 2 so that the summary and plan are committed.
