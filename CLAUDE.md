@@ -41,6 +41,8 @@ Domain files (recipes, source documents) go in `workplace/`; Claude's files stay
   the source page and the location in it (page, table or equation).
 
 ## Output style
+- **Language: Polish** (local rule, not synced to Brain). Chat replies, `output.md`,
+  new wiki pages, log and lesson entries are written in Polish. Brain sync text stays English.
 - As brief as possible without dropping crucial details. Skimmable.
 - Use tables for changes, findings and suggestions. Proposals: a numbered
   table **action | urgency | how it is now | how it will be | decision**

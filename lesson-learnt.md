@@ -8,6 +8,13 @@ window closes. Newest entries go at the top of each section.
 
 | Date | Correction / knowledge | Apply as |
 |---|---|---|
+| 2026-12-09 | Sprawdzone połączenia (mięso · baza · dodatek) są **w samym przepisie** (linia „*Sprawdzone: …*” pod tytułem), nie w zbiorczej tabeli rozdziału 1 | Każdy nowy sos dostaje tę linię; Brain: no |
+| 2026-12-09 | W książce pisz „opcjonalnie”, nigdy „opcj.”; legenda „Zapis:” usunięta (niepotrzebna) | `przepisnik.md`; Brain: no |
+| 2026-12-09 | Układ książki: 1 Instrukcja → 2 Bazy → 3 Śniadania → 4 Białko (4 strony, nie strona na każde mięso: Drób, Czerwone mięso, Ryby i zamienniki mięsa, Marynaty z tabelą czasów) → 5 Sosy (podrozdziały wg rodzaju dania: Stir-fry, Gochujang, Inne azjatyckie, Curry, Ramen, Gulasze, Sosy europejskie; bez kategorii „wok”) → 6 Dodatki → 7 Sałatki → 8 Desery. Nazwy sosów bez mięsa, blisko oryginału; dania, gdzie mięso dusi się w sosie, zachowują nazwę | `### Nazwa` = podrozdział (`md2tex.py`); Brain: no |
+| 2026-12-09 | Spis treści hierarchiczny z wcięciami (rozdział → podrozdział kapitalikami → przepis); płaskie wpisy podrozdziałów wyglądały jak błąd formatowania | `md2tex.py` (tocloft); Brain: candidate (general: levels in a TOC must look different) |
+| 2026-12-09 | Książka głównie na ekran: **tylko tabele** na poziomych stronach A5 (tytuł przepisu idzie z nimi, gdy tabela otwiera przepis), reszta pionowo; druk – zajmiemy się, gdy będzie potrzebny. Na stronach poziomych motyw rysuje osobny, szerszy pasek fal | `md2tex.py` `\landscapeon`, `przepisnik-theme.sty` `\theme@wideband`; Brain: no |
+| 2026-12-09 | Linki w tekście książki wyróżnione subtelnie: kolor akcentu (bez ramek i podkreśleń); spis treści bez zmian | `md2tex.py` `\linktext`; Brain: no |
+| 2026-12-09 | Repo język: polski (reguła lokalna) – czat, `output.md`, nowe strony wiki, wpisy logu i lekcji po polsku | `CLAUDE.md` → Output style; Brain: no |
 | 2026-12-08 | Book chapter order: bases (stocks, pastes, marinades) → breakfast → dinner chapters → desserts → other (methods, e.g. fish) | New chapters placed accordingly; Brain: no |
 | 2026-12-08 | Answers go to the top of `output.md` (newest first, never overwritten, headings `## YYYY-MM-DD HH:MM <topic>`), not to chat, unless I ask for chat; chat only points there. `/collapse` clears it after its knowledge reaches lessons, wiki and Brain | `CLAUDE.md` → Output style; `/collapse` step 2c; Brain: synced |
 | 2026-12-08 | When I edit generated output and call it the new standard, update the generator until it reproduces my version byte for byte, checked by comparing the output | `md2tex.py`; Brain: synced |
@@ -61,20 +68,25 @@ window closes. Newest entries go at the top of each section.
 | Efficient batch ingest | Parallel read-only reader subagents grouped by topic return drafts, and the main session writes the pages. That keeps the raw text out of the main context |
 
 **Open items:**
-- Peanut-butter curry: step 4 (tomatoes and coconut milk after the stock, chicken back) was written by analogy; the "by analogy" note was removed from the book in the de-AI pass. Confirm or correct.
-- Overnight marinade: amounts of sesame oil and the powders are not set; decide whether the red chicken curry (own short soy marinade) should use it too.
-- Szakszuka (in the book since 2026-12-08): turmeric amount and minutes under the lid not given; honey with or without chili untested.
-- Skill `/accept`: chapter renumbering is not in its steps; add "renumber only `# N.` headings, TOC lines and `#N-…` anchors" if it recurs.
-- Idea `tost-mascarpone-miod.md`: not cooked yet; base (toast vs options 1–7) open.
-- Skill `/rework` has not had a real run yet (`/idea` and `/accept` ran on szakszuka 2026-12-08).
+- **Konflikt do decyzji:** wiersz §0 z 2026-12-08 (kolejność: bazy → śniadania → obiady → desery → inne/metody, np. ryby) vs nowy układ z 2026-12-09 (Instrukcja na początku, ryby w Białku, brak „inne”). Rekomendacja: zastąpić stary wiersz nowym.
+- Reguły z Brain (commity do `f71b2a6`, z `/prime` 2026-12-09) nieprzyjęte ani odrzucone: 1 „None” w pytaniu o plan, 2 neutralne placeholdery, 3 formularze z danymi osobowymi, 4 osobny scratch dla agentów. Rekomendacja: tak 1, 2, 4; nie 3.
+- Pomysł `chili-indyk-azjatycka-marynata.md`: wstrzymany na prośbę (marynata zrobiona 2026-12-09); otwarte pytania w pliku.
+- Peanut-butter curry: step 4 (tomatoes and coconut milk after the stock, chicken back) was written by analogy; confirm or correct.
+- Overnight marinade: amounts of sesame oil and the powders are not set.
+- Szakszuka: turmeric amount and minutes under the lid not given; honey with or without chili untested.
+- Skill `/accept`: must place new recipes into the new layout (Sosy subdivision, „Sprawdzone:” line, Baza/Mięso labels, Białko page); renumbering note no longer needed for `### ` subdivisions. Update when next run.
+- Idea `tost-mascarpone-miod.md`: not cooked yet.
+- Skill `/rework` has not had a real run yet.
+- Doenjang ramen spills 13 words onto a second page (pre-existing; user: leave).
 
-**Last session (2026-12-08):**
-- Adopted the newer shared rules from Brain (answers file newest-on-top, generator follows user edits, checksums for downloads, skill updates); kept the book's acknowledgements as they are.
-- First full run of the idea pipeline: shakshuka logged, made the baseline, and accepted into the book.
-- Book got a breakfast chapter and a fixed chapter order (bases, breakfast, dinners, desserts, other).
+**Last session (2026-12-09):**
+- Book rebuilt as a modular "compose your dinner" system: base → protein → sauce → side → salad, with each sauce listing only the combinations actually cooked.
+- Protein chapter with marinades and a sourced table of marinating times; sauces grouped by dish type; names describe the sauce, not the meat.
+- Layout polish for on-screen reading: hierarchical TOC, landscape pages only for tables, subtle link colour; repo switched to Polish.
+- Started (and paused) a turkey chili idea on an Asian marinade.
 
-**Plan for next session (set by user 2026-12-08):**
-1. Cook mascarpone toast.
+**Plan for next session (set by user 2026-12-09):**
+1. Ingest an idea from a dinner and take it through the entire pipeline to verify how well it works.
 
 ---
 
@@ -116,3 +128,7 @@ window closes. Newest entries go at the top of each section.
 - Theme decisions (user, 2026-12-07): Susanoo motif; seigaiha band at the bottom; page number in a white disc on the band; spirals in the top corners without tails; title page: pale waves over the whole page, white title panel, plain corners; running head = chapter name centred between accent rules (the left-aligned grey head looked accidental).
 - Renumbering chapters: a regex on `^N\. \*\*` also matches recipe steps with a bold lead word; restrict it to the TOC block (before the first `---`) and to `# N.` headings, then diff against the backup (2026-12-08). Brain: synced (general form).
 - LaTeX pitfalls met: `\setlength` with arithmetic needs `\dimexpr` (calc not loaded); conditionals inside TikZ/pgfmath in the shipout hook broke when a page ended mid-list ("Extra \else"): choose pieces before drawing; longtable `\endhead` repeated a stray header above a recipe title, so headers are not repeated.
+- Modular layout (2026-12-09): `### Name` = subdivision (own page, TOC line, running head "chapter · name"); TOC has three indented levels (chapter, subdivision in small caps, recipe); a flat list of mixed levels looked like a formatting error.
+- Landscape pages: in LuaLaTeX swap `\paperwidth/\paperheight`, `\pagewidth/\pageheight`, `\textwidth/\hsize/\linewidth`, `\textheight/\vsize/\@colht` globally after `\clearpage` (`\landscapeon/off`); the theme frame follows, but the wave band was pre-rendered once at portrait width, so a second band box is needed for landscape.
+- Spill fixes that keep content: reorder recipes inside a group (a long recipe should not share the page with a subdivision heading), drop duplicates created by the restructure, `\needspace` keeps a subheading with its text; check with the word-count scan plus an "ends with a colon" orphan scan.
+- Answered "no change wanted" (2026-12-09): no sub-sub-divisions of sauces; doenjang spill stays; integral dishes (chili verde, ragu, goleń, dak galbi, tikka, gulasz) keep their names.

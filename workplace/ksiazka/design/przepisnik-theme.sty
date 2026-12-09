@@ -85,6 +85,7 @@
 % ---- page decoration -------------------------------------------------------
 \newsavebox{\theme@band}
 \newsavebox{\theme@bigband}
+\newsavebox{\theme@wideband}   % band for landscape pages (width = portrait height)
 \newif\iftheme@big
 \newif\iftheme@nonumber
 \newlength{\theme@bandwidth}
@@ -100,6 +101,7 @@
   \setlength{\theme@bandheight}{\dimexpr\paperheight-2\themeinset-2\themegap\relax}%
   \theme@waveband{\theme@band}{\theme@bandwidth}{\themewaveheight}{wavedark}{wavelight}%
   \theme@waveband{\theme@bigband}{\theme@bandwidth}{\theme@bandheight}{titlewavedark}{titlewavelight}%
+  \theme@waveband{\theme@wideband}{\theme@bandheight}{\themewaveheight}{wavedark}{wavelight}%
 }
 
 \newcommand{\theme@frame}{%
@@ -129,7 +131,11 @@
   \iftheme@big
     \node[anchor=south west, inner sep=0pt, outer sep=0pt] at (\theme@i,\theme@i) {\usebox{\theme@bigband}};
   \else
-    \node[anchor=south west, inner sep=0pt, outer sep=0pt] at (\theme@i,\theme@i) {\usebox{\theme@band}};
+    \ifdim\paperwidth>\paperheight
+      \node[anchor=south west, inner sep=0pt, outer sep=0pt] at (\theme@i,\theme@i) {\usebox{\theme@wideband}};
+    \else
+      \node[anchor=south west, inner sep=0pt, outer sep=0pt] at (\theme@i,\theme@i) {\usebox{\theme@band}};
+    \fi
     \draw[framelight, line width=0.4pt]
       (\theme@i,\theme@i+\themewaveheight) -- (\paperwidth-\theme@i,\theme@i+\themewaveheight);
   \fi}

@@ -1,0 +1,152 @@
+% przepisnik-theme.sty -- page theme for the Przepiśnik book.
+%
+% Motif: Susanoo, the Japanese god of storms and the sea.
+%   - seigaiha (青海波, "waves of the blue sea") along the bottom of every page;
+%   - storm-wind swirls in the two top corners;
+%   - a thin double frame tying them together.
+% Colours: the book's rust accent and its tints; no new hues.
+%
+% Usage:  \usepackage{przepisnik-theme}   (latexmkrc puts design/ on TEXINPUTS)
+%         \themebigwaves  inside the title page for the tall wave field.
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{przepisnik-theme}[2026/12/07 Przepisnik theme: seigaiha waves and storm swirls]
+
+\RequirePackage{xcolor}
+\RequirePackage{tikz}
+\RequirePackage{eso-pic}
+
+% ---- palette ---------------------------------------------------------------
+\definecolor{accent}{HTML}{8A3B12}   % rust: headings, numbers, rules
+\definecolor{muted}{gray}{0.38}      % running heads, subtitles
+\colorlet{tint}{accent!6}            % ingredient boxes
+\colorlet{framecol}{accent!70}       % outer frame, swirls
+\colorlet{framelight}{accent!35}     % inner frame, band edge
+\colorlet{wavedark}{accent!45}       % seigaiha rings
+\colorlet{wavelight}{accent!16}
+\colorlet{wavepaper}{white}
+
+% ---- dimensions ------------------------------------------------------------
+\newlength{\themeinset}       \setlength{\themeinset}{6mm}     % paper edge -> outer frame
+\newlength{\themegap}         \setlength{\themegap}{1.4mm}     % outer -> inner frame
+\newlength{\themewaveheight}  \setlength{\themewaveheight}{9mm} % band on normal pages
+\newlength{\themewaveradius}  \setlength{\themewaveradius}{3.2mm}
+\newlength{\themeswirl}       \setlength{\themeswirl}{2.6mm}   % swirl outer radius
+\newlength{\themenumradius}   \setlength{\themenumradius}{3.4mm}% page-number disc
+% title page: waves fill the whole frame, in paler shades
+\colorlet{titlewavedark}{accent!20}
+\colorlet{titlewavelight}{accent!8}
+
+% ---- seigaiha --------------------------------------------------------------
+% One scale: concentric rings, drawn in units of the wave radius.
+\tikzset{
+  seigaiha scale/.pic={
+    \fill[wavepaper] (0,0) circle[radius=1];
+    \fill[wavedark]  (0,0) circle[radius=0.90];
+    \fill[wavepaper] (0,0) circle[radius=0.76];
+    \fill[wavelight] (0,0) circle[radius=0.64];
+    \fill[wavepaper] (0,0) circle[radius=0.50];
+    \fill[wavedark]  (0,0) circle[radius=0.38];
+    \fill[wavepaper] (0,0) circle[radius=0.24];
+    \fill[wavelight] (0,0) circle[radius=0.12];
+  },
+}
+
+% \theme@waveband{<box>}{<width>}{<height>}{<dark>}{<light>}: render a band of waves into a box.
+% Rows are drawn from the top down so each lower row overlaps the one behind it.
+\newcommand{\theme@waveband}[5]{%
+  \sbox{#1}{%
+    \colorlet{wavedark}{#4}\colorlet{wavelight}{#5}%
+    \begin{tikzpicture}[x=\themewaveradius,y=\themewaveradius]
+      \pgfmathsetmacro{\theme@w}{#2/\themewaveradius}%
+      \pgfmathsetmacro{\theme@h}{#3/\themewaveradius}%
+      \pgfmathtruncatemacro{\theme@cols}{\theme@w/2+2}%
+      \pgfmathtruncatemacro{\theme@rows}{2*\theme@h+2}%
+      \useasboundingbox (0,0) rectangle (\theme@w,\theme@h);
+      \clip (0,0) rectangle (\theme@w,\theme@h);
+      \foreach \r in {\theme@rows,...,0} {
+        \pgfmathsetmacro{\theme@shift}{mod(\r,2)}%
+        \foreach \c in {-1,...,\theme@cols} {
+          \pic at ({2*\c+\theme@shift},{\r/2}) {seigaiha scale};
+        }
+      }
+    \end{tikzpicture}}}
+
+% ---- storm-wind swirl ------------------------------------------------------
+% A tightening spiral on a paper-coloured disc that cuts the frame corner.
+\tikzset{
+  wind swirl/.pic={
+    \fill[wavepaper] (0,0) circle[radius=1.15\themeswirl];
+    \draw[framecol, line width=0.6pt, line cap=round]
+      plot[domain=0:900, samples=90, smooth, variable=\t]
+        ({\t+90}:{\themeswirl*(0.12+0.88*\t/900)});
+  },
+}
+
+% ---- page decoration -------------------------------------------------------
+\newsavebox{\theme@band}
+\newsavebox{\theme@bigband}
+\newif\iftheme@big
+\newif\iftheme@nonumber
+\newlength{\theme@bandwidth}
+\newlength{\theme@bandheight}
+
+% \themebigwaves: waves over the whole current page (title page).
+\newcommand{\themebigwaves}{\global\theme@bigtrue}
+% \themenonumber: no page-number disc on the current page.
+\newcommand{\themenonumber}{\global\theme@nonumbertrue}
+
+\AtBeginDocument{%
+  \setlength{\theme@bandwidth}{\dimexpr\paperwidth-2\themeinset-2\themegap\relax}%
+  \setlength{\theme@bandheight}{\dimexpr\paperheight-2\themeinset-2\themegap\relax}%
+  \theme@waveband{\theme@band}{\theme@bandwidth}{\themewaveheight}{wavedark}{wavelight}%
+  \theme@waveband{\theme@bigband}{\theme@bandwidth}{\theme@bandheight}{titlewavedark}{titlewavelight}%
+}
+
+\newcommand{\theme@frame}{%
+  \begin{tikzpicture}[x=1pt,y=1pt]
+    \useasboundingbox (0,0) rectangle (\paperwidth,\paperheight);
+    \pgfmathsetlengthmacro{\theme@o}{\themeinset}%
+    \pgfmathsetlengthmacro{\theme@i}{\themeinset+\themegap}%
+    % waves, clipped to the inner frame so they follow its rounded corners
+    \begin{scope}
+      \clip[rounded corners=1.6mm] (\theme@i,\theme@i) rectangle (\paperwidth-\theme@i,\paperheight-\theme@i);
+      \theme@wavenode
+    \end{scope}
+    % double frame
+    \draw[framecol, line width=0.8pt, rounded corners=2.4mm]
+      (\theme@o,\theme@o) rectangle (\paperwidth-\theme@o,\paperheight-\theme@o);
+    \draw[framelight, line width=0.35pt, rounded corners=1.6mm]
+      (\theme@i,\theme@i) rectangle (\paperwidth-\theme@i,\paperheight-\theme@i);
+    \theme@swirls
+    \theme@number
+  \end{tikzpicture}%
+  \global\theme@bigfalse
+  \global\theme@nonumberfalse
+}
+
+% Pieces chosen before drawing: no conditionals inside TikZ paths or pgfmath.
+\newcommand{\theme@wavenode}{%
+  \iftheme@big
+    \node[anchor=south west, inner sep=0pt, outer sep=0pt] at (\theme@i,\theme@i) {\usebox{\theme@bigband}};
+  \else
+    \node[anchor=south west, inner sep=0pt, outer sep=0pt] at (\theme@i,\theme@i) {\usebox{\theme@band}};
+    \draw[framelight, line width=0.4pt]
+      (\theme@i,\theme@i+\themewaveheight) -- (\paperwidth-\theme@i,\theme@i+\themewaveheight);
+  \fi}
+% storm-wind swirls on the top corners (not on the title page: plain corners there)
+\newcommand{\theme@swirls}{%
+  \iftheme@big\else
+    \pic at (\theme@o+1.3\themeswirl,\paperheight-\theme@o-1.3\themeswirl) {wind swirl};
+    \pic[xscale=-1] at (\paperwidth-\theme@o-1.3\themeswirl,\paperheight-\theme@o-1.3\themeswirl) {wind swirl};
+  \fi}
+% page number: white disc centred on the wave band
+\newcommand{\theme@number}{%
+  \iftheme@nonumber\else\iftheme@big\else
+    \node[circle, fill=wavepaper, draw=framelight, line width=0.4pt,
+          minimum size=2\themenumradius, inner sep=0pt, font=\footnotesize, text=accent]
+      at (0.5\paperwidth,\theme@i+0.5\themewaveheight) {\thepage};
+  \fi\fi}
+
+\AddToShipoutPictureBG{\AtPageLowerLeft{\theme@frame}}
+
+\endinput

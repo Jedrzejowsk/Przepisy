@@ -32,6 +32,7 @@
   borderline west={1.5pt}{0pt}{accent!55},left=8pt,right=0pt,top=1pt,bottom=1pt,
   before skip=6pt,after skip=4pt,fontupper=\small}
 % headings
+\usepackage{needspace}   % keep a subheading with what follows it
 \usepackage{titlesec}
 \titleformat{\chapter}[display]{\normalfont\bfseries\color{accent}}
   {\large\scshape rozdział \thechapter}{2pt}{\Huge}[\vspace{2pt}{\color{accent}\titlerule[0.8pt]}]
@@ -42,10 +43,20 @@
 \usepackage[titles]{tocloft}
 \renewcommand{\cftchapfont}{\bfseries\color{accent}}
 \renewcommand{\cftchappagefont}{\bfseries\color{accent}}
-\setlength{\cftbeforechapskip}{5pt}
-\renewcommand{\cftsecfont}{\small}
-\renewcommand{\cftsecpagefont}{\small}
-\setlength{\cftbeforesecskip}{0.5pt}
+\setlength{\cftbeforechapskip}{4pt}
+% levels: chapter > subdivision (### in markdown, section level) > recipe (subsection level)
+\setcounter{tocdepth}{2}
+\setlength{\cftsecindent}{0.8em}
+\setlength{\cftsubsecindent}{1.8em}
+\setlength{\cftsecnumwidth}{0pt}
+\setlength{\cftsubsecnumwidth}{0pt}
+\renewcommand{\cftsecfont}{\small\scshape\color{accent}}
+\renewcommand{\cftsecpagefont}{\small\color{accent}}
+\renewcommand{\cftsecleader}{\hfill}
+\setlength{\cftbeforesecskip}{2pt}
+\renewcommand{\cftsubsecfont}{\small}
+\renewcommand{\cftsubsecpagefont}{\small}
+\setlength{\cftbeforesubsecskip}{0.5pt}
 % running heads
 \usepackage{fancyhdr}
 \pagestyle{fancy}
@@ -62,11 +73,28 @@
 \setlength{\parskip}{4pt}
 \raggedbottom
 \setlength{\emergencystretch}{2em}
-\newcommand{\recipebody}[2]{\section*{#1}\phantomsection\addcontentsline{toc}{section}{#1}\label{#2}}
+\newcommand{\recipebody}[2]{\section*{#1}\phantomsection\addcontentsline{toc}{subsection}{#1}\label{#2}}
 \newcommand{\recipe}[2]{\clearpage\recipebody{#1}{#2}}
 \newcommand{\firstrecipe}[2]{\vspace{4pt}\recipebody{#1}{#2}}
+% subdivision inside a chapter (### in markdown): own page, own TOC line, running head "chapter · part"
+\newcommand{\partbody}[3]{{\Large\scshape\color{accent}#2\par}\vspace{2pt}{\color{accent!60}\rule{\linewidth}{0.5pt}}\par
+  \phantomsection\addcontentsline{toc}{section}{#2}\label{#3}\markboth{#1 · #2}{}\vspace{6pt}}
+\newcommand{\sauceparttop}[3]{\vspace{4pt}\partbody{#1}{#2}{#3}}
+\newcommand{\saucepart}[3]{\clearpage\partbody{#1}{#2}{#3}}
+\newcommand{\linktext}[1]{{\color{accent}#1}}   % in-text links: accent colour, no box or underline
 \newcommand{\subtitle}[1]{{\small\itshape\color{muted}#1}\par}
-\newcommand{\subhead}[1]{\par\vspace{4pt}{\color{accent}\bfseries #1}\par}
+% landscape pages (recipes with a table): swap the paper size; the theme frame follows \paperwidth/\paperheight
+\makeatletter
+\newcommand{\pageformat}[4]{\clearpage
+  \global\paperwidth=#1\relax \global\paperheight=#2\relax
+  \global\pagewidth=\paperwidth \global\pageheight=\paperheight
+  \global\textwidth=#3\relax \global\hsize=\textwidth \global\columnwidth=\textwidth \global\linewidth=\textwidth
+  \global\headwidth=\textwidth
+  \global\textheight=#4\relax \global\vsize=\textheight \global\@colht=\textheight \global\@colroom=\textheight}
+\makeatother
+\newcommand{\landscapeon}{\pageformat{210mm}{148mm}{178mm}{103mm}}
+\newcommand{\landscapeoff}{\pageformat{148mm}{210mm}{116mm}{165mm}}
+\newcommand{\subhead}[1]{\par\needspace{5\baselineskip}\vspace{4pt}{\color{accent}\bfseries #1}\par}
 
 \usepackage[hidelinks,pdftitle={Przepiśnik},pdfauthor={Grzegorz Jędrzejowski}]{hyperref}
 \begin{document}
@@ -86,12 +114,24 @@
 \vspace*{\fill}
 \clearpage
 \tableofcontents\thispagestyle{plain}
-\vfill
-{\small\color{muted} \textbf{Zapis:} składniki w grupach, rozdzielone „·”; „opcj.” = opcjonalnie; „domowa pasta chili” = \hyperref[r11]{Pasta chili z czosnkiem}.}
 \clearpage
-\chapter{Bazy}\label{r3}
+\chapter{Instrukcja}\label{r3}
 
-\firstrecipe{Wywar mętny (paitan) z kurczaka}{r4}
+\begin{enumerate}
+\item \textbf{Baza.} Wybierz bulion, jaki masz: \hyperref[r4]{\linktext{Bazy}}. Opcjonalnie: jeśli nie masz własnego, kup bazę drobiową lub wołową w słoiku.
+\item \textbf{Mięso.} Kaczka, królik, wołowina, wieprzowina, dorada, tofu itp.: \hyperref[r15]{\linktext{Białko}}.
+\item \textbf{Sos.} Danie obiadowe, np. curry, gochujang: \hyperref[r20]{\linktext{Sosy}}.
+\item \textbf{Dodatek.} Np. \hyperref[r54]{\linktext{ryż z goździkami}} albo \hyperref[r56]{\linktext{ziemniaki}}: \hyperref[r53]{\linktext{Dodatki}}.
+\item \textbf{Sałatka} (opcjonalnie): \hyperref[r57]{\linktext{Sałatki}}.
+
+
+
+\end{enumerate}
+\chapter{Bazy}\label{r4}
+
+Opcjonalnie: jeśli nie masz własnego bulionu, kup bazę drobiową lub wołową w słoiku.\par
+
+\firstrecipe{Wywar mętny (paitan) z kurczaka}{r5}
 \subtitle{Garnek 8 l · pod sosy i ramen · wieczór → noc → rano}
 
 \begin{enumerate}
@@ -101,12 +141,13 @@
 \item \textbf{Cedzenie i mrożenie.} Przelej przez bardzo gęste sito, mocno wyciskając resztki mięsa i warzyw. \textbf{Nie sól!} Zamroź w foremkach do lodu lub małych pojemnikach.
 
 \end{enumerate}
-\recipe{Rosół z resztek udek kurczaka}{r5}
+\landscapeon
+\recipe{Rosół z resztek udek kurczaka}{r6}
 \subtitle{Z ok. 4 kg udek · garnek 8–10 l · ok. 4 h}
 
 
 \begin{ingredients}
-\noindent \textbf{Składniki:} kości, skóra i resztki mięsa z ok. 4 kg udek · 2 duże marchewki · 2 korzenie pietruszki · 1 większy kawałek selera (albo 2 łodygi selera naciowego) · 2 pory (biała i jasnozielona część) · 2 cebule (opalone na patelni lub nad ogniem) · 5 ząbków czosnku (w łupinkach, rozgniecionych) · 3 liście laurowe · 5 ziaren ziela angielskiego · 10 ziaren czarnego pieprzu · sól do smaku · ok. 6–7 l zimnej wody · opcj.: pęczek natki pietruszki, gałązka lubczyku, kawałek imbiru (dla aromatu)
+\noindent \textbf{Składniki:} kości, skóra i resztki mięsa z ok. 4 kg udek · 2 duże marchewki · 2 korzenie pietruszki · 1 większy kawałek selera (albo 2 łodygi selera naciowego) · 2 pory (biała i jasnozielona część) · 2 cebule (opalone na patelni lub nad ogniem) · 5 ząbków czosnku (w łupinkach, rozgniecionych) · 3 liście laurowe · 5 ziaren ziela angielskiego · 10 ziaren czarnego pieprzu · sól do smaku · ok. 6–7 l zimnej wody · opcjonalnie: pęczek natki pietruszki, gałązka lubczyku, kawałek imbiru (dla aromatu)
 \end{ingredients}
 \textbf{Przygotowanie (15–20 min):} kości, skórę i resztki oczyść – nie trzeba bardzo dokładnie. Marchew, pietruszkę, seler grubo pokrój. Por wypłucz, duże kawałki. Cebulę przekrój na pół w łupinie i opal na suchej patelni (aż ciemna, nawet czarna na brzegach). Czosnek lekko rozgnieć w łupinie.\par
 
@@ -118,19 +159,19 @@
 \endfirsthead
 \endhead
 I – kości & 0:00–1:00 & Kości, skóra, resztki + zimna woda (6–7 l). Średni ogień, \textbf{bez przykrycia}. Zbieraj szumowiny; gdy zacznie delikatnie bulgotać – ogień na minimum. Cel: delikatne „mruganie”, NIE gotowanie. \textbf{Nie mieszaj!} \\
-\addlinespace[3pt]
+\addlinespace[1.5pt]
 II – warzywa & 1:00–2:30 & Po ok. 1 h (kości już oddają smak): marchew, pietruszka, seler, por, opalona cebula, czosnek. \textbf{Jeszcze bez przypraw i soli.} \\
-\addlinespace[3pt]
-III – aromaty & 2:30–3:30/\allowbreak{}4:00 & Po \textasciitilde{}2,5 h od startu: 3 liście laurowe, 5 ziaren ziela, 10 ziaren pieprzu, opcj. 1 gałązka lubczyku lub kilka gałązek natki, opcj. kawałeczek imbiru (1 cm – daje ciepło). \textbf{Nadal bez soli.} Minimalny ogień do ok. 3,5–4 h. \\
-\addlinespace[3pt]
+\addlinespace[1.5pt]
+III – aromaty & 2:30–3:30/\allowbreak{}4:00 & Po \textasciitilde{}2,5 h od startu: 3 liście laurowe, 5 ziaren ziela, 10 ziaren pieprzu, opcjonalnie 1 gałązka lubczyku lub kilka gałązek natki, opcjonalnie kawałeczek imbiru (1 cm – daje ciepło). \textbf{Nadal bez soli.} Minimalny ogień do ok. 3,5–4 h. \\
+\addlinespace[1.5pt]
 IV – cedzenie & 3:30/\allowbreak{}4:00 & Wyłącz gaz, odstaw na 15–20 min. Delikatnie przecedź przez gęste sito lub gazę nad dużą miską. Nie wstrząsaj garnkiem, nie mieszaj dna – tam najwięcej osadu. \\
-\addlinespace[3pt]
+\addlinespace[1.5pt]
 V – sól, przechowywanie & po & Dopiero teraz sól – np. 1 łyżeczka na początek, potem stopniowo. Schłodź (mniejsze pojemniki w zimnej wodzie – szybciej schodzi temperatura). Lodówka 4–5 dni; zamrażarka do 6 miesięcy (pojemniki, woreczki, silikonowe kostki). \\
 \bottomrule
 \end{xltabular}}\par
+\landscapeoff
 
-
-\recipe{Bulion z kaczki}{r6}
+\recipe{Bulion z kaczki}{r7}
 \subtitle{Ciemny, esencjonalny · 3–4 l · garnek min. 8 l}
 
 
@@ -138,10 +179,10 @@ V – sól, przechowywanie & po & Dopiero teraz sól – np. 1 łyżeczka na poc
 \noindent \textbf{Z 2 kaczek:} wszystkie kości, skrzydła, szyje, grzbiety, skóra, tłuszcz, resztki mięsa (piersi i udka – jeśli masz – zostaw do innych dań)
 
 \smallskip
-\noindent \textbf{Warzywa i przyprawy:} 3 duże cebule (jedna przekrojona na pół i przypalona na suchej patelni lub w piekarniku) · 2 marchewki, pokrojone · 1 pietruszka · ½ selera · 1 por · 1 główka czosnku (przekrojona na pół, nieobrana) · imbir ok. 4 cm (opcj. – profil azjatycki) · 1 łyżka czarnego pieprzu w ziarnach · 2 liście laurowe, kilka ziaren ziela angielskiego · 1–2 łyżki octu ryżowego lub jabłkowego (pomaga wyciągnąć kolagen z kości)
+\noindent \textbf{Warzywa i przyprawy:} 3 duże cebule (jedna przekrojona na pół i przypalona na suchej patelni lub w piekarniku) · 2 marchewki, pokrojone · 1 pietruszka · ½ selera · 1 por · 1 główka czosnku (przekrojona na pół, nieobrana) · imbir ok. 4 cm (opcjonalnie – profil azjatycki) · 1 łyżka czarnego pieprzu w ziarnach · 2 liście laurowe, kilka ziaren ziela angielskiego · 1–2 łyżki octu ryżowego lub jabłkowego (pomaga wyciągnąć kolagen z kości)
 
 \smallskip
-\noindent \textbf{Opcj.:} 1–2 łyżki jasnego sosu sojowego · kilka suszonych shiitake lub garść suszonej włoszczyzny · 1–2 gwiazdki anyżu
+\noindent \textbf{Opcjonalnie:} 1–2 łyżki jasnego sosu sojowego · kilka suszonych shiitake lub garść suszonej włoszczyzny · 1–2 gwiazdki anyżu
 \end{ingredients}
 \begin{enumerate}
 \item \textbf{Pieczenie.} Kości, skórę, resztki mięsa i warzywa (oprócz pora i pietruszki) ułóż na blasze. 200°C, 30–40 min, aż wszystko porządnie się przyrumieni (na brązowo, nie spalić). Przełóż do garnka.
@@ -149,7 +190,7 @@ V – sól, przechowywanie & po & Dopiero teraz sól – np. 1 łyżeczka na poc
 \item \textbf{Klarowanie i redukcja.} Po 4–5 h odcedź przez drobne sito lub gazę. Na mocny bulion bazowy do sosów – redukuj jeszcze o połowę (do ok. 2–2,5 l). Przestudź, zbierz z wierzchu tłuszcz (możesz zachować do smażenia – kaczy smalec).
 
 \end{enumerate}
-\recipe{Rosół z królika z kombu}{r7}
+\recipe{Rosół z królika z kombu}{r8}
 \subtitle{Ok. 3–3,5 l}
 
 
@@ -163,10 +204,10 @@ V – sól, przechowywanie & po & Dopiero teraz sól – np. 1 łyżeczka na poc
 \noindent \textbf{Przyprawy:} 3–4 ziarna ziela angielskiego · 6–8 ziaren pieprzu · 1–2 liście laurowe
 
 \smallskip
-\noindent \textbf{Opcj.:} mały kawałek imbiru (2 cm) · suszone shiitake 1–2 szt. · natka pietruszki na końcówkę
+\noindent \textbf{Opcjonalnie:} mały kawałek imbiru (2 cm) · suszone shiitake 1–2 szt. · natka pietruszki na końcówkę
 \end{ingredients}
 \begin{enumerate}
-\item Jak pozostałe rosoły (np. \hyperref[r5]{rosół z resztek udek}): kości i tusza do zimnej wody, powoli do wrzenia, zbieraj szumowiny, potem delikatne „mruganie”; warzywa, opalona cebula i przyprawy w trakcie, sól na końcu.
+\item Jak pozostałe rosoły (np. \hyperref[r6]{\linktext{rosół z resztek udek}}): kości i tusza do zimnej wody, powoli do wrzenia, zbieraj szumowiny, potem delikatne „mruganie”; warzywa, opalona cebula i przyprawy w trakcie, sól na końcu.
 \item \textbf{Kombu na samym końcu – po wyłączeniu ognia.}
 
 \end{enumerate}
@@ -174,8 +215,8 @@ V – sól, przechowywanie & po & Dopiero teraz sól – np. 1 łyżeczka na poc
 \textbf{Uwaga:} królik to słaba baza na wywar – lepiej sprawdzają się kurczak lub kaczka.
 \end{notebox}
 
-\recipe{Bulion wołowy (z goleni)}{r8}
-\subtitle{Część idzie do \hyperref[r40]{goleni w sosie grzybowym}}
+\recipe{Bulion wołowy (z goleni)}{r9}
+\subtitle{Część idzie do \hyperref[r47]{\linktext{goleni w sosie grzybowym}}}
 
 
 \begin{ingredients}
@@ -189,30 +230,30 @@ V – sól, przechowywanie & po & Dopiero teraz sól – np. 1 łyżeczka na poc
 
 \end{enumerate}
 \begin{notebox}
-\textbf{Porównanie:} \hyperref[r9]{wywar z pręgi} ma dłuższe czasy i wychodzi lepiej, ale zajmuje więcej czasu.
+\textbf{Porównanie:} \hyperref[r10]{\linktext{wywar z pręgi}} ma dłuższe czasy i wychodzi lepiej, ale zajmuje więcej czasu.
 \end{notebox}
 
-\recipe{Wywar wołowy esencjonalny (z pręgi)}{r9}
+\recipe{Wywar wołowy esencjonalny (z pręgi)}{r10}
 \subtitle{Z 3 kg pręgi wołowej z kością}
 
 
 \begin{ingredients}
-\noindent \textbf{Składniki:} ok. 1,5 kg kości i resztek po oddzieleniu mięsa · 2 marchewki, 1 pietruszka, kawałek selera (opcj. por) · 1 większa cebula (najlepiej opalona skórką nad płomieniem – dla koloru) · kilka ząbków czosnku (opcj.) · 2–3 liście laurowe, kilka ziaren pieprzu, ewent. ziele angielskie, sól do smaku · woda ok. 4–5 l · opcj. kawałek pieczonej kości szpikowej lub ogon wołowy
+\noindent \textbf{Składniki:} ok. 1,5 kg kości i resztek po oddzieleniu mięsa · 2 marchewki, 1 pietruszka, kawałek selera (opcjonalnie por) · 1 większa cebula (najlepiej opalona skórką nad płomieniem – dla koloru) · kilka ząbków czosnku (opcjonalnie) · 2–3 liście laurowe, kilka ziaren pieprzu, ewent. ziele angielskie, sól do smaku · woda ok. 4–5 l · opcjonalnie kawałek pieczonej kości szpikowej lub ogon wołowy
 \end{ingredients}
 \begin{enumerate}
-\item \textbf{Kości (opcj.):} po odcięciu mięsa zapiecz (200°C, 30–40 min), aż się zrumienią.
+\item \textbf{Kości (opcjonalnie):} po odcięciu mięsa zapiecz (200°C, 30–40 min), aż się zrumienią.
 \item \textbf{Wstępne płukanie:} kości do garnka, zimna woda, do wrzenia, zbierz szumowiny i odlej wodę – klarowniejszy wywar.
 \item \textbf{Zalanie:} kości (oraz warzywa i przyprawy) do czystego garnka, ok. 4–5 l zimnej wody.
 \item \textbf{Gotowanie:} zagotuj, potem zmniejsz ogień – ma delikatnie „mrugać”, nie wrzeć mocno. 6–8 h (lżejszy rosół) albo 8–12 h (bardzo esencjonalny, żelatynowy bulion).
 \item \textbf{Odcedzenie:} przez sitko lub gazę.
 
 \end{enumerate}
-\recipe{Stock rybny z dorady i shiitake}{r10}
-\subtitle{Ok. 1,2 l · do \hyperref[r19]{stir-fry z doradą}}
+\recipe{Stock rybny z dorady i shiitake}{r11}
+\subtitle{Ok. 1,2 l · do \hyperref[r25]{\linktext{stir-fry z doradą}}}
 
 
 \begin{ingredients}
-\noindent \textbf{Składniki:} resztki dorady (skóra, kręgosłup, głowy, ości – skrzela, żyłę kręgosłupową i oczy usunąć) · 1 średnia marchewka (plasterki) · 1 mała cebula, przekrojona na pół (opcj. lekko przypalona) · kawałek selera (plasterki) · 2–3 świeże shiitake (plasterki) · 3 cm świeżego imbiru (plasterki) · 2 świeże liście limonki kaffir · 30–50 ml sake lub białego wina włoskiego · 1,2 l wody · 1 łyżeczka soli · 2–3 ziarna pieprzu
+\noindent \textbf{Składniki:} resztki dorady (skóra, kręgosłup, głowy, ości – skrzela, żyłę kręgosłupową i oczy usunąć) · 1 średnia marchewka (plasterki) · 1 mała cebula, przekrojona na pół (opcjonalnie lekko przypalona) · kawałek selera (plasterki) · 2–3 świeże shiitake (plasterki) · 3 cm świeżego imbiru (plasterki) · 2 świeże liście limonki kaffir · 30–50 ml sake lub białego wina włoskiego · 1,2 l wody · 1 łyżeczka soli · 2–3 ziarna pieprzu
 \end{ingredients}
 \begin{enumerate}
 \item Na małym ogniu podsmaż resztki ryby i warzywa na 1 łyżeczce oleju sezamowego, aż lekko się zarumienią.
@@ -222,32 +263,18 @@ V – sól, przechowywanie & po & Dopiero teraz sól – np. 1 łyżeczka na poc
 \item Odcedź, resztki wyrzuć. Część odłóż do stir-fry, resztę zamroź.
 
 \end{enumerate}
-\recipe{Pasta chili z czosnkiem}{r11}
+\recipe{Pasta chili z czosnkiem}{r12}
 \subtitle{W przepisach także jako „ostra pasta paprykowa(-czosnkowa)”}
 
 
 \begin{ingredients}
-\noindent \textbf{Składniki:} ostre papryczki (ile masz, np. 200–300 g) · 2–3 ząbki czosnku · 1–2 łyżki oleju (najlepiej neutralnego: rzepakowy, słonecznikowy) · sól do smaku (ok. ½ łyżeczki na 200 g papryczek) · opcj. odrobina octu (np. jabłkowego) dla lepszej trwałości
+\noindent \textbf{Składniki:} ostre papryczki (ile masz, np. 200–300 g) · 2–3 ząbki czosnku · 1–2 łyżki oleju (najlepiej neutralnego: rzepakowy, słonecznikowy) · sól do smaku (ok. ½ łyżeczki na 200 g papryczek) · opcjonalnie odrobina octu (np. jabłkowego) dla lepszej trwałości
 \end{ingredients}
 \begin{enumerate}
 \item Papryczki umyj, usuń szypułki. Mniej ostro – wyjmij część pestek.
 \item Pokrój, do blendera z czosnkiem, olejem i solą; zblenduj na gładką pastę. Można też papryczki i czosnek najpierw krótko podsmaż na patelni.
 \item Spróbuj – ewent. więcej soli albo kilka kropli octu.
 \item \textbf{Przechowywanie:} słoiczek, na wierzchu cienka warstwa oleju, lodówka ok. 2–3 tygodnie; albo zamrażarka w kostkach lodu → gotowa porcja prosto na patelnię.
-
-\end{enumerate}
-\recipe{Marynata nocna do mięsa}{r12}
-\subtitle{Na ok. 1,2 kg mięsa · na noc · do dań z woka}
-
-
-\begin{ingredients}
-\noindent \textbf{Składniki:} ok. 100 ml sosu sojowego · olej sezamowy · czosnek w proszku · imbir w proszku · opcj. trawa cytrynowa w proszku · opcj. sos rybny · woda, jeśli trzeba · rano: skrobia ziemniaczana
-\end{ingredients}
-\begin{enumerate}
-\item Mięso pokrój w paski.
-\item Zalej sosem sojowym, dodaj olej sezamowy, czosnek i imbir w proszku (opcj. trawę cytrynową, sos rybny). Jeśli trzeba, dolej wody, żeby przykryć mięso. Wymieszaj.
-\item Na noc do lodówki.
-\item Rano dodaj skrobię ziemniaczaną, wymieszaj i smaż.
 
 
 
@@ -259,10 +286,10 @@ V – sól, przechowywanie & po & Dopiero teraz sól – np. 1 łyżeczka na poc
 
 
 \begin{ingredients}
-\noindent \textbf{Sos:} masło klarowane · 1 cebula · ok. 10 g imbiru · 2 ząbki czosnku · 1 papryka · ½ pomidora malinowego · 1 puszka krojonych pomidorów (400 g) · trochę octu ryżowego · trochę sosu sojowego · 1 łyżka ostrej pasty paprykowej (\hyperref[r11]{pasta chili}; ostrość zależy od pasty) · kmin rzymski na oko · kurkuma
+\noindent \textbf{Sos:} masło klarowane · 1 cebula · ok. 10 g imbiru · 2 ząbki czosnku · 1 papryka · ½ pomidora malinowego · 1 puszka krojonych pomidorów (400 g) · trochę octu ryżowego · trochę sosu sojowego · 1 łyżka ostrej pasty paprykowej (\hyperref[r12]{\linktext{pasta chili}}; ostrość zależy od pasty) · kmin rzymski na oko · kurkuma
 
 \smallskip
-\noindent \textbf{Na wierzch:} 6 jajek (lepiej małe niż duże) · ok. 6 łyżeczek mascarpone (można więcej), na zimno · odrobina płynnego miodu · opcj. ok. ½ mozzarelli light (125 g po odsączeniu), rwanej
+\noindent \textbf{Na wierzch:} 6 jajek (lepiej małe niż duże) · ok. 6 łyżeczek mascarpone (można więcej), na zimno · odrobina płynnego miodu · opcjonalnie ok. ½ mozzarelli light (125 g po odsączeniu), rwanej
 
 \smallskip
 \noindent \textbf{Podanie:} bajgiel z makiem zapiekany z obu stron
@@ -271,31 +298,217 @@ V – sól, przechowywanie & po & Dopiero teraz sól – np. 1 łyżeczka na poc
 \item Wszystko pokrój w kostkę. Paprykę: odetnij górę i dół, wytnij środek, ścianę boczną pokrój w paski, potem w kostkę.
 \item \textbf{Sos.} Na wolnym ogniu, na maśle klarowanym, smaż po kolei: cebula, imbir, czosnek, papryka, pomidor, pomidory z puszki, przyprawy. Mieszaj.
 \item \textbf{Odparowanie.} Smaż bez przykrycia. Próbuj robić w sosie dziury na jajka – gdy się utrzymują, sos jest gotowy.
-\item \textbf{Jajka.} Wbij jajka; upewnij się, że żadne nie jest zepsute, ale nie sprawdzaj ich nad patelnią. Opcj. mozzarella – można nią zrobić granice między jajkami.
+\item \textbf{Jajka.} Wbij jajka; upewnij się, że żadne nie jest zepsute, ale nie sprawdzaj ich nad patelnią. Opcjonalnie mozzarella – można nią zrobić granice między jajkami.
 \item \textbf{Pod przykryciem.} Przykryj, można trochę podnieść ogień. Za długo – żółtka nie będą na miękko; za krótko – białko się nie zetnie.
 \item \textbf{Na koniec.} Mascarpone na zimno, łyżką; polej odrobiną płynnego miodu, jako akcent.
 
 
 
 \end{enumerate}
-\chapter{Wok}\label{r15}
+\chapter{Białko}\label{r15}
 
-\firstrecipe{Chiński stir-fry z kremem tofu – 16 porcji}{r16}
-\subtitle{Kurczak, warzywa, kremowy sos tofu · z ryżem jaśminowym z octem ryżowym i goździkami (\hyperref[r46]{Ryż z goździkami})}
-\subtitle{3 kg kurczaka + 2,5 kg warzyw + 800 g tofu + 1 l bulionu}
+\firstrecipe{Drób}{r16}
+
+\subhead{Kurczak:}
+\subtitle{Krojenie i przygotowanie · marynaty: \hyperref[r19]{\linktext{Marynaty do drobiu}}}
 
 
 \begin{ingredients}
-\noindent \textbf{Mięso:} 3 kg piersi z kurczaka, cienkie paski
+\noindent \textbf{Krojenie:} cienkie paski (wok) · paski ok. 4 cm (stir-fry z makaronem) · cienkie paski lub kostka (czerwone curry) · kostka 2–3 cm (curry z masłem orzechowym) · duże kawałki (sos grzybowy)
 
 \smallskip
-\noindent \textbf{Marynata:} \hyperref[r12]{marynata nocna} – ok. 250 ml sosu sojowego na 3 kg; rano 2 łyżeczki skrobi ziemniaczanej
+\noindent \textbf{Obtoczenie (curry z masłem orzechowym, bezglutenowe):} 1300 g piersi, kostka 2–3 cm · 1,5 łyżeczki soli · 1 łyżeczka pieprzu · 2 łyżki skrobi ziemniaczanej lub kukurydzianej (\textbf{BEZ GLUTENU})
+
+\smallskip
+\noindent \textbf{Sól i pieprz (doenjang ramen):} cienkie paski; lekko sól, pieprz (ewent. odrobina skrobi ziemniaczanej – delikatniejszy)
+\end{ingredients}
+\subhead{Indyk:}
+
+
+\begin{ingredients}
+\noindent \textbf{Mielony:} najlepiej z udźca (\hyperref[r46]{\linktext{ragu}})
+
+\smallskip
+\noindent \textbf{Filet:} cienkie paski (\hyperref[r51]{\linktext{romesco}})
+\end{ingredients}
+\subhead{Kaczka:}
+
+
+\begin{ingredients}
+\noindent \textbf{Mięso:} mięso z kaczki (bez skóry, oczyszczone z dużych kawałków tłuszczu), paski
+
+\smallskip
+\noindent \textbf{Marynata:} \hyperref[r19]{\linktext{marynata nocna}} – ok. 85 ml sosu sojowego na 1 kg; rano 1,5 łyżeczki skrobi ziemniaczanej
+\end{ingredients}
+\recipe{Czerwone mięso}{r17}
+
+\subhead{Wołowina:}
+\subtitle{Kostka, paski, goleń}
+
+
+\begin{ingredients}
+\noindent \textbf{Kostka (gulasz):} chuda wołowina (np. udziec, rostbef). Oliwa w dużym garnku/\allowbreak{}patelni; wołowina na dużym ogniu 3–4 min do przyrumienienia. Zdejmij.
+
+\smallskip
+\noindent \textbf{Paski:} chuda wołowina (np. rostbef, łopatka), cienkie paski (\hyperref[r28]{\linktext{sos gochujang z miodem}}) · antrykot, rostbef, ligawa w cienkie plasterki (\hyperref[r30]{\linktext{korean stir-fry}})
+
+\smallskip
+\noindent \textbf{Goleń:} mięso, opcjonalnie marynata na noc i szybkowar – w przepisie \hyperref[r47]{\linktext{goleń w sosie grzybowym}}
+\end{ingredients}
+\subhead{Wieprzowina:}
+\subtitle{Polędwica w talarki · marynata: \hyperref[r19]{\linktext{Marynaty do czerwonego mięsa}}}
+
+
+\begin{ingredients}
+\noindent \textbf{Mięso:} polędwica wieprzowa (dokładnie oczyszczona), talarki
+
+\smallskip
+\noindent \textbf{Korean stir-fry:} polędwica w talarki, marynowana w sosie gochujang – w \hyperref[r30]{\linktext{przepisie}}
+\end{ingredients}
+\recipe{Ryby i zamienniki mięsa}{r18}
+
+\subhead{Ryby: zakup i filetowanie:}
+
+
+\begin{ingredients}
+\noindent \textbf{Kupowane ryby:} sandacz – go-to, 1–3 kg, celuj w 1,5 kg · pstrąg tęczowy (hodowlany) · okoń · łosoś bałtycki
+\end{ingredients}
+\subhead{Czyszczenie i filetowanie:}
+\begin{enumerate}
+\item Przepłucz wodą.
+\item Usuń łuski.
+\item Obetnij płetwy.
+\item Jeśli ryba nie była patroszona – wypatrosz: nacięcie na środku, usuń organy, żyły i skrzela.
+\item Filetuj wzdłuż kręgosłupa (V-cut).
+\item Przepłucz wodą, wytrzyj ręcznikiem papierowym.
+
+\end{enumerate}
+Zastosowanie: \hyperref[r37]{\linktext{czerwone curry z sandaczem}}, \hyperref[r24]{\linktext{stir-fry w sosie czosnkowo-imbirowym}}.\par
+
+\subhead{Tofu:}
+\subtitle{Mrożone, marynowane, smażone · marynata: \hyperref[r19]{\linktext{Marynaty: dorada i tofu}}}
+
+\begin{enumerate}
+\item \textbf{„Mięsna” faktura.} Całe, w opakowaniu, do zamrażarki (min. 8 h). Rozmrażaj w lodówce (kilka godzin) lub w temperaturze pokojowej. Odciśnij wodę (owiń ręcznikiem papierowym i dociśnij). Kostka ok. 2×2 cm. Opcjonalnie obtocz lekko w skrobi ziemniaczanej i podsmaż na rumiano – chrupiące z zewnątrz, sprężyste w środku.
+
+\end{enumerate}
+\landscapeon
+\recipe{Marynaty}{r19}
+
+\par{\small
+\begin{xltabular}{\linewidth}{@{}>{\hsize=0.545\hsize}X>{\hsize=1.333\hsize}X>{\hsize=1.152\hsize}X>{\hsize=0.970\hsize}X@{}}
+\toprule
+\textbf{\color{accent}Białko} & \textbf{\color{accent}Marynata} & \textbf{\color{accent}Czas} & \textbf{\color{accent}Przepis} \\
+\midrule
+\endfirsthead
+\endhead
+Kurczak, kaczka & \hyperref[r19]{\linktext{nocna}} & na noc & stir-fry, honey-gochujang, mango-paprykowy \\
+\addlinespace[1.5pt]
+Kurczak & \hyperref[r19]{\linktext{krótka}} & ok. 2 h+ & czerwone curry \\
+\addlinespace[1.5pt]
+Kurczak & \hyperref[r31]{\linktext{gochujang}} & min. 30 min (można na noc) & dak galbi \\
+\addlinespace[1.5pt]
+Kurczak & \hyperref[r19]{\linktext{ziołowa}} & na noc & wytrawny sos grzybowy \\
+\addlinespace[1.5pt]
+Wieprzowina & \hyperref[r19]{\linktext{sojowo-curry}} & min. 30 min, najlepiej co najmniej 3 h lub całą noc & sos orzechowy \\
+\addlinespace[1.5pt]
+Wieprzowina, wołowina & \hyperref[r30]{\linktext{gochujang}} & min. 30 min, najlepiej do 2 h & korean stir-fry \\
+\addlinespace[1.5pt]
+Wołowina (goleń) & \hyperref[r47]{\linktext{wino lub piwo}}, opcjonalnie & 8–12 h & goleń w sosie grzybowym \\
+\addlinespace[1.5pt]
+Sandacz & \hyperref[r19]{\linktext{sojowa z sake}} & 15–30 min & czerwone curry \\
+\addlinespace[1.5pt]
+Filety białej ryby & \hyperref[r19]{\linktext{ze skrobią}} & 15–20 min & stir-fry w sosie czosnkowo-imbirowym \\
+\addlinespace[1.5pt]
+Dorada & \hyperref[r19]{\linktext{sojowo-limonkowa}} (opcjonalnie) & nie podany & stir-fry z tofu i edamame \\
+\addlinespace[1.5pt]
+Tofu & \hyperref[r19]{\linktext{curry}} & 10–15 min & stir-fry z tofu i edamame \\
+\bottomrule
+\end{xltabular}}\par
+\landscapeoff
+
+\subhead{Marynata nocna:}
+\subtitle{Na ok. 1,2 kg mięsa · na noc · do dań z woka}
+
+
+\begin{ingredients}
+\noindent \textbf{Składniki:} ok. 100 ml sosu sojowego · olej sezamowy · czosnek w proszku · imbir w proszku · opcjonalnie trawa cytrynowa w proszku · opcjonalnie sos rybny · woda, jeśli trzeba · rano: skrobia ziemniaczana
+\end{ingredients}
+\begin{enumerate}
+\item Mięso pokrój w paski.
+\item Zalej sosem sojowym, dodaj olej sezamowy, czosnek i imbir w proszku (opcjonalnie trawę cytrynową, sos rybny). Jeśli trzeba, dolej wody, żeby przykryć mięso. Wymieszaj.
+\item Na noc do lodówki.
+\item Rano dodaj skrobię ziemniaczaną, wymieszaj i smaż.
+
+\end{enumerate}
+\begin{notebox}
+\textbf{Ilości w sosach:} ok. 250 ml sosu sojowego na 3 kg · ok. 100 ml na 1,2 kg · ok. 85 ml na 1 kg · ok. 75 ml na 900 g. Skrobia – ilość w przepisie sosu.
+\end{notebox}
+
+\subhead{Drób:}
+\subtitle{Kurczak · nocna: \hyperref[r19]{\linktext{marynata nocna}}}
+
+
+\begin{ingredients}
+\noindent \textbf{Krótka (czerwone curry), ok. 2 h+:} kurczak w cienkie paski lub kostkę. W misce sos sojowy, sake lub inny alkohol (opcjonalnie), imbir, czosnek; dodaj kurczaka, dobrze wymieszaj. Można dodać też pastę curry.
+
+\smallskip
+\noindent \textbf{Ziołowa (sos grzybowy), na noc:} 4 piersi (ok. 1 kg) w duże kawałki · 2–3 łyżki sosu sojowego · 2 łyżki oliwy · 2 ząbki czosnku (drobno) · 2 łyżeczki świeżego tymianku lub rozmarynu (drobno) · kilka kropli soku z cytryny · sól, świeżo zmielony pieprz. Wymieszaj, kurczak do marynaty; przykryj, lodówka na noc.
+
+\smallskip
+\noindent \textbf{Curry (tajski ramen, opcjonalnie):} odrobina czerwonej pasty curry + sos sojowy
+\end{ingredients}
+\subhead{Czerwone mięso:}
+\subtitle{Wieprzowina · goleń: w \hyperref[r47]{\linktext{przepisie}}}
+
+
+\begin{ingredients}
+\noindent \textbf{Sojowo-curry (sos orzechowy), min. 30 min, najlepiej co najmniej 3 h lub całą noc:} na 1,2 kg polędwicy wieprzowej (w talarki) · 60 ml jasnego sosu sojowego · 1 łyżeczka pasty z czerwonego curry · 15 ml oleju sezamowego · 1 łyżeczka miodu lub cukru trzcinowego (najlepiej rozpuścić w marynacie przed dodaniem mięsa) · 10 ml octu ryżowego · 1 łyżeczka startego imbiru /\allowbreak{} 3 g imbiru w proszku · 1 ząbek czosnku (posiekany) /\allowbreak{} 3 g czosnku w proszku · 50 ml sake lub wina Shaoxing
+\end{ingredients}
+\begin{enumerate}
+\item W kubku wymieszaj sos sojowy, pastę curry, olej, miód, ocet, imbir, czosnek, sake/\allowbreak{}Shaoxing; przelej do dużej miski. Polędwica w talarki, do marynaty, wymieszaj.
+
+\end{enumerate}
+\subhead{Ryby:}
+\subtitle{Sandacz, filety białej ryby}
+
+
+
+\begin{ingredients}
+\noindent \textbf{Sandacz (czerwone curry), 15–30 min:} cała ryba: oczyść, usuń skrzela, wnętrzności i ewent. ciemną krew wzdłuż kręgosłupa. Filety na kawałki 3–4 cm lub plastry. Mniej rybnego aromatu: filety na 1–2 min do wrzącej wody (blanch), odcedź, osusz ręcznikiem papierowym. Marynata: sos sojowy, sake, starty imbir (2–3 cm), czosnek (2–3 ząbki).
+
+\smallskip
+\noindent \textbf{Filety (stir-fry w sosie czosnkowo-imbirowym), 15–20 min:} 1 łyżka sosu sojowego · 1 łyżeczka cukru · 1 łyżka skrobi ziemniaczanej lub kukurydzianej · 1 łyżeczka oleju sezamowego (jeśli masz) · szczypta białego pieprzu (skrobia zabezpiecza rybę, żeby się nie rozpadła)
+\end{ingredients}
+\subhead{Dorada i tofu:}
+\subtitle{Do \hyperref[r25]{\linktext{stir-fry z tofu i edamame}}}
+
+
+
+\begin{ingredients}
+\noindent \textbf{Dorada (opcjonalnie):} 400–450 g filetów bez skóry, kostka 2–3 cm. 1–2 łyżeczki sosu sojowego · 1 łyżeczka soku z limonki lub odrobina octu ryżowego · ½ łyżeczki oleju sezamowego · (opcjonalnie drobno posiekany czosnek lub imbir)
+
+\smallskip
+\noindent \textbf{Tofu (curry), 10–15 min:} 300 g w kostkę · 1–2 łyżeczki czerwonej pasty curry · 1 łyżeczka sosu sojowego · 1 łyżeczka oleju sezamowego · (opcjonalnie starty imbir lub czosnek). Można lekko podsmażyć, żeby było zwarte.
+\end{ingredients}
+\chapter{Sosy}\label{r20}
+
+\sauceparttop{Sosy}{Stir-fry}{r21}
+
+\firstrecipe{Chiński stir-fry z kremem tofu – 16 porcji}{r22}
+\subtitle{Kurczak, warzywa, kremowy sos tofu · z ryżem jaśminowym z octem ryżowym i goździkami (\hyperref[r54]{\linktext{Ryż z goździkami}})}
+\subtitle{3 kg kurczaka + 2,5 kg warzyw + 800 g tofu + 1 l bulionu}
+\subtitle{Sprawdzone: kurczak (pierś) · bulion wołowy + rybny · ryż jaśminowy z octem ryżowym i goździkami}
+
+
+\begin{ingredients}
+\noindent \textbf{Baza:} 600 ml wołowego + 400 ml rybnego = 1 l (intensywny, nie za tłusty)
+
+\smallskip
+\noindent \textbf{Mięso:} 3 kg piersi z \hyperref[r16]{\linktext{kurczaka}}, cienkie paski · \hyperref[r19]{\linktext{marynata nocna}} – ok. 250 ml sosu sojowego na 3 kg; rano 2 łyżeczki skrobi ziemniaczanej
 
 \smallskip
 \noindent \textbf{Warzywa (ok. 2,5 kg):} 4 papryki (różne kolory, cienkie paski) · 4 marchewki (cienkie słupki) · 2 średnie cukinie (półplasterki) · 400 g fasolki (sojowa lub szparagowa, mrożona OK) · 2 duże cebule (półplasterki) · 6 ząbków czosnku · 6 cm świeżego imbiru, starty
-
-\smallskip
-\noindent \textbf{Bulion:} 600 ml wołowego + 400 ml rybnego = 1 l (intensywny, nie za tłusty)
 
 \smallskip
 \noindent \textbf{Sos:} 8 łyżek sosu sojowego · 2 łyżki sosu ostrygowego · 2 łyżki cukru brązowego · 2 łyżeczki octu ryżowego · 2 łyżeczki oleju sezamowego · 1–2 łyżki domowej pasty chili z czosnkiem (wg smaku) · ok. 700 ml bulionu (z miksu powyżej)
@@ -303,7 +516,7 @@ V – sól, przechowywanie & po & Dopiero teraz sól – np. 1 łyżeczka na poc
 \smallskip
 \noindent \textbf{Krem tofu (zagęstnik):} 800 g tofu (odsączone, najlepiej japońskie lub twarde) · ok. 300 ml bulionu (tego samego co do sosu; ilość zależy od tego, jak się miksuje i jak duży jest blender) · 1 łyżka sosu sojowego → zmiksuj na gładki krem (blender kielichowy lub ręczny)
 \end{ingredients}
-\textbf{Etap 1 – przygotowania.} Pokrój wszystko i przygotuj stanowisko (mięso, warzywa, sos, krem tofu). Buliony trzymaj ciepłe lub w termosie (łatwiej mieszać). Ryż ugotuj osobno – \hyperref[r46]{ryż z goździkami}.\par
+\textbf{Etap 1 – przygotowania.} Pokrój wszystko i przygotuj stanowisko (mięso, warzywa, sos, krem tofu). Buliony trzymaj ciepłe lub w termosie (łatwiej mieszać). Ryż ugotuj osobno – \hyperref[r54]{\linktext{ryż z goździkami}}.\par
 
 \textbf{Etap 2 – smażenie partiami} (wok/\allowbreak{}duża patelnia). Partia = tyle, ile się zmieści, byle mięso nie leżało warstwami jedno na drugim; liczba partii wynika z wielkości patelni. Na każdą partię:\par
 \begin{enumerate}
@@ -317,17 +530,18 @@ V – sól, przechowywanie & po & Dopiero teraz sól – np. 1 łyżeczka na poc
 \end{enumerate}
 Po wszystkich partiach bardzo dokładnie wymieszaj całość w garnku.\par
 
-\textbf{Etap 3 – konsystencja i finisz.} Za gęste → 100–200 ml gorącej wody lub bulionu. Za rzadkie → gotuj odkryte kilka minut. Dopraw sosem sojowym, octem ryżowym, odrobiną cukru – do smaku. Na koniec opcj. kilka kropel oleju sezamowego.\par
+\textbf{Etap 3 – konsystencja i finisz.} Za gęste → 100–200 ml gorącej wody lub bulionu. Za rzadkie → gotuj odkryte kilka minut. Dopraw sosem sojowym, octem ryżowym, odrobiną cukru – do smaku. Na koniec opcjonalnie kilka kropel oleju sezamowego.\par
 
-\recipe{Chiński stir-fry z makaronem i sosem z fasoli sojowej}{r17}
+\recipe{Chiński stir-fry z makaronem i sosem z fasoli sojowej}{r23}
 \subtitle{6 dużych porcji · ok. 40 min}
+\subtitle{Sprawdzone: kurczak (udka lub pierś) · bulion drobiowy · makaron pszenny}
 
 
 \begin{ingredients}
-\noindent \textbf{Mięso:} 1 kg kurczaka (udka lub pierś, bez skóry), cienkie paski ok. 4 cm
+\noindent \textbf{Baza:} 250–300 ml bulionu drobiowego (ciepłego; ten sam bulion, nie dodatkowy)
 
 \smallskip
-\noindent \textbf{Marynata:} \hyperref[r12]{marynata nocna} – ok. 85 ml sosu sojowego na 1 kg; rano 1 łyżeczka skrobi ziemniaczanej
+\noindent \textbf{Mięso:} 1 kg \hyperref[r16]{\linktext{kurczaka}} (udka lub pierś, bez skóry), cienkie paski ok. 4 cm · \hyperref[r19]{\linktext{marynata nocna}} – ok. 85 ml sosu sojowego na 1 kg; rano 1 łyżeczka skrobi ziemniaczanej
 
 \smallskip
 \noindent \textbf{Warzywa:} 1 marchewka (cienkie słupki) · 1 duża papryka (czerwona lub żółta, paski) · ½ dużej cukinii (półplasterki) · 250 g mrożonej zielonej fasoli sojowej (edamame) · 2 ząbki czosnku (drobno) · 2 cm imbiru (starty)
@@ -336,7 +550,7 @@ Po wszystkich partiach bardzo dokładnie wymieszaj całość w garnku.\par
 \noindent \textbf{Makaron:} 450–500 g pszennego (chow mein, egg noodles, ramen) → al dente, przepłucz zimną wodą, wymieszaj z łyżeczką oleju (żeby się nie kleił)
 
 \smallskip
-\noindent \textbf{Sos:} 3 łyżki sosu sojowego · 1 łyżka ostrygowego · 1 łyżeczka cukru brązowego lub miodu · 1 łyżeczka octu ryżowego (lub jabłkowego) · 1 łyżeczka oleju sezamowego · ½ łyżeczki skrobi rozpuszczonej w 1 łyżce wody · ½ łyżeczki pasty chili lub domowej pasty z czosnkiem · 2–3 łyżki puree z fasoli sojowej · 250–300 ml bulionu drobiowego (ciepłego; ten sam bulion, nie dodatkowy)
+\noindent \textbf{Sos:} 3 łyżki sosu sojowego · 1 łyżka ostrygowego · 1 łyżeczka cukru brązowego lub miodu · 1 łyżeczka octu ryżowego (lub jabłkowego) · 1 łyżeczka oleju sezamowego · ½ łyżeczki skrobi rozpuszczonej w 1 łyżce wody · ½ łyżeczki pasty chili lub domowej pasty z czosnkiem · 2–3 łyżki puree z fasoli sojowej · bulion (wyżej)
 
 \smallskip
 \noindent \textbf{Puree z fasoli sojowej:} ugotuj 250 g mrożonej fasoli 5–6 min, odcedź. Połowę (125 g) odłóż do sosu, drugą zachowaj w całości na później. Zmiksuj 125 g fasoli + 3–4 łyżki bulionu + 1 łyżeczkę sosu sojowego + szczyptę cukru → konsystencja gęstej śmietany /\allowbreak{} hummusu.
@@ -349,18 +563,19 @@ Po wszystkich partiach bardzo dokładnie wymieszaj całość w garnku.\par
 \item \textbf{Finisz.} Zdejmij z ognia, skrop łyżeczką oleju sezamowego; dymka lub sezam (jeśli masz).
 
 \end{enumerate}
-\recipe{Stir-fry z rybą i tofu w sosie czosnkowo-imbirowym}{r18}
+\recipe{Stir-fry w sosie czosnkowo-imbirowym}{r24}
 \subtitle{Ok. 8 porcji · z ryżem jaśminowym lub makaronem pszennym}
+\subtitle{Sprawdzone: ryba (dorsz, morszczuk, mintaj, sandacz) + tofu · bulion rybny lub drobiowy · ryż jaśminowy lub makaron pszenny}
 
 
 \begin{ingredients}
-\noindent \textbf{Białko:} filety z ryby (np. dorsz, morszczuk, mintaj, sandacz) 1,2–1,5 kg · tofu japońskie (mrożone, rozmrożone, odsączone) 400 g
+\noindent \textbf{Baza:} 250 ml bulionu (rybny lub drobiowy)
 
 \smallskip
-\noindent \textbf{Marynata do ryby:} 1 łyżka sosu sojowego · 1 łyżeczka cukru · 1 łyżka skrobi ziemniaczanej lub kukurydzianej · 1 łyżeczka oleju sezamowego (jeśli masz) · szczypta białego pieprzu → 15–20 min (skrobia zabezpiecza rybę, żeby się nie rozpadła)
+\noindent \textbf{Białko:} filety z ryby (np. dorsz, morszczuk, mintaj, sandacz) 1,2–1,5 kg – \hyperref[r19]{\linktext{marynata do filetów}} · tofu japońskie (mrożone, rozmrożone, odsączone) 400 g – \hyperref[r18]{\linktext{tofu}}
 
 \smallskip
-\noindent \textbf{Sos:} 2 łyżki domowej pasty chili z czosnkiem · 3 ząbki czosnku (drobno) · 2 cm imbiru (starty) · 4 łyżki sosu sojowego · 1 łyżka sosu ostrygowego (lub dodatkowa łyżka sojowego + odrobina cukru) · 1 łyżka octu ryżowego · 1 łyżeczka cukru (lub miodu) · 250 ml bulionu (rybny lub drobiowy) · 1 łyżeczka skrobi rozrobionej w 2 łyżkach wody
+\noindent \textbf{Sos:} 2 łyżki domowej pasty chili z czosnkiem · 3 ząbki czosnku (drobno) · 2 cm imbiru (starty) · 4 łyżki sosu sojowego · 1 łyżka sosu ostrygowego (lub dodatkowa łyżka sojowego + odrobina cukru) · 1 łyżka octu ryżowego · 1 łyżeczka cukru (lub miodu) · 1 łyżeczka skrobi rozrobionej w 2 łyżkach wody
 
 \smallskip
 \noindent \textbf{Warzywa (wg upodobania):} 1 czerwona papryka · 1 marchewka (cienkie plastry) · ½ brokuła lub garść fasolki szparagowej · 1 cebula · kilka grzybów (np. pieczarki lub suszone shiitake) · dymka lub szczypior na wierzch
@@ -374,21 +589,22 @@ Po wszystkich partiach bardzo dokładnie wymieszaj całość w garnku.\par
 \item \textbf{Podanie.} Dymka lub sezam. Najlepiej z ryżem jaśminowym lub makaronem pszennym.
 
 \end{enumerate}
-\recipe{Stir-fry z doradą, tofu i edamame}{r19}
-\subtitle{4 porcje · z ryżem kleistym · sos na \hyperref[r10]{stocku z dorady}}
+\recipe{Stir-fry z tofu i edamame}{r25}
+\subtitle{4 porcje · z ryżem kleistym · sos na \hyperref[r11]{\linktext{stocku z dorady}}}
+\subtitle{Sprawdzone: dorada + tofu · stock z dorady · ryż kleisty z octem ryżowym i goździkami}
 
 
 \begin{ingredients}
-\noindent \textbf{Dorada:} 400–450 g filetów bez skóry, kostka 2–3 cm. Opcj. marynata: 1–2 łyżeczki sosu sojowego · 1 łyżeczka soku z limonki lub odrobina octu ryżowego · ½ łyżeczki oleju sezamowego · (opcj. drobno posiekany czosnek lub imbir)
+\noindent \textbf{Baza:} 150–200 ml stocku z dorady
 
 \smallskip
-\noindent \textbf{Tofu:} 300 g w kostkę. Marynata: 1–2 łyżeczki czerwonej pasty curry · 1 łyżeczka sosu sojowego · 1 łyżeczka oleju sezamowego · (opcj. starty imbir lub czosnek) → 10–15 min. Można lekko podsmażyć, żeby było zwarte.
+\noindent \textbf{Białko:} dorada 400–450 g filetów bez skóry, kostka 2–3 cm, opcjonalnie \hyperref[r19]{\linktext{marynata}} · tofu 300 g w kostkę, \hyperref[r19]{\linktext{marynata curry}}
 
 \smallskip
 \noindent \textbf{Warzywa i aromaty:} 400 g edamame (ugotowane, odcedzone) · 2 średnie cukinie (półplasterki) · 2 marchewki (julienne lub cienkie półplasterki) · 1 czerwona papryka (paski) · 100–150 g świeżych shiitake (plasterki) · 3 ząbki czosnku (posiekane) · 2 cm imbiru (posiekany) · 1 świeże chili (plasterki) · 2–3 świeże liście kaffir (pokruszone) · 2 łyżki oleju sezamowego
 
 \smallskip
-\noindent \textbf{Sos:} 4 łyżki sosu sojowego · 2 łyżki ostrygowego · 1 łyżka rybnego · 2 łyżki octu ryżowego · 150–200 ml stocku z dorady · 2 łyżeczki skrobi ziemniaczanej + 3 łyżki zimnej wody
+\noindent \textbf{Sos:} 4 łyżki sosu sojowego · 2 łyżki ostrygowego · 1 łyżka rybnego · 2 łyżki octu ryżowego · 2 łyżeczki skrobi ziemniaczanej + 3 łyżki zimnej wody
 \end{ingredients}
 \begin{enumerate}
 \item Wok na średnim ogniu, 2 łyżki oleju sezamowego.
@@ -397,32 +613,35 @@ Po wszystkich partiach bardzo dokładnie wymieszaj całość w garnku.\par
 \item Tofu i edamame, delikatnie wymieszaj.
 \item Filety z dorady, sos i stock – 2–3 min, aż ryba się zetnie.
 \item Rozmieszana skrobia – mieszaj, aż sos zgęstnieje i otuli składniki.
-\item Opcj. skrop odrobiną oleju sezamowego.
+\item Opcjonalnie skrop odrobiną oleju sezamowego.
 
 \end{enumerate}
 \begin{notebox}
-\textbf{Podanie:} ryż kleisty ugotowany z octem ryżowym i 2 goździkami (\hyperref[r46]{Ryż z goździkami}). Resztę stocku zamroź w porcjach (zupy, sosy).
+\textbf{Podanie:} ryż kleisty ugotowany z octem ryżowym i 2 goździkami (\hyperref[r54]{\linktext{Ryż z goździkami}}). Resztę stocku zamroź w porcjach (zupy, sosy).
 \end{notebox}
 
-\recipe{Stir-fry z kurczakiem, tofu, dynią hokkaido i batatem}{r20}
+\recipe{Stir-fry z tofu, dynią hokkaido i batatem}{r26}
 \subtitle{6 porcji · z ryżem kleistym}
+\subtitle{Sprawdzone: kurczak + tofu · bulion rybny · ryż kleisty}
 
 
 \begin{ingredients}
-\noindent \textbf{Białko:} kurczak (pierś lub mięso z rosołu, w paski) 900 g · tofu japońskie (opakowanie, po zamrożeniu i rozmrożeniu) 200 g
+\noindent \textbf{Baza:} bulion rybny 180 ml
+
+\smallskip
+\noindent \textbf{Białko:} \hyperref[r16]{\linktext{kurczak}} (pierś lub mięso z rosołu, w paski) 900 g – cienkie paski; \hyperref[r19]{\linktext{marynata nocna}} (ok. 75 ml sosu sojowego na 900 g), rano 10 g skrobi ziemniaczanej · tofu japońskie (opakowanie, po zamrożeniu i rozmrożeniu) 200 g – \hyperref[r18]{\linktext{tofu}}
 
 \smallskip
 \noindent \textbf{Warzywa:} dynia hokkaido 500 g (waga ze skórką, bez pestek) · batat 350 g · papryka czerwona 200 g (1 duża) · cukinia 200 g (1 mała) · pak choi 250 g (2 średnie) · czosnek 10 g (ok. 2 ząbki) · imbir 10 g (ok. 1,5 cm) · świeże chili 5 g (1 mała, reguluj ostrość) · szczypiorek 20 g (pół pęczka) · ciecierzyca z puszki, odsączona (dodana na koniec)
 
 \smallskip
-\noindent \textbf{Płyny i przyprawy:} sos sojowy jasny 30 ml (do sosu) · sake 30 ml · wino białe półwytrawne 30 ml · bulion rybny 180 ml · ocet ryżowy 15 ml (1 łyżka) · olej roślinny (np. rzepakowy lub arachidowy) 40 ml · olej sezamowy 5 ml (na koniec)
+\noindent \textbf{Płyny i przyprawy:} sos sojowy jasny 30 ml (do sosu) · sake 30 ml · wino białe półwytrawne 30 ml · ocet ryżowy 15 ml (1 łyżka) · olej roślinny (np. rzepakowy lub arachidowy) 40 ml · olej sezamowy 5 ml (na koniec)
 
 \smallskip
 \noindent \textbf{Dodatki:} sezam uprażony 15 g · ryż kleisty 450 g surowego (\textasciitilde{}1,2 kg po ugotowaniu)
 \end{ingredients}
 \begin{enumerate}
-\item \textbf{Tofu – „mięsna” faktura.} Całe, w opakowaniu, do zamrażarki (min. 8 h). Rozmrażaj w lodówce (kilka godzin) lub w temperaturze pokojowej. Odciśnij wodę (owiń ręcznikiem papierowym i dociśnij). Kostka ok. 2×2 cm. Opcj. obtocz lekko w skrobi ziemniaczanej i podsmaż na rumiano – chrupiące z zewnątrz, sprężyste w środku.
-\item \textbf{Kurczak – marynata.} Cienkie paski; \hyperref[r12]{marynata nocna} (ok. 75 ml sosu sojowego na 900 g). Rano dodaj 10 g skrobi ziemniaczanej i wymieszaj.
+\item \textbf{Tofu i kurczak.} Tofu – „mięsna” faktura, kostka ok. 2×2 cm (\hyperref[r18]{\linktext{tofu}}). Kurczak – marynata nocna.
 \item \textbf{Dynia i batat.} Dynię przekrój na pół, usuń pestki (warto odłożyć do uprażenia). Skórki NIE obieraj – jest jadalna i zmięknie. Cienkie słupki/\allowbreak{}półplastry ok. 0,5 cm grubości, 5–6 cm długości. Batata obierz, pokrój podobnie – półplastry 0,5 cm. \textbf{Ważne:} cienko – inaczej w stir-fry będą zbyt twarde.
 \item \textbf{Pozostałe warzywa.} Papryka i cukinia – cienkie paski. Pak choi – wzdłuż na ćwiartki. Chili – drobno. Czosnek i imbir – bardzo drobno lub starte. Szczypiorek posiekany do wykończenia.
 \item \textbf{Smażenie} (wok lub szeroka patelnia):
@@ -441,21 +660,43 @@ Po wszystkich partiach bardzo dokładnie wymieszaj całość w garnku.\par
 \item \textbf{Podanie.} Gorące, z kleistym ryżem; posyp prażonym sezamem (15 g) i szczypiorkiem (20 g).
 
 \end{enumerate}
-\recipe{Honey-gochujang chicken z ciecierzycą i winem}{r21}
-\subtitle{8 porcji · wok lub duży garnek · ok. 45 min}
+\saucepart{Sosy}{Gochujang}{r27}
+
+\firstrecipe{Sos gochujang z miodem i sezamem}{r28}
+\subtitle{6 porcji}
+\subtitle{Sprawdzone: wołowina · ryż jaśminowy}
 
 
 \begin{ingredients}
-\noindent \textbf{Mięso:} 1,2 kg kurczaka (udka lub pierś), paski
+\noindent \textbf{Mięso:} 700 g chudej \hyperref[r17]{\linktext{wołowiny}} (np. rostbef, łopatka), cienkie paski
 
 \smallskip
-\noindent \textbf{Marynata:} \hyperref[r12]{marynata nocna} – ok. 100 ml sosu sojowego na 1,2 kg; rano 1 łyżeczka skrobi ziemniaczanej
+\noindent \textbf{Składniki:} 1 duża cebula (piórka) · 2 ząbki czosnku (drobno) · 2 łyżki gochujang · 3 łyżki sosu sojowego · 1½ łyżki miodu · 1 łyżka octu ryżowego lub soku z limonki · 1 łyżeczka oleju sezamowego · 1 łyżka sezamu · 1 łyżka oleju do smażenia
+\end{ingredients}
+\begin{enumerate}
+\item Cebula i czosnek na oleju, do miękkości.
+\item Wołowina – krótko na dużym ogniu (2–3 min).
+\item W miseczce wymieszaj gochujang, sos sojowy, miód, ocet, olej sezamowy.
+\item Sos na patelnię, zmniejsz ogień, duś 10 min.
+\item Sezam, ewent. szczypiorek. Do ryżu jaśminowego, ogórka kiszonego lub kimchi.
+
+\end{enumerate}
+\recipe{Honey-gochujang z ciecierzycą i winem}{r29}
+\subtitle{8 porcji · wok lub duży garnek · ok. 45 min}
+\subtitle{Sprawdzone: kurczak (udka lub pierś) · bulion wołowo-drobiowy}
+
+
+\begin{ingredients}
+\noindent \textbf{Baza:} 900 ml bulionu (wołowo-drobiowego, jaki masz rozmrożony)
+
+\smallskip
+\noindent \textbf{Mięso:} 1,2 kg \hyperref[r16]{\linktext{kurczaka}} (udka lub pierś), paski · \hyperref[r19]{\linktext{marynata nocna}} – ok. 100 ml sosu sojowego na 1,2 kg; rano 1 łyżeczka skrobi ziemniaczanej
 
 \smallskip
 \noindent \textbf{Warzywa:} 1 papryka (czerwona lub żółta, paski) · 1 cukinia (półplasterki) · 1 marchewka (cienkie półplasterki lub julienne) · 1 puszka ciecierzycy (odsączona, przepłukana)
 
 \smallskip
-\noindent \textbf{Sos:} 3 ząbki czosnku (drobno) · 2 cm imbiru (starty) · 1,5 łyżki gochujang · 3 łyżki sosu sojowego · 2 łyżki miodu · 1 łyżka octu ryżowego lub soku z cytryny · 100 ml białego wina (wytrawne lub półwytrawne) · 900 ml bulionu (wołowo-drobiowego, jaki masz rozmrożony) · 1,5 łyżeczki skrobi ziemniaczanej + 2 łyżki wody (do zagęszczenia)
+\noindent \textbf{Sos:} 3 ząbki czosnku (drobno) · 2 cm imbiru (starty) · 1,5 łyżki gochujang · 3 łyżki sosu sojowego · 2 łyżki miodu · 1 łyżka octu ryżowego lub soku z cytryny · 100 ml białego wina (wytrawne lub półwytrawne) · 1,5 łyżeczki skrobi ziemniaczanej + 2 łyżki wody (do zagęszczenia)
 
 \smallskip
 \noindent \textbf{Wykończenie:} prażony sezam · szczypiorek lub dymka · ewent. kilka kropli oleju sezamowego
@@ -466,27 +707,27 @@ Po wszystkich partiach bardzo dokładnie wymieszaj całość w garnku.\par
 \item \textbf{Sos.} Cały bulion (900 ml) + 2 łyżki sosu sojowego, 1 łyżka miodu, 1 łyżka octu/\allowbreak{}soku z cytryny, reszta gochujang (ok. ½ łyżki). Zmniejsz ogień, gotuj odkryte 20–25 min, aż sos zredukuje się o ok. ⅓.
 \item \textbf{Ciecierzyca i cukinia.} Gotuj jeszcze 10 min – ciecierzyca wchłonie sos, cukinia lekko zmięknie.
 \item \textbf{Zagęść i dopraw.} Skrobia z wodą do sosu, 2–3 min, aż szklisty i gęsty. \textbf{Przyprawy dobieraj, próbując} – w krokach idą 2 łyżki sosu sojowego i 1 łyżka miodu, resztę dodawaj stopniowo do smaku. Spróbuj: słodsze → łyżeczka miodu; bardziej wytrawne → kilka kropel octu lub limonki.
-\item \textbf{Wykończenie.} Z ognia, sezam i szczypiorek; opcj. kilka kropli oleju sezamowego.
+\item \textbf{Wykończenie.} Z ognia, sezam i szczypiorek; opcjonalnie kilka kropli oleju sezamowego.
 
 \end{enumerate}
-\recipe{Korean gochujang stir-fry}{r22}
-\subtitle{6 porcji · na ostro · wieprzowina lub wołowina}
+\recipe{Korean gochujang stir-fry}{r30}
+\subtitle{6 porcji · na ostro · sprawdzone: wieprzowina lub wołowina, ryż}
 
 
 \begin{ingredients}
-\noindent \textbf{Mięso:} 750 g polędwicy wieprzowej lub 650–700 g wołowiny (np. antrykot, rostbef, ligawa) · 1,5 łyżki oleju roślinnego do smażenia
+\noindent \textbf{Baza:} bulion do kroku 5 (ilość nie ustalona – tyle, by podgrzać i połączyć składniki)
 
 \smallskip
-\noindent \textbf{Sos/\allowbreak{}marynata:} 3 czubate łyżki gochujang · 2 łyżki sosu sojowego · 1,5 łyżki oleju sezamowego · 1,5 łyżki cukru trzcinowego lub miodu · 3 ząbki czosnku (posiekane lub przeciśnięte) · 1,5 łyżeczki startego imbiru · 1,5 łyżki octu ryżowego lub soku z limonki · 2–3 łyżki wody (tylko jeśli sos zbyt gęsty) · opcj. 1 łyżka jasnej pasty miso
+\noindent \textbf{Mięso:} 750 g polędwicy \hyperref[r17]{\linktext{wieprzowej}} lub 650–700 g \hyperref[r17]{\linktext{wołowiny}} (np. antrykot, rostbef, ligawa) · 1,5 łyżki oleju roślinnego do smażenia
 
 \smallskip
-\noindent \textbf{Warzywa:} 1 duża cebula lub 2 małe (piórka) · 2 marchewki (cienkie słupki) · 2 papryki (np. czerwona i żółta) · 1 cukinia (kostka) · kapusta pekińska 200–300 g · 3–4 łodygi szczypiorku · opcj. 150 g grzybów (np. pieczarki lub shiitake)
+\noindent \textbf{Sos/\allowbreak{}marynata:} 3 czubate łyżki gochujang · 2 łyżki sosu sojowego · 1,5 łyżki oleju sezamowego · 1,5 łyżki cukru trzcinowego lub miodu · 3 ząbki czosnku (posiekane lub przeciśnięte) · 1,5 łyżeczki startego imbiru · 1,5 łyżki octu ryżowego lub soku z limonki · 2–3 łyżki wody (tylko jeśli sos zbyt gęsty) · opcjonalnie 1 łyżka jasnej pasty miso
 
 \smallskip
-\noindent \textbf{Bulion:} do kroku 5 (ilość nie ustalona – tyle, by podgrzać i połączyć składniki)
+\noindent \textbf{Warzywa:} 1 duża cebula lub 2 małe (piórka) · 2 marchewki (cienkie słupki) · 2 papryki (np. czerwona i żółta) · 1 cukinia (kostka) · kapusta pekińska 200–300 g · 3–4 łodygi szczypiorku · opcjonalnie 150 g grzybów (np. pieczarki lub shiitake)
 
 \smallskip
-\noindent \textbf{Do podania:} ryż biały lub brązowy (ok. 2–2,5 szklanki suchego; zob. \hyperref[r46]{Ryż z goździkami}) · sezam · opcj. jajko sadzone (6 szt. – podnosi białko do \textasciitilde{}35 g/\allowbreak{}porcję) · kimchi
+\noindent \textbf{Do podania:} ryż biały lub brązowy (ok. 2–2,5 szklanki suchego; zob. \hyperref[r54]{\linktext{Ryż z goździkami}}) · sezam · opcjonalnie jajko sadzone (6 szt. – podnosi białko do \textasciitilde{}35 g/\allowbreak{}porcję) · kimchi
 \end{ingredients}
 \begin{enumerate}
 \item Mięso w cienkie plasterki (polędwica wieprzowa – w talarki), zamarynuj w sosie min. 30 min, najlepiej do 2 h.
@@ -497,12 +738,16 @@ Po wszystkich partiach bardzo dokładnie wymieszaj całość w garnku.\par
 \item Na ryżu; sezam, szczypiorek, ewent. jajko sadzone.
 
 \end{enumerate}
-\recipe{Dak galbi}{r23}
+\recipe{Dak galbi}{r31}
 \subtitle{Koreański kurczak w ostrym sosie gochujang z warzywami · 6 porcji}
+\subtitle{Sprawdzone: kurczak (udka) · ryż jaśminowy lub kleisty}
 
 
 \begin{ingredients}
-\noindent \textbf{Mięso i warzywa:} 900 g filetów z udka (najlepiej bez skóry) · 1 duża marchewka (cienkie paski) · 1 batat (cienkie plasterki) · 1 czerwona papryka · 1 cebula · 200 g kapusty pekińskiej lub białej · 2 zielone cebulki (do podania) · 2 łyżki oleju sezamowego
+\noindent \textbf{Mięso:} 900 g filetów z udka \hyperref[r16]{\linktext{kurczaka}} (najlepiej bez skóry)
+
+\smallskip
+\noindent \textbf{Warzywa:} 1 duża marchewka (cienkie paski) · 1 batat (cienkie plasterki) · 1 czerwona papryka · 1 cebula · 200 g kapusty pekińskiej lub białej · 2 zielone cebulki (do podania) · 2 łyżki oleju sezamowego
 
 \smallskip
 \noindent \textbf{Marynata/\allowbreak{}sos:} 3 łyżki gochujang · 1 łyżka sosu sojowego · 1 łyżka pasty miso (lub dodatkowy sos sojowy) · 1 łyżka miodu lub syropu z agawy · 1 łyżka octu ryżowego · 2 ząbki czosnku (drobno) · 1 łyżeczka imbiru (starty) · 1 łyżeczka oleju sezamowego
@@ -516,45 +761,36 @@ Po wszystkich partiach bardzo dokładnie wymieszaj całość w garnku.\par
 
 \end{enumerate}
 \begin{notebox}
-\textbf{Opcj. do podania:} szczypiorek i sezam + żółtko marynowane w sosie sojowym albo shimeji obsmażone na maśle.
+\textbf{Opcjonalnie do podania:} szczypiorek i sezam + żółtko marynowane w sosie sojowym albo shimeji obsmażone na maśle.
 \end{notebox}
 \begin{notebox}
 \textbf{Makro (porcja z ryżem):} białko \textasciitilde{}38–42 g · tłuszcz \textasciitilde{}18–22 g · węglowodany \textasciitilde{}35–45 g (zależnie od ilości ryżu i warzyw)
 \end{notebox}
 
-\recipe{Wołowina w sosie gochujang z miodem i sezamem}{r24}
-\subtitle{6 porcji}
+\saucepart{Sosy}{Inne azjatyckie}{r32}
 
-
-\begin{ingredients}
-\noindent \textbf{Składniki:} 700 g chudej wołowiny (np. rostbef, łopatka), cienkie paski · 1 duża cebula (piórka) · 2 ząbki czosnku (drobno) · 2 łyżki gochujang · 3 łyżki sosu sojowego · 1½ łyżki miodu · 1 łyżka octu ryżowego lub soku z limonki · 1 łyżeczka oleju sezamowego · 1 łyżka sezamu · 1 łyżka oleju do smażenia
-\end{ingredients}
-\begin{enumerate}
-\item Cebula i czosnek na oleju, do miękkości.
-\item Wołowina – krótko na dużym ogniu (2–3 min).
-\item W miseczce wymieszaj gochujang, sos sojowy, miód, ocet, olej sezamowy.
-\item Sos na patelnię, zmniejsz ogień, duś 10 min.
-\item Sezam, ewent. szczypiorek. Do ryżu jaśminowego, ogórka kiszonego lub kimchi.
-
-\end{enumerate}
-\recipe{Tajski kurczak z bazylią}{r25}
+\firstrecipe{Tajski sos z bazylią}{r33}
 \subtitle{6 porcji · 30–40 min · na domowym rosole}
+\subtitle{Sprawdzone: kurczak (udka) · bulion drobiowy /\allowbreak{} rosół · ryż jaśminowy}
 
 
 \begin{ingredients}
-\noindent \textbf{Mięso:} 900 g udek z kurczaka (bez skóry i kości, paski lub kostka)
+\noindent \textbf{Baza:} 300 ml bulionu drobiowego /\allowbreak{} rosołu (domowy, klarowny)
 
 \smallskip
-\noindent \textbf{Aromaty:} 5–6 ząbków czosnku · 2–4 papryczki chili (tajskie bird's eye – ostrość do smaku) · 1 cebula (piórka lub piórka z półkrążków) · 1 marchewka (opcj., cienkie paski lub julienne)
+\noindent \textbf{Mięso:} 900 g udek z \hyperref[r16]{\linktext{kurczaka}} (bez skóry i kości, paski lub kostka)
 
 \smallskip
-\noindent \textbf{Sos:} 300 ml bulionu drobiowego /\allowbreak{} rosołu (domowy, klarowny) · 2,5 łyżki jasnego sosu sojowego · 1 łyżka rybnego · 1 łyżka ostrygowego · 1 łyżeczka ciemnego sosu sojowego (opcj.) · 1,5 łyżeczki cukru (najlepiej palmowego lub trzcinowego) · sok z 1 limonki lub 1 łyżka octu ryżowego · 1 łyżeczka skrobi ziemniaczanej lub kukurydzianej + 2 łyżki wody
+\noindent \textbf{Aromaty:} 5–6 ząbków czosnku · 2–4 papryczki chili (tajskie bird's eye – ostrość do smaku) · 1 cebula (piórka lub piórka z półkrążków) · 1 marchewka (opcjonalnie, cienkie paski lub julienne)
+
+\smallskip
+\noindent \textbf{Sos:} 2,5 łyżki jasnego sosu sojowego · 1 łyżka rybnego · 1 łyżka ostrygowego · 1 łyżeczka ciemnego sosu sojowego (opcjonalnie) · 1,5 łyżeczki cukru (najlepiej palmowego lub trzcinowego) · sok z 1 limonki lub 1 łyżka octu ryżowego · 1 łyżeczka skrobi ziemniaczanej lub kukurydzianej + 2 łyżki wody
 
 \smallskip
 \noindent \textbf{Zioła:} duża garść tajskiej bazylii (sweet basil lub holy basil)
 
 \smallskip
-\noindent \textbf{Do podania:} ryż jaśminowy · opcj. jajko sadzone
+\noindent \textbf{Do podania:} ryż jaśminowy · opcjonalnie jajko sadzone
 \end{ingredients}
 \begin{enumerate}
 \item \textbf{Pasta chili-czosnkowa.} Posiekaj lub utrzyj w moździerzu czosnek i chili; odstaw.
@@ -572,21 +808,22 @@ Po wszystkich partiach bardzo dokładnie wymieszaj całość w garnku.\par
 \textbf{Białko:} kurczak 900 g ≈ 180 g białka → ok. 30 g na porcję
 \end{notebox}
 
-\recipe{Kaczka w ostrym sosie mango-paprykowym}{r26}
-\subtitle{6–8 porcji · na \hyperref[r6]{bulionie z kaczki}}
+\recipe{Ostry sos mango-paprykowy}{r34}
+\subtitle{6–8 porcji · na \hyperref[r7]{\linktext{bulionie z kaczki}}}
+\subtitle{Sprawdzone: kaczka · bulion z kaczki}
 
 
 \begin{ingredients}
-\noindent \textbf{Mięso:} 1 kg mięsa z kaczki (bez skóry, oczyszczone z dużych kawałków tłuszczu), paski
+\noindent \textbf{Baza:} 400–500 ml bulionu kaczego (ewent. pół na pół z drobiowym – delikatniej)
 
 \smallskip
-\noindent \textbf{Marynata:} \hyperref[r12]{marynata nocna} – ok. 85 ml sosu sojowego na 1 kg; rano 1,5 łyżeczki skrobi ziemniaczanej
+\noindent \textbf{Mięso:} 1 kg \hyperref[r16]{\linktext{kaczki}}, paski, marynata nocna; rano 1,5 łyżeczki skrobi ziemniaczanej
 
 \smallskip
-\noindent \textbf{Sos:} 2 łyżki domowej ostrej pasty paprykowo-czosnkowej lub 1 łyżka czerwonej pasty curry · 2 łyżki oleju (lub tłuszczu z kaczki) · 1 cebula (cienko) · 1 marchewka (cienkie paski) · 1 papryka (paski) · 1 świeże mango, dojrzałe ale jędrne, w kostkę (½ do sosu, ½ na koniec dla świeżości) · 1 łyżka sosu sojowego · 1 łyżeczka octu ryżowego lub soku z limonki · 1 łyżeczka cukru trzcinowego (dla balansu przy bardzo ostrej paście) · 400–500 ml bulionu kaczego (ewent. pół na pół z drobiowym – delikatniej)
+\noindent \textbf{Sos:} 2 łyżki domowej ostrej pasty paprykowo-czosnkowej lub 1 łyżka czerwonej pasty curry · 2 łyżki oleju (lub tłuszczu z kaczki) · 1 cebula (cienko) · 1 marchewka (cienkie paski) · 1 papryka (paski) · 1 świeże mango, dojrzałe ale jędrne, w kostkę (½ do sosu, ½ na koniec dla świeżości) · 1 łyżka sosu sojowego · 1 łyżeczka octu ryżowego lub soku z limonki · 1 łyżeczka cukru trzcinowego (dla balansu przy bardzo ostrej paście)
 
 \smallskip
-\noindent \textbf{Opcj.:} ½ łyżeczki kurkumy lub papryki wędzonej (kolor) · 1 łyżka mleka kokosowego (łagodzi ostrość – niekonieczne)
+\noindent \textbf{Opcjonalnie:} ½ łyżeczki kurkumy lub papryki wędzonej (kolor) · 1 łyżka mleka kokosowego (łagodzi ostrość – niekonieczne)
 \end{ingredients}
 \begin{enumerate}
 \item \textbf{Kaczka.} Rozgrzej wok/\allowbreak{}dużą patelnię; zamarynowana kaczka partiami – krótko obsmaż do lekkiego przyrumienienia. Odłóż (nie musi być całkiem miękka – dojdzie w sosie).
@@ -596,90 +833,91 @@ Po wszystkich partiach bardzo dokładnie wymieszaj całość w garnku.\par
 \item \textbf{Smak końcowy.} Za słodkie → więcej soku z limonki; za ostre → odrobina cukru; brak głębi → odrobina sosu sojowego.
 
 \end{enumerate}
-\recipe{Wieprzowina w sosie orzechowym}{r27}
-\subtitle{Z brokułem (lub cukinią) i papryką · 6 porcji · z ryżem jaśminowym lub makaronem ryżowym}
+\saucepart{Sosy}{Curry}{r35}
+
+\firstrecipe{Curry z masłem orzechowym}{r36}
+\subtitle{Bezglutenowe · duża porcja: 6–8 porcji · 40–50 min}
+\subtitle{Sprawdzone: kurczak (pierś) · bulion kaczy lub drobiowy}
 
 
 \begin{ingredients}
-\noindent \textbf{Mięso i marynata:} 1,2 kg polędwicy wieprzowej (dokładnie oczyszczonej, w talarki) · 60 ml jasnego sosu sojowego · 1 łyżeczka pasty z czerwonego curry · 15 ml oleju sezamowego · 1 łyżeczka miodu lub cukru trzcinowego (najlepiej rozpuścić w marynacie przed dodaniem mięsa) · 10 ml octu ryżowego · 1 łyżeczka startego imbiru /\allowbreak{} 3 g imbiru w proszku · 1 ząbek czosnku (posiekany) /\allowbreak{} 3 g czosnku w proszku · 50 ml sake lub wina Shaoxing
+\noindent \textbf{Baza:} 200–250 ml bulionu (kaczy lub drobiowy)
 
 \smallskip
-\noindent \textbf{Warzywa:} 1 duża cukinia (kostka) /\allowbreak{} 1 średni brokuł (małe różyczki) · 2 czerwone papryki (paski) · opcj. 1 ostra papryczka (na ostro) · 2 łyżki oleju sezamowego · 1 ząbek czosnku (posiekany) · 1 łyżeczka startego imbiru · z brokułem: 3 łyżki wody lub bulionu (opcj., gdy brokuł za twardy)
+\noindent \textbf{Mięso:} 1300 g piersi z \hyperref[r16]{\linktext{kurczaka}}, kostka 2–3 cm, obtoczona (sól, pieprz, skrobia – \textbf{BEZ GLUTENU})
 
 \smallskip
-\noindent \textbf{Sos orzechowy:} 4 łyżeczki pasty z czerwonego curry · 6 łyżek gładkiego masła orzechowego · 400 ml mleczka kokosowego · 2 łyżki sosu sojowego · 2 łyżeczki miodu · 2 łyżeczki sosu rybnego · 2 łyżeczki octu ryżowego lub soku z limonki · 1 szklanka wody (opcj., gdy sos za gęsty)
-
-\smallskip
-\noindent \textbf{Do podania:} ryż jaśminowy lub makaron ryżowy · opcj. posiekana kolendra i prażone orzeszki ziemne
+\noindent \textbf{Sos:} 2 duże cebule (posiekane) · 5 ząbków czosnku (posiekane) · 30 g świeżego imbiru (drobno starty) · 1–2 czerwone papryki (paski) · 2 marchewki (półplasterki, opcjonalnie) · 1 cukinia (półplasterki) · 2–3 łyżki oleju do smażenia · 1 puszka pomidorów krojonych (400 g) lub własne sosy pomidorowe · 250 ml mleczka kokosowego (może być light) · 4 czubate łyżki masła orzechowego 100\% · 2 łyżki bezglutenowego sosu sojowego (tamari) · 1 łyżka miodu lub syropu klonowego · sok z ½ limonki (opcjonalnie) · 1 łyżeczka domowej ostrej pasty paprykowej · 1–2 łyżeczki curry w proszku lub 1 łyżka czerwonej pasty curry (opcjonalnie)
 \end{ingredients}
 \begin{enumerate}
-\item \textbf{Marynowanie.} W kubku wymieszaj sos sojowy, pastę curry, olej, miód, ocet, imbir, czosnek, sake/\allowbreak{}Shaoxing; przelej do dużej miski. Polędwica w talarki, do marynaty, wymieszaj. Min. 30 min (najlepiej co najmniej 3 h lub całą noc).
+\item \textbf{Kurczak.} Kostkę obtocz w soli, pieprzu i skrobi. Obsmaż na oleju i wyjmij.
+\item \textbf{Warzywa.} Na tej samej patelni podsmaż cebulę, czosnek, imbir, potem papryki, marchew i cukinię; dodaj pastę paprykową i curry.
+\item \textbf{Bulion i masło orzechowe.} Wlej bulion, a zaraz po nim masło orzechowe. Łatwiej: najpierw rozmieszaj masło orzechowe z bulionem w osobnym naczyniu i wlej razem – samo masło bywa trudno wmieszać.
+\item \textbf{Sos.} Pomidory, mleczko kokosowe, tamari, miód; kurczak z powrotem, gotuj do połączenia smaków. Na koniec opcjonalnie sok z limonki.
+
+\end{enumerate}
+\recipe{Czerwone curry z bakłażanem i cukinią}{r37}
+\subtitle{Z kurczakiem albo z sandaczem · z ryżem jaśminowym lub basmati}
+\subtitle{Sprawdzone: kurczak (pierś) · bulion wołowy lub drobiowy · ryż jaśminowy lub basmati; sandacz · bulion warzywny lub z kurczaka (lub z sandacza i z kurczaka) · ryż jaśminowy lub basmati}
+
+
+\begin{ingredients}
+\noindent \textbf{Baza:} 1 szklanka bulionu · z kurczakiem: wołowy /\allowbreak{} drobiowy · z sandaczem: najlepiej warzywny lub z kurczaka – może być mieszanka dwóch bulionów: z sandacza i z kurczaka
+
+\smallskip
+\noindent \textbf{Mięso:} 1 kg piersi z \hyperref[r16]{\linktext{kurczaka}}, cienkie paski lub kostka, marynata krótka \textbf{albo} ok. 1–1,2 kg filetu z sandacza (lub 1 cała ryba, podzielona na filety; \hyperref[r18]{\linktext{zakup i filetowanie}}), \hyperref[r19]{\linktext{blanch i marynata}}
+
+\smallskip
+\noindent \textbf{Składniki:} 1 (średni) bakłażan · 1–2 cukinie · sos sojowy · olej sezamowy (do smażenia) · 1 puszka mleka kokosowego (ok. 400 ml) · 2–3 łyżki czerwonej pasty curry (wg ostrości) · 1 łyżka cukru brązowego /\allowbreak{} syropu z agawy /\allowbreak{} miodu (opcjonalnie) · 1 łyżeczka sosu rybnego (wlewaj kroplami i sprawdzaj, jak zmienia się zapach i smak – łatwo przesadzić) · sok z 1 limonki /\allowbreak{} liście limonki · świeża kolendra (do dekoracji) · ocet ryżowy
+\end{ingredients}
+\begin{enumerate}
+\item \textbf{Marynata.} Kurczak: ok. 2 h+; sandacz: 15–30 min (zob. \hyperref[r19]{\linktext{Marynaty do drobiu}}, \hyperref[r19]{\linktext{Marynaty do ryb}}).
+\item \textbf{Warzywa.} Bakłażan i cukinia w plastry lub półplastry (bakłażan możesz wcześniej posolić na 15 min – mniej gorzki; potem spłucz i osusz). Można je lekko podsmażyć na oleju sezamowym albo dodać od razu do curry.
+\item \textbf{Curry z kurczakiem.} Olej sezamowy na dużej patelni/\allowbreak{}woku; kurczak 5–7 min, aż lekko zarumieniony i gotowy – wyjmij. Na tej samej patelni pasta curry 1–2 min, aż pachnie. Warzywa na oleju sezamowym, polej sosem sojowym i octem ryżowym, duś do miękkości. Mleko kokosowe i bulion – mieszaj do połączenia. Kurczak z powrotem; sos rybny, cukier (jeśli używasz) i sok z limonki.
+\item \textbf{Curry z sandaczem.} Olej sezamowy w woku/\allowbreak{}dużej patelni; pasta 1–2 min, aż pachnie. Warzywa + odrobina sosu sojowego i octu ryżowego, duś 3–5 min, aż lekko zmiękną. Mleko kokosowe i bulion – wymieszaj na jednolity sos. Zamarynowany sandacz, delikatnie wymieszaj; 5–7 min, aż ryba ugotowana, ale nie rozpadająca się. Sos rybny, cukier (jeśli używasz), sok z limonki.
+\item \textbf{Podanie.} Ryż jaśminowy lub basmati; świeża kolendra, opcjonalnie liście limonki.
+
+\end{enumerate}
+\begin{notebox}
+\textbf{Wskazówki (sandacz):} sandacz dopiero pod koniec – szybko się gotuje, max 7 min w sosie. Blanch + marynata = bez rybnego aromatu. Bulion warzywny lub lekki z sandacza wzbogaca smak bez nadmiernej rybności.
+\end{notebox}
+
+\recipe{Sos orzechowy}{r38}
+\subtitle{Z brokułem (lub cukinią) i papryką · 6 porcji · z ryżem jaśminowym lub makaronem ryżowym}
+\subtitle{Sprawdzone: wieprzowina · ryż jaśminowy lub makaron ryżowy}
+
+
+\begin{ingredients}
+\noindent \textbf{Mięso:} 1,2 kg polędwicy, talarki, \hyperref[r19]{\linktext{marynata sojowo-curry}}
+
+\smallskip
+\noindent \textbf{Warzywa:} 1 duża cukinia (kostka) /\allowbreak{} 1 średni brokuł (małe różyczki) · 2 czerwone papryki (paski) · opcjonalnie 1 ostra papryczka (na ostro) · 2 łyżki oleju sezamowego · 1 ząbek czosnku (posiekany) · 1 łyżeczka startego imbiru · z brokułem: 3 łyżki wody lub bulionu (opcjonalnie, gdy brokuł za twardy)
+
+\smallskip
+\noindent \textbf{Sos orzechowy:} 4 łyżeczki pasty z czerwonego curry · 6 łyżek gładkiego masła orzechowego · 400 ml mleczka kokosowego · 2 łyżki sosu sojowego · 2 łyżeczki miodu · 2 łyżeczki sosu rybnego · 2 łyżeczki octu ryżowego lub soku z limonki · 1 szklanka wody (opcjonalnie, gdy sos za gęsty)
+
+\smallskip
+\noindent \textbf{Do podania:} ryż jaśminowy lub makaron ryżowy · opcjonalnie posiekana kolendra i prażone orzeszki ziemne
+\end{ingredients}
+\begin{enumerate}
+\item \textbf{Marynowanie.} Min. 30 min (najlepiej co najmniej 3 h lub całą noc) – \hyperref[r19]{\linktext{marynata sojowo-curry}}.
 \item \textbf{Smażenie mięsa.} Wok na wysokim ogniu, 1 łyżka oleju; wieprzowina \textbf{PARTIAMI}, 3–4 min do zarumienienia. \textbf{Uwaga:} olej strzela po wrzuceniu zamarynowanego mięsa – można się poparzyć. Usmażone przekładaj na głęboki talerz, smaż kolejne partie. Resztkę marynaty z dna talerza zachowaj, ale nie dodawaj teraz na wok. Soki puszczane przez mięso zostaw na patelni (chyba że jest ich bardzo dużo). Na koniec odlej te soki i resztę marynaty do mięsa na talerzu.
 \item \textbf{Warzywa.} Kolejna łyżka oleju. Brokuł 2–3 min, często mieszając. Odsuń na bok, czosnek i imbir kilka sekund. Papryka i cukinia – 1 min. Brokuł za twardy → 3 łyżki wody/\allowbreak{}bulionu, przykryj, duś 30 s. Wersja bez brokuła: ok. 15 ml sosu sojowego + 5 ml octu ryżowego, duś do miękkości.
 \item \textbf{Sos orzechowy.} Ogień średni. Pasta curry do warzyw, 30 s. Najpierw mleczko kokosowe i masło orzechowe – wymieszaj, podgrzej. Potem sos sojowy, miód, ocet, sos rybny – \textbf{po jednym i stopniowo}, nie od razu całą dawkę; próbuj, jak każdy składnik zmienia smak. Mały ogień 3–4 min, mieszając, do zgęstnienia; za gęsty → trochę wody.
 \item \textbf{Połączenie.} Mięso z powrotem, dokładnie wymieszaj. 1–2 min na bardzo małym ogniu (nic nie może się przypalić) – aż całość gorąca. Sos może zacząć wrzeć, ale nie doprowadzaj do wrzenia w całej objętości.
 \item \textbf{Podanie.} Ryż jaśminowy lub makaron ryżowy; kolendra i prażone orzeszki.
 
-
-
 \end{enumerate}
-\chapter{Curry}\label{r28}
-
-\firstrecipe{Curry z masłem orzechowym i kurczakiem}{r29}
-\subtitle{Bezglutenowe · duża porcja: 6–8 porcji · 40–50 min}
+\recipe{Tikka masala}{r39}
+\subtitle{Z kurczakiem, ciecierzycą i masłem orzechowym · 6 porcji}
+\subtitle{Sprawdzone: kurczak (pierś) · ryż jaśminowy}
 
 
 \begin{ingredients}
-\noindent \textbf{Kurczak (1300 g):} 1300 g piersi, kostka 2–3 cm · 1,5 łyżeczki soli · 1 łyżeczka pieprzu · 2 łyżki skrobi ziemniaczanej lub kukurydzianej (\textbf{BEZ GLUTENU})
+\noindent \textbf{Mięso:} 900 g piersi z \hyperref[r16]{\linktext{kurczaka}}
 
 \smallskip
-\noindent \textbf{Sos:} 2 duże cebule (posiekane) · 5 ząbków czosnku (posiekane) · 30 g świeżego imbiru (drobno starty) · 1–2 czerwone papryki (paski) · 2 marchewki (półplasterki, opcj.) · 1 cukinia (półplasterki) · 2–3 łyżki oleju do smażenia · 1 puszka pomidorów krojonych (400 g) lub własne sosy pomidorowe · 200–250 ml bulionu (kaczy lub drobiowy) · 250 ml mleczka kokosowego (może być light) · 4 czubate łyżki masła orzechowego 100\% · 2 łyżki bezglutenowego sosu sojowego (tamari) · 1 łyżka miodu lub syropu klonowego · sok z ½ limonki (opcj.) · 1 łyżeczka domowej ostrej pasty paprykowej · 1–2 łyżeczki curry w proszku lub 1 łyżka czerwonej pasty curry (opcj.)
-\end{ingredients}
-\begin{enumerate}
-\item \textbf{Kurczak.} Kostkę obtocz w soli, pieprzu i skrobi. Obsmaż na oleju i wyjmij.
-\item \textbf{Warzywa.} Na tej samej patelni podsmaż cebulę, czosnek, imbir, potem papryki, marchew i cukinię; dodaj pastę paprykową i curry.
-\item \textbf{Bulion i masło orzechowe.} Wlej bulion, a zaraz po nim masło orzechowe. Łatwiej: najpierw rozmieszaj masło orzechowe z bulionem w osobnym naczyniu i wlej razem – samo masło bywa trudno wmieszać.
-\item \textbf{Sos.} Pomidory, mleczko kokosowe, tamari, miód; kurczak z powrotem, gotuj do połączenia smaków. Na koniec opcj. sok z limonki.
-
-\end{enumerate}
-\recipe{Czerwone curry z kurczakiem, bakłażanem i cukinią}{r30}
-\subtitle{Z ryżem jaśminowym lub basmati}
-
-
-\begin{ingredients}
-\noindent \textbf{Składniki:} 1 bakłażan · 1 lub 2 cukinie · 1 kg piersi z kurczaka · sos sojowy · sake lub inny alkohol (opcj.) · imbir i czosnek · olej sezamowy (do smażenia) · 1 puszka mleka kokosowego (ok. 400 ml) · 2–3 łyżki czerwonej pasty curry (wg ostrości) · 1 łyżka cukru brązowego /\allowbreak{} syropu z agawy /\allowbreak{} miodu (opcj.) · 1 szklanka bulionu wołowego /\allowbreak{} drobiowego · 1 łyżeczka sosu rybnego (wlewaj kroplami i sprawdzaj, jak zmienia się zapach i smak – łatwo przesadzić) · sok z 1 limonki /\allowbreak{} liście limonki · świeża kolendra (do dekoracji) · ocet ryżowy
-\end{ingredients}
-\begin{enumerate}
-\item \textbf{Marynata.} Kurczak w cienkie paski lub kostkę. W misce sos sojowy, sake, imbir, czosnek; dodaj kurczaka, dobrze wymieszaj. Ok. 2 h+. Można dodać też pastę curry.
-\item \textbf{Warzywa.} Bakłażan i cukinia w plastry lub półplastry (bakłażan możesz wcześniej posolić na 15 min – mniej gorzki). Można je usmażyć z odrobiną oleju albo dodać od razu do curry.
-\item \textbf{Curry.} Olej sezamowy na dużej patelni/\allowbreak{}woku; kurczak 5–7 min, aż lekko zarumieniony i gotowy – wyjmij. Na tej samej patelni pasta curry 1–2 min, aż pachnie. Warzywa na oleju sezamowym, polej sosem sojowym i octem ryżowym, duś do miękkości. Mleko kokosowe i bulion – mieszaj do połączenia. Kurczak z powrotem; sos rybny, cukier (jeśli używasz) i sok z limonki.
-\item \textbf{Podanie.} Ryż jaśminowy lub basmati, świeża kolendra.
-
-\end{enumerate}
-\recipe{Czerwone curry z sandaczem, bakłażanem i cukinią}{r31}
-\subtitle{Ryba: \hyperref[r53]{zakup i filetowanie}}
-
-
-\begin{ingredients}
-\noindent \textbf{Składniki:} 1 średni bakłażan · 1–2 cukinie · ok. 1–1,2 kg filetu z sandacza (lub 1 cała ryba, podzielona na filety) · sos sojowy · sake lub inny alkohol (opcj.) · 2–3 cm świeżego imbiru · 2–3 ząbki czosnku · olej sezamowy (do smażenia) · 1 puszka mleka kokosowego (ok. 400 ml) · 2–3 łyżki czerwonej pasty curry · 1 łyżka cukru brązowego /\allowbreak{} syropu z agawy /\allowbreak{} miodu (opcj.) · 1 szklanka bulionu (najlepiej warzywnego lub z kurczaka – może być mieszanka dwóch bulionów: z sandacza i z kurczaka) · 1 łyżeczka sosu rybnego (dodawaj kroplami i próbuj) · sok z 1 limonki /\allowbreak{} liście limonki · świeża kolendra · ocet ryżowy
-\end{ingredients}
-\begin{enumerate}
-\item \textbf{Sandacz.} Cała ryba: oczyść, usuń skrzela, wnętrzności i ewent. ciemną krew wzdłuż kręgosłupa. Filety na kawałki 3–4 cm lub plastry. Mniej rybnego aromatu: filety na 1–2 min do wrzącej wody (blanch), odcedź, osusz ręcznikiem papierowym. Marynata: sos sojowy, sake, starty imbir, czosnek – 15–30 min.
-\item \textbf{Warzywa.} Bakłażan w półplastry, posól na 15 min, spłucz i osusz. Cukinie w plastry lub półplastry. Można lekko podsmażyć na oleju sezamowym lub dodać od razu do curry.
-\item \textbf{Curry.} Olej sezamowy w woku/\allowbreak{}dużej patelni; pasta 1–2 min, aż pachnie. Warzywa + odrobina sosu sojowego i octu ryżowego, duś 3–5 min, aż lekko zmiękną. Mleko kokosowe i bulion – wymieszaj na jednolity sos. Zamarynowany sandacz, delikatnie wymieszaj; 5–7 min, aż ryba ugotowana, ale nie rozpadająca się. Sos rybny, cukier (jeśli używasz), sok z limonki.
-\item \textbf{Podanie.} Ryż jaśminowy lub basmati; kolendra, opcj. liście limonki.
-
-\end{enumerate}
-\begin{notebox}
-\textbf{Wskazówki:} sandacz dopiero pod koniec – szybko się gotuje, max 7 min w sosie. Blanch + marynata = bez rybnego aromatu. Bulion warzywny lub lekki z sandacza wzbogaca smak bez nadmiernej rybności.
-\end{notebox}
-
-\recipe{Tikka masala}{r32}
-\subtitle{Z kurczakiem, ciecierzycą i masłem orzechowym · 6 porcji}
-
-
-\begin{ingredients}
-\noindent \textbf{Składniki:} 900 g piersi z kurczaka · 2 puszki ciecierzycy · 2 cebule, 4 ząbki czosnku, 2 cm imbiru · 2 puszki pomidorów · 200 ml śmietanki kokosowej /\allowbreak{} gęstego jogurtu greckiego (10\%) · 2 łyżki gładkiego masła orzechowego · 2 łyżki koncentratu pomidorowego · 2 łyżki masła klarowanego lub ghee (do smażenia)
+\noindent \textbf{Składniki:} 2 puszki ciecierzycy · 2 cebule, 4 ząbki czosnku, 2 cm imbiru · 2 puszki pomidorów · 200 ml śmietanki kokosowej /\allowbreak{} gęstego jogurtu greckiego (10\%) · 2 łyżki gładkiego masła orzechowego · 2 łyżki koncentratu pomidorowego · 2 łyżki masła klarowanego lub ghee (do smażenia)
 
 \smallskip
 \noindent \textbf{Przyprawy:} 3 łyżeczki garam masala · 1 łyżeczka cynamonu · ½ łyżeczki kardamonu · 1 łyżeczka ziaren kolendry (rozgniecionych) · chili · sól
@@ -694,20 +932,19 @@ Po wszystkich partiach bardzo dokładnie wymieszaj całość w garnku.\par
 \item Masło orzechowe + śmietanka kokosowa – wymieszaj, już nie gotuj intensywnie. \textbf{Jogurt:} dodawaj na końcu i nie gotuj (może się zwarzyć) – najlepiej zahartuj go odrobiną gorącego sosu.
 \item Z ryżem; posyp nerkowcami i kolendrą.
 
-
-
 \end{enumerate}
-\chapter{Ramen}\label{r33}
+\saucepart{Sosy}{Ramen}{r40}
 
-\firstrecipe{Doenjang ramen z kurczakiem i shimeji}{r34}
+\firstrecipe{Doenjang ramen z shimeji}{r41}
 \subtitle{8 dużych porcji · ok. 1 h}
+\subtitle{Sprawdzone: kurczak · bulion wołowy + drobiowy · makaron ramenowy lub cienki pszenny}
 
 
 \begin{ingredients}
-\noindent \textbf{Bulion i baza:} 1,2 l bulionu wołowego · 0,8 l bulionu drobiowego · 3 łyżki pasty doenjang · 1 łyżka sosu sojowego · 1 łyżka sosu ostrygowego (opcj.) · 1 łyżeczka cukru brązowego lub miodu · 100 ml białego wina lub sake · 2 łyżeczki oleju sezamowego · 3 ząbki czosnku (drobno) · 2 łyżeczki świeżego imbiru (starty)
+\noindent \textbf{Bulion i baza:} 1,2 l bulionu wołowego · 0,8 l bulionu drobiowego · 3 łyżki pasty doenjang · 1 łyżka sosu sojowego · 1 łyżka sosu ostrygowego (opcjonalnie) · 1 łyżeczka cukru brązowego lub miodu · 100 ml białego wina lub sake · 2 łyżeczki oleju sezamowego · 3 ząbki czosnku (drobno) · 2 łyżeczki świeżego imbiru (starty)
 
 \smallskip
-\noindent \textbf{Mięso:} 1 kg filetu z kurczaka (piersi lub udka bez skóry) · sól, pieprz, odrobina skrobi ziemniaczanej (opcj., do obtoczenia)
+\noindent \textbf{Mięso:} 1 kg filetu z \hyperref[r16]{\linktext{kurczaka}} (piersi lub udka bez skóry) · sól, pieprz, odrobina skrobi ziemniaczanej (opcjonalnie, do obtoczenia)
 
 \smallskip
 \noindent \textbf{Warzywa:} 300 g grzybów shimeji · 2 średnie marchewki (cienkie paski) · 1 papryka (żółta lub czerwona) · 1 duża cebula (piórka) · 2 łyżki oleju roślinnego do smażenia
@@ -727,33 +964,45 @@ Po wszystkich partiach bardzo dokładnie wymieszaj całość w garnku.\par
 \item \textbf{Podanie.} Do miski makaron → zalej gorącym ramenem (mięso + warzywa + shimeji). Na wierzch szczypior, sezam, kilka kropli oleju chili.
 
 \end{enumerate}
-\recipe{Tajski ramen z kurczakiem}{r35}
+\recipe{Tajski ramen}{r42}
 \subtitle{6 porcji}
+\subtitle{Sprawdzone: kurczak · bulion drobiowy · makaron ramen lub udon}
 
 
 \begin{ingredients}
-\noindent \textbf{Bulion:} 2 l bulionu drobiowego (domowy lub dobra kostka) · 2 łyżki czerwonej pasty curry · 1 łyżka jasnej pasty miso · 400 ml mleka kokosowego · 2 łyżki sosu rybnego · 1 łyżeczka cukru trzcinowego (lub brązowego) · sok z 1 limonki · 1 łodyga trawy cytrynowej (rozgnieciona) · imbir ok. 5 cm (plasterki) · 3 ząbki czosnku (rozgniecione) · 2 liście limonki kaffir (jeśli masz)
+\noindent \textbf{Baza:} 2 l bulionu drobiowego (domowy lub dobra kostka)
 
 \smallskip
-\noindent \textbf{Dodatki:} 500 g piersi lub udka z kurczaka (można wcześniej zamarynować w sosie sojowym i curry) · 400 g makaronu ramen lub udon · grzyby shiitake lub boczniaki (świeże lub suszone) · jajka na półmiękko (6–7 min) · świeża kolendra · dymka · kiełki fasoli mung · papryczka chili (opcj.)
+\noindent \textbf{Mięso:} 500 g piersi lub udka z \hyperref[r16]{\linktext{kurczaka}} (można wcześniej zamarynować w sosie sojowym i curry)
+
+\smallskip
+\noindent \textbf{Do bulionu:} 2 łyżki czerwonej pasty curry · 1 łyżka jasnej pasty miso · 400 ml mleka kokosowego · 2 łyżki sosu rybnego · 1 łyżeczka cukru trzcinowego (lub brązowego) · sok z 1 limonki · 1 łodyga trawy cytrynowej (rozgnieciona) · imbir ok. 5 cm (plasterki) · 3 ząbki czosnku (rozgniecione) · 2 liście limonki kaffir (jeśli masz)
+
+\smallskip
+\noindent \textbf{Dodatki:} 400 g makaronu ramen lub udon · grzyby shiitake lub boczniaki (świeże lub suszone) · jajka na półmiękko (6–7 min) · świeża kolendra · dymka · kiełki fasoli mung · papryczka chili (opcjonalnie)
 \end{ingredients}
 \begin{enumerate}
 \item \textbf{Bulion.} W dużym garnku pasta curry na łyżce oleju, 1–2 min, aż pachnie. Czosnek, imbir, trawa cytrynowa, kaffir – chwilę. Bulion i mleko kokosowe; miso, sos rybny, cukier. Mały ogień 20–30 min. Pod koniec sok z limonki; spróbuj i dopraw (sos rybny, limonka, cukier).
-\item \textbf{Kurczak.} W plasterkach, na oleju – aż się zrumieni i ugotuje. Opcj. wcześniej marynata: odrobina czerwonej pasty curry + sos sojowy.
+\item \textbf{Kurczak.} W plasterkach, na oleju – aż się zrumieni i ugotuje. Opcjonalnie wcześniej marynata: odrobina czerwonej pasty curry + sos sojowy.
 \item \textbf{Makaron i dodatki.} Makaron wg instrukcji. Jajka na półmiękko, obrane, przekrojone na pół. Grzyby podsmaż osobno albo wrzuć do bulionu na kilka minut przed końcem.
 \item \textbf{Podanie.} Do miski makaron, kurczak, grzyby, jajko; zalej gorącym bulionem. Kolendra, dymka, kiełki, chili.
 
-
-
 \end{enumerate}
-\chapter{Gulasze i dania duszone}\label{r36}
+\saucepart{Sosy}{Gulasze}{r43}
 
-\firstrecipe{Gulasz meksykański}{r37}
+\firstrecipe{Gulasz meksykański}{r44}
 \subtitle{6 porcji · z ryżem, tortillami lub komosą ryżową}
+\subtitle{Sprawdzone: wołowina · bulion wołowy lub warzywny · ryż, tortille lub komosa ryżowa}
 
 
 \begin{ingredients}
-\noindent \textbf{Składniki:} 800 g chudej wołowiny (np. udziec, rostbef), kostka · 1 duża cebula (posiekana) · 3 ząbki czosnku (posiekane) · 1 duża czerwona papryka (kostka) · 1 duża żółta papryka (kostka) · 1 puszka czerwonej fasoli (400 g, odsączona i przepłukana) · 1 puszka krojonych pomidorów (400 g) · 500 ml bulionu wołowego lub warzywnego · 1 łyżeczka mielonego kminu rzymskiego · 1 łyżeczka papryki wędzonej · ½ łyżeczki ostrej papryki (lub więcej) · 1 łyżeczka oregano · 2 łyżki koncentratu pomidorowego · 1 łyżeczka kakao (opcj. – podkręca smak) · 1 łyżka oliwy · sól, pieprz · świeża kolendra lub natka do posypania
+\noindent \textbf{Baza:} 500 ml bulionu wołowego lub warzywnego
+
+\smallskip
+\noindent \textbf{Mięso:} 800 g chudej \hyperref[r17]{\linktext{wołowiny}} (np. udziec, rostbef), kostka · 1 łyżka oliwy
+
+\smallskip
+\noindent \textbf{Składniki:} 1 duża cebula (posiekana) · 3 ząbki czosnku (posiekane) · 1 duża czerwona papryka (kostka) · 1 duża żółta papryka (kostka) · 1 puszka czerwonej fasoli (400 g, odsączona i przepłukana) · 1 puszka krojonych pomidorów (400 g) · 1 łyżeczka mielonego kminu rzymskiego · 1 łyżeczka papryki wędzonej · ½ łyżeczki ostrej papryki (lub więcej) · 1 łyżeczka oregano · 2 łyżki koncentratu pomidorowego · 1 łyżeczka kakao (opcjonalnie – podkręca smak) · sól, pieprz · świeża kolendra lub natka do posypania
 \end{ingredients}
 \begin{enumerate}
 \item \textbf{Mięso.} Oliwa w dużym garnku/\allowbreak{}patelni; wołowina na dużym ogniu 3–4 min do przyrumienienia. Zdejmij.
@@ -767,31 +1016,35 @@ Po wszystkich partiach bardzo dokładnie wymieszaj całość w garnku.\par
 \textbf{Makro (porcja, szacunkowo):} białko ok. 40–45 g · tłuszcz ok. 10–12 g · węglowodany ok. 30–35 g
 \end{notebox}
 
-\recipe{Pulled chicken chili verde}{r38}
+\recipe{Pulled chicken chili verde}{r45}
 \subtitle{Zielony meksykański gulasz z kurczakiem · 6 porcji}
-\subtitle{Z \hyperref[r47]{ryżem limonkowym} albo tortillą}
+\subtitle{Sprawdzone: kurczak (udka) · bulion drobiowy lub warzywny · \hyperref[r55]{\linktext{ryż limonkowo-kolendrowy}} lub tortilla}
 
 
 \begin{ingredients}
 \noindent \textbf{Składniki:} 800–900 g udek z kurczaka (bez skóry, bez kości – soczystsze niż pierś) · 500 g tomatillos (lub zielonych pomidorów; można też gotową zieloną salsę) · 2 zielone papryki (np. jalapeño, poblano) · 1 cebula · 4 ząbki czosnku · sok z 1 limonki · 1 pęczek świeżej kolendry · 1 łyżeczka mielonego kminu rzymskiego · sól, pieprz, oliwa · bulion drobiowy lub warzywny ok. 300 ml
 
 \smallskip
-\noindent \textbf{Opcj. do podania:} ryż limonkowo-kolendrowy · tortilla · plastry awokado · łyżka kwaśnej śmietany
+\noindent \textbf{Opcjonalnie do podania:} plastry awokado · łyżka kwaśnej śmietany
 \end{ingredients}
 \begin{enumerate}
-\item \textbf{Pieczenie warzyw w tajine.} Piekarnik 200°C (góra-dół, bez termoobiegu). Tajine cienko posmaruj masłem klarowanym (dobrze znosi wysoką temperaturę, daje lekko orzechowy aromat, zapobiega przywieraniu – zwłaszcza cebuli i czosnku). Do środka: tomatillos na pół lub ćwiartki · papryki na pół, bez gniazd nasiennych · cebula w dużych cząstkach · ząbki czosnku w łupinkach (nie spalą się tak łatwo). Pod pokrywą 15 min, potem bez pokrywy jeszcze 5–10 min, aż lekko się przyrumienią (opcj. na koniec grill). \emph{Bez tajine:} piekarnik 200°C, 15–20 min, aż lekko się przypieką.
+\item \textbf{Pieczenie warzyw w tajine.} Piekarnik 200°C (góra-dół, bez termoobiegu). Tajine cienko posmaruj masłem klarowanym (dobrze znosi wysoką temperaturę, daje lekko orzechowy aromat, zapobiega przywieraniu – zwłaszcza cebuli i czosnku). Do środka: tomatillos na pół lub ćwiartki · papryki na pół, bez gniazd nasiennych · cebula w dużych cząstkach · ząbki czosnku w łupinkach (nie spalą się tak łatwo). Pod pokrywą 15 min, potem bez pokrywy jeszcze 5–10 min, aż lekko się przyrumienią (opcjonalnie na koniec grill). \emph{Bez tajine:} piekarnik 200°C, 15–20 min, aż lekko się przypieką.
 \item \textbf{Zielony sos.} Upieczone warzywa (czosnek wyciśnij z łupin) zmiksuj na gładko z sokiem z limonki, kminem, garścią kolendry (bez grubych łodyg), solą i pieprzem. Bardziej kremowy: odrobina oliwy lub 1 łyżka śmietany.
 \item \textbf{Mięso.} W dużym rondlu/\allowbreak{}głębokiej patelni podsmaż kurczaka na maśle klarowanym, aż lekko zrumieniony z obu stron (nie musi być w pełni usmażony).
 \item \textbf{Duszenie.} Cały zielony sos + ok. 300 ml bulionu. Pod przykryciem, mały ogień 30–40 min, aż mięso łatwo rozdzielić widelcem.
 \item \textbf{Szarpanie.} Kurczaka wyjmij, poszarp widelcami, wymieszaj z sosem w garnku. Dopraw – więcej limonki, soli, kminu lub kolendry wg uznania.
 
 \end{enumerate}
-\recipe{Włoski gulasz z indykiem i fasolą}{r39}
+\recipe{Włoski gulasz z indykiem i fasolą}{r46}
 \subtitle{À la ragu · 6 porcji · z pappardelle}
+\subtitle{Sprawdzone: indyk (mielony) · pappardelle}
 
 
 \begin{ingredients}
-\noindent \textbf{Składniki:} 900 g mielonego indyka (najlepiej z udźca) · 2 puszki fasoli cannellini lub czerwonej · 2 cebule, 2 marchewki, 2 łodygi selera naciowego · 3 ząbki czosnku · 150 ml wytrawnego białego wina · 700 ml passaty · 2 łyżki koncentratu · skórka z parmezanu (jeśli masz – do gotowania!) · oliwa extra virgin · zioła: świeży rozmaryn, tymianek, oregano · sól, pieprz
+\noindent \textbf{Mięso:} 900 g mielonego \hyperref[r16]{\linktext{indyka}} (najlepiej z udźca)
+
+\smallskip
+\noindent \textbf{Składniki:} 2 puszki fasoli cannellini lub czerwonej · 2 cebule, 2 marchewki, 2 łodygi selera naciowego · 3 ząbki czosnku · 150 ml wytrawnego białego wina · 700 ml passaty · 2 łyżki koncentratu · skórka z parmezanu (jeśli masz – do gotowania!) · oliwa extra virgin · zioła: świeży rozmaryn, tymianek, oregano · sól, pieprz
 
 \smallskip
 \noindent \textbf{Do podania:} pappardelle · świeżo starty parmezan · listki bazylii
@@ -805,15 +1058,22 @@ Po wszystkich partiach bardzo dokładnie wymieszaj całość w garnku.\par
 \item Z pappardelle, parmezanem i bazylią.
 
 \end{enumerate}
-\recipe{Goleń wołowa w sosie grzybowym}{r40}
-\subtitle{Szybkowar · z kaszą gryczaną, kopytkami albo \hyperref[r48]{puree} + \hyperref[r49]{sałatka z dyni}}
+\recipe{Goleń wołowa w sosie grzybowym}{r47}
+\subtitle{Szybkowar · z kaszą gryczaną, kopytkami albo \hyperref[r56]{\linktext{puree}} + \hyperref[r58]{\linktext{sałatka z dyni}}}
+\subtitle{Sprawdzone: wołowina (goleń) · bulion wołowy z goleni · kasza gryczana, kopytka lub puree; sałatka z dyni}
 
 
 \begin{ingredients}
-\noindent \textbf{Składniki:} mięso z goleni (ok. 2–2,5 kg po oczyszczeniu) · cebula, czosnek · grzyby (świeże lub suszone; suszone namoczyć) · bulion wołowy (część z zupy – \hyperref[r8]{Bulion wołowy}) · czerwone wino (opcj., ale mocno polecane) · tymianek, liść laurowy, pieprz, sól · masło + mąka (do zagęszczenia) · biała fasola 400 g
+\noindent \textbf{Baza:} bulion wołowy (część z zupy – \hyperref[r9]{\linktext{Bulion wołowy}})
 
 \smallskip
-\noindent \textbf{Opcj. marynata na noc:} czerwone wino albo ciemne piwo 200 ml · cebula w piórka, 2–3 ząbki czosnku · 2 liście laurowe, kilka ziaren ziela angielskiego, pieprz · 1–2 gałązki tymianku lub rozmarynu · 2 łyżki oleju (żeby marynata się „przykleiła”). Mięso w plastrach do zamykanej miski lub worka strunowego, zalej, 8–12 h w lodówce.
+\noindent \textbf{Mięso:} mięso z goleni (ok. 2–2,5 kg po oczyszczeniu)
+
+\smallskip
+\noindent \textbf{Składniki:} cebula, czosnek · grzyby (świeże lub suszone; suszone namoczyć) · czerwone wino (opcjonalnie, ale mocno polecane) · tymianek, liść laurowy, pieprz, sól · masło + mąka (do zagęszczenia) · biała fasola 400 g
+
+\smallskip
+\noindent \textbf{Opcjonalnie marynata na noc:} czerwone wino albo ciemne piwo 200 ml · cebula w piórka, 2–3 ząbki czosnku · 2 liście laurowe, kilka ziaren ziela angielskiego, pieprz · 1–2 gałązki tymianku lub rozmarynu · 2 łyżki oleju (żeby marynata się „przykleiła”). Mięso w plastrach do zamykanej miski lub worka strunowego, zalej, 8–12 h w lodówce.
 \end{ingredients}
 \begin{enumerate}
 \item Mięso na większe kawałki (nie kostka jak na gulasz – raczej plastry lub grubsze „wióry”).
@@ -826,15 +1086,24 @@ Po wszystkich partiach bardzo dokładnie wymieszaj całość w garnku.\par
 \item Z kaszą gryczaną, kopytkami albo puree. Do tego sałatka z dyni, jabłka i marchewki.
 
 \end{enumerate}
-\recipe{Kurczak w sosie cytrynowo-oliwkowym z kaparami}{r41}
+\saucepart{Sosy}{Sosy europejskie}{r48}
+
+\firstrecipe{Sos cytrynowo-oliwkowy z kaparami}{r49}
 \subtitle{Z ziołami · 6 porcji}
+\subtitle{Sprawdzone: kurczak · bulion warzywny lub drobiowy · kuskus perłowy, puree lub bagietka}
 
 
 \begin{ingredients}
-\noindent \textbf{Składniki:} 900 g filetów z udka kurczaka lub piersi · 1 cytryna (najlepiej niewoskowana – sok + skórka) · 2 łyżki kaparów · 100 g zielonych oliwek (najlepiej bez pestek, lekko rozgniecionych) · 3 ząbki czosnku · 1 cebula · 200 ml bulionu warzywnego lub drobiowego · 100 ml białego wina (lub bulionu, bezalkoholowo) · 1 łyżeczka miodu · 1 łyżeczka musztardy Dijon · 1 łyżka masła · 1 łyżka oliwy · świeże zioła: tymianek, pietruszka, kolendra (co lubisz) · sól, pieprz
+\noindent \textbf{Baza:} 200 ml bulionu warzywnego lub drobiowego
 
 \smallskip
-\noindent \textbf{Opcj. do podania:} kuskus perłowy · puree ziemniaczane z pietruszką · chrupiąca bagietka
+\noindent \textbf{Mięso:} 900 g filetów z udka \hyperref[r16]{\linktext{kurczaka}} lub piersi
+
+\smallskip
+\noindent \textbf{Składniki:} 1 cytryna (najlepiej niewoskowana – sok + skórka) · 2 łyżki kaparów · 100 g zielonych oliwek (najlepiej bez pestek, lekko rozgniecionych) · 3 ząbki czosnku · 1 cebula · 100 ml białego wina (lub bulionu, bezalkoholowo) · 1 łyżeczka miodu · 1 łyżeczka musztardy Dijon · 1 łyżka masła · 1 łyżka oliwy · świeże zioła: tymianek, pietruszka, kolendra (co lubisz) · sól, pieprz
+
+\smallskip
+\noindent \textbf{Opcjonalnie do podania:} kuskus perłowy · puree ziemniaczane z pietruszką · chrupiąca bagietka
 \end{ingredients}
 \begin{enumerate}
 \item Kurczak z solą i pieprzem – obsmaż na oliwie z masłem do zarumienienia. Odłóż.
@@ -846,12 +1115,19 @@ Po wszystkich partiach bardzo dokładnie wymieszaj całość w garnku.\par
 \textbf{Makro (bez dodatków):} białko \textasciitilde{}40 g/\allowbreak{}porcję · tłuszcz \textasciitilde{}15–20 g · węglowodany \textasciitilde{}5–10 g
 \end{notebox}
 
-\recipe{Kurczak w sosie musztardowo-cytrynowym}{r42}
+\recipe{Sos musztardowo-cytrynowy}{r50}
 \subtitle{Z pieczoną cebulą i tymiankiem · 6 porcji · z ryżem lub kuskusem}
+\subtitle{Sprawdzone: kurczak · bulion drobiowy · ryż lub kuskus}
 
 
 \begin{ingredients}
-\noindent \textbf{Składniki:} 1 kg filetu z kurczaka (lub 1,2 kg udek bez kości) · 3 duże cebule (piórka) · 2 łyżki musztardy Dijon · 1 łyżka musztardy ziarnistej · 400 ml bulionu drobiowego · 1 duża cytryna (sok + starta skórka) · 2 łyżki oliwy · 150 g jogurtu greckiego lub 100 ml crème fraîche (opcj. – do zabielenia) · 1 łyżeczka suszonego lub 2 gałązki świeżego tymianku · sól, świeżo mielony pieprz
+\noindent \textbf{Baza:} 400 ml bulionu drobiowego
+
+\smallskip
+\noindent \textbf{Mięso:} 1 kg filetu z \hyperref[r16]{\linktext{kurczaka}} (lub 1,2 kg udek bez kości)
+
+\smallskip
+\noindent \textbf{Składniki:} 3 duże cebule (piórka) · 2 łyżki musztardy Dijon · 1 łyżka musztardy ziarnistej · 1 duża cytryna (sok + starta skórka) · 2 łyżki oliwy · 150 g jogurtu greckiego lub 100 ml crème fraîche (opcjonalnie – do zabielenia) · 1 łyżeczka suszonego lub 2 gałązki świeżego tymianku · sól, świeżo mielony pieprz
 \end{ingredients}
 \begin{enumerate}
 \item Cebula na oliwie – do lekkiego skarmelizowania (lub piecz 20 min w 200°C).
@@ -862,12 +1138,16 @@ Po wszystkich partiach bardzo dokładnie wymieszaj całość w garnku.\par
 \item Dopraw. Z ryżem lub kuskusem.
 
 \end{enumerate}
-\recipe{Indyk w sosie romesco}{r43}
+\recipe{Sos romesco}{r51}
 \subtitle{Pieczona papryka i migdały · 6 porcji}
+\subtitle{Sprawdzone: indyk (lub kurczak) · woda lub bulion · makaron, ryż, kasza lub wrapy}
 
 
 \begin{ingredients}
-\noindent \textbf{Składniki:} 1 kg filetu z indyka (lub kurczaka), cienkie paski · 4 czerwone papryki (pieczone lub ze słoika) · 80 g migdałów bez skórki (uprażonych) · 2 ząbki czosnku · 2 łyżki oliwy · 1 łyżeczka wędzonej papryki (opcj.) · 1 łyżka octu z czerwonego wina lub soku z cytryny · sól i pieprz · ½ szklanki wody lub bulionu
+\noindent \textbf{Mięso:} 1 kg filetu z \hyperref[r16]{\linktext{indyka}} (lub kurczaka), cienkie paski
+
+\smallskip
+\noindent \textbf{Składniki:} 4 czerwone papryki (pieczone lub ze słoika) · 80 g migdałów bez skórki (uprażonych) · 2 ząbki czosnku · 2 łyżki oliwy · 1 łyżeczka wędzonej papryki (opcjonalnie) · 1 łyżka octu z czerwonego wina lub soku z cytryny · sól i pieprz · ½ szklanki wody lub bulionu
 \end{ingredients}
 \begin{enumerate}
 \item Papryki upiecz (200°C, 25–30 min), obierz ze skórki.
@@ -876,20 +1156,24 @@ Po wszystkich partiach bardzo dokładnie wymieszaj całość w garnku.\par
 \item Dopraw. Z makaronem, ryżem, kaszą lub jako nadzienie do wrapów.
 
 \end{enumerate}
-\recipe{Kurczak w sosie grzybowym z puree i sałatką}{r44}
+\recipe{Wytrawny sos grzybowy z puree i sałatką}{r52}
 \subtitle{6 porcji (2 osoby na pełne porcje + reszta na później) · marynata dzień wcześniej}
+\subtitle{Sprawdzone: kurczak (pierś) · bulion drobiowy (z rosołu) · puree; sałatka z rukolą}
 
 
 \begin{ingredients}
-\noindent \textbf{Kurczak:} 4 piersi (ok. 1 kg) · 2–3 łyżki sosu sojowego · 2 łyżki oliwy · 2 ząbki czosnku (drobno) · 2 łyżeczki świeżego tymianku lub rozmarynu (drobno) · kilka kropli soku z cytryny · sól, świeżo zmielony pieprz
+\noindent \textbf{Baza:} 300–350 ml bulionu drobiowego (z rosołu)
 
 \smallskip
-\noindent \textbf{Sos grzybowy (wytrawny):} 200 g borowików (świeże lub suszone – suszone namoczyć) · 150 g boczniaków lub kurek (można łączyć) · 1–2 cebule lub szalotki (drobno) · 3 ząbki czosnku (drobno) · 200–250 ml białego wina półwytrawnego · 300–350 ml bulionu drobiowego (z rosołu) · 1–2 łyżki masła (do wykończenia) · świeży tymianek i pietruszka · sól, pieprz
+\noindent \textbf{Mięso:} 4 piersi z \hyperref[r16]{\linktext{kurczaka}} (ok. 1 kg), duże kawałki, marynata ziołowa na noc
 
 \smallskip
-\noindent \textbf{Dodatki:} \hyperref[r48]{puree ziemniaczane} (900 g ziemniaków) · \hyperref[r50]{sałatka z rukolą i pomidorem malinowym}
+\noindent \textbf{Sos grzybowy (wytrawny):} 200 g borowików (świeże lub suszone – suszone namoczyć) · 150 g boczniaków lub kurek (można łączyć) · 1–2 cebule lub szalotki (drobno) · 3 ząbki czosnku (drobno) · 200–250 ml białego wina półwytrawnego · 1–2 łyżki masła (do wykończenia) · świeży tymianek i pietruszka · sól, pieprz
+
+\smallskip
+\noindent \textbf{Dodatki:} \hyperref[r56]{\linktext{puree ziemniaczane}} (900 g ziemniaków) · \hyperref[r59]{\linktext{sałatka z rukolą i pomidorem malinowym}}
 \end{ingredients}
-\textbf{Dzień wcześniej – marynata.} Wymieszaj oliwę, sos sojowy, czosnek, tymianek, sok z cytryny. Kurczak (4 piersi w duże kawałki) do marynaty; przykryj, lodówka na noc.\par
+\textbf{Dzień wcześniej – marynata.} Zob. \hyperref[r19]{\linktext{Marynaty do drobiu}} – ziołowa, na noc.\par
 
 \subhead{Dzień gotowania:}
 \begin{enumerate}
@@ -905,22 +1189,22 @@ Po wszystkich partiach bardzo dokładnie wymieszaj całość w garnku.\par
 
 
 
-\chapter{Dodatki}\label{r45}
+\chapter{Dodatki}\label{r53}
 
-\firstrecipe{Ryż z goździkami}{r46}
+\firstrecipe{Ryż z goździkami}{r54}
 \subtitle{Do stir-fry · 600 g ryżu}
 
 600 g ryżu → umyj → 15 g soli i 600 ml wody, wymieszaj → 4 goździki, \textbf{już nie mieszaj} → największy ogień, pod przykryciem; \textbf{ani na chwilę nie unoś pokrywki} → gdy woda zawrze, najmniejszy ogień, jeszcze ok. 15 min (nic się nie stanie, jeśli woda wyparuje – przy małym ogniu) → wyjmij goździki.\par
 
 \begin{notebox}
-\textbf{Warianty z notatki:} ryż jaśminowy z octem ryżowym i goździkami (\hyperref[r16]{stir-fry 16 porcji}) · ryż kleisty z octem ryżowym i 2 goździkami (\hyperref[r19]{dorada}) · ryż kleisty 450 g (\hyperref[r20]{hokkaido}).
+\textbf{Warianty z notatki:} ryż jaśminowy z octem ryżowym i goździkami (\hyperref[r22]{\linktext{stir-fry 16 porcji}}) · ryż kleisty z octem ryżowym i 2 goździkami (\hyperref[r25]{\linktext{dorada}}) · ryż kleisty 450 g (\hyperref[r26]{\linktext{hokkaido}}).
 \end{notebox}
 
 \begin{notebox}
 \textbf{Ocet ryżowy:} dodaj po ugotowaniu, na końcu. Uważaj z ilością – łatwo o zbyt kwaśny ryż; dokładna ilość nie jest ustalona, dodawaj stopniowo i próbuj.
 \end{notebox}
 
-\recipe{Ryż limonkowo-kolendrowy}{r47}
+\recipe{Ryż limonkowo-kolendrowy}{r55}
 \subtitle{Dla 4–6 osób}
 
 
@@ -936,10 +1220,10 @@ Po wszystkich partiach bardzo dokładnie wymieszaj całość w garnku.\par
 
 \end{enumerate}
 \begin{notebox}
-\textbf{Opcj.:} odrobina czosnku lub posiekana dymka · „zielony” efekt: część kolendry zmiksuj z odrobiną oliwy i wmieszaj w ciepły ryż.
+\textbf{Opcjonalnie:} odrobina czosnku lub posiekana dymka · „zielony” efekt: część kolendry zmiksuj z odrobiną oliwy i wmieszaj w ciepły ryż.
 \end{notebox}
 
-\recipe{Puree ziemniaczane}{r48}
+\recipe{Puree ziemniaczane}{r56}
 \subtitle{Do goleni i kurczaka w sosie grzybowym}
 
 
@@ -950,13 +1234,17 @@ Po wszystkich partiach bardzo dokładnie wymieszaj całość w garnku.\par
 \item Ziemniaki obierz, pokrój, ugotuj w osolonej wodzie do miękkości (ok. 20–25 min).
 \item Odcedź, dodaj mleko i jogurt/\allowbreak{}masło, utłucz na gładko. Dopraw solą, pieprzem i gałką.
 
+
+
 \end{enumerate}
-\recipe{Sałatka z dyni, jabłka i marchewki}{r49}
+\chapter{Sałatki}\label{r57}
+
+\firstrecipe{Sałatka z dyni, jabłka i marchewki}{r58}
 \subtitle{Do goleni wołowej}
 
-Dynia + marchewka + jabłko – zetrzyj na tarce (grube oczka). \textbf{Sos:} sok z cytryny + łyżeczka miodu + odrobina startego świeżego imbiru + oliwa. \textbf{Posypka (opcj.):} prażone pestki dyni albo słonecznika – dla chrupkości.\par
+Dynia + marchewka + jabłko – zetrzyj na tarce (grube oczka). \textbf{Sos:} sok z cytryny + łyżeczka miodu + odrobina startego świeżego imbiru + oliwa. \textbf{Posypka (opcjonalnie):} prażone pestki dyni albo słonecznika – dla chrupkości.\par
 
-\recipe{Sałatka z rukolą i pomidorem malinowym}{r50}
+\recipe{Sałatka z rukolą i pomidorem malinowym}{r59}
 \subtitle{Do kurczaka w sosie grzybowym}
 
 
@@ -974,9 +1262,10 @@ Dynia + marchewka + jabłko – zetrzyj na tarce (grube oczka). \textbf{Sos:} so
 
 
 \end{enumerate}
-\chapter{Desery}\label{r51}
+\landscapeon
+\chapter{Desery}\label{r60}
 
-\firstrecipe{Tort matcha–yuzu}{r52}
+\firstrecipe{Tort matcha–yuzu}{r61}
 \subtitle{Cytrynowy mus z zieloną herbatą na sezamowym spodzie · dwie wersje; sprawdzona w praktyce: duża (mała nieprzetestowana)}
 
 \par{\small
@@ -987,18 +1276,19 @@ Dynia + marchewka + jabłko – zetrzyj na tarce (grube oczka). \textbf{Sos:} so
 \endfirsthead
 \endhead
 \textbf{Spód} (sezamowo-ciasteczkowy) & 180 g herbatników · 50 g prażonego sezamu · 90 g masła, roztopionego · 1,5 łyżki miodu & 80 g herbatników maślanych (lub owsianych) · 20 g prażonego czarnego sezamu (lub białego) · 40 g masła, roztopionego · 1 łyżeczka miodu lub syropu klonowego \\
-\addlinespace[3pt]
+\addlinespace[1.5pt]
 \textbf{Żelka} yuzu /\allowbreak{} cytrynowa & 250 ml soku (yuzu lub 150 ml cytryny + 100 ml pomarańczy) · 40–50 g cukru lub 30 g miodu · 6 g żelatyny · 2 łyżki wody do namoczenia · forma 20 cm (tortownica lub talerz) – musi wejść do środka tortu & 100 ml soku z yuzu (lub 60 ml cytryny + 40 ml pomarańczy) · 25 g cukru /\allowbreak{} 30 g erytrytolu /\allowbreak{} 15–20 g miodu · 2 g żelatyny (1 listek lub ½ łyżeczki proszku) · 1 łyżka wody · naczynie ok. 14 cm \\
-\addlinespace[3pt]
-\textbf{Mus} & \emph{tofu – biała czekolada, bez śmietanki:} 200 g tofu silken · 200 g białej czekolady · 60 g mascarpone (lub gęsty jogurt grecki 10\%) · 4 g żelatyny · 3–4 g matchy (1–1,5 łyżeczki) · 40–60 ml mleka (do konsystencji musu) · szczypta soli · opcj. 1 łyżeczka miodu (słodszy) & \emph{matcha – biała czekolada:} 150 ml śmietanki 30–36\% (lub 100 g tofu silken + 50 g mleka) · 100 g białej czekolady · 60 g mascarpone (lub kremowy twaróg /\allowbreak{} gęsty jogurt grecki) · 1 łyżeczka matchy (ok. 2–3 g, najlepiej kulinarna) · 2 g żelatyny (1 listek) · szczypta soli · opcj. 1 łyżeczka miodu lub syropu ryżowego \\
-\addlinespace[3pt]
+\addlinespace[1.5pt]
+\textbf{Mus} & \emph{tofu – biała czekolada, bez śmietanki:} 200 g tofu silken · 200 g białej czekolady · 60 g mascarpone (lub gęsty jogurt grecki 10\%) · 4 g żelatyny · 3–4 g matchy (1–1,5 łyżeczki) · 40–60 ml mleka (do konsystencji musu) · szczypta soli · opcjonalnie 1 łyżeczka miodu (słodszy) & \emph{matcha – biała czekolada:} 150 ml śmietanki 30–36\% (lub 100 g tofu silken + 50 g mleka) · 100 g białej czekolady · 60 g mascarpone (lub kremowy twaróg /\allowbreak{} gęsty jogurt grecki) · 1 łyżeczka matchy (ok. 2–3 g, najlepiej kulinarna) · 2 g żelatyny (1 listek) · szczypta soli · opcjonalnie 1 łyżeczka miodu lub syropu ryżowego \\
+\addlinespace[1.5pt]
 \textbf{Dekoracja} & matcha przesiana na sitku · płatki kokosowe · wiórki białej czekolady · cienkie plasterki limonki & płatki kokosa lub białej czekolady · posypka z matchy · listki mięty lub limonki kaffir (aromat) \\
-\addlinespace[3pt]
+\addlinespace[1.5pt]
 \textbf{Chłodzenie spodu} & 20–30 min & 30 min \\
-\addlinespace[3pt]
+\addlinespace[1.5pt]
 \textbf{Chłodzenie tortu} & min. 6 h, najlepiej noc & min. 4 h, najlepiej noc \\
 \bottomrule
 \end{xltabular}}\par
+\landscapeoff
 
 \textbf{Spód.} Herbatniki zmiel w blenderze na piasek. Dodaj sezam (wcześniej uprażony na suchej patelni, aż pachnie orzechowo). Wymieszaj z masłem i miodem. Wyłóż dno tortownicy, dociśnij, do lodówki (czas w tabeli), żeby stężało.\par
 
@@ -1028,7 +1318,7 @@ Masa: gładka, płynna, ale gęsta jak jogurt grecki.\par
 \end{enumerate}
 \textbf{Składanie.} Na spód połowa musu → dysk żelki na środek (lekko docisnąć) → reszta musu → lodówka (czas w tabeli).\par
 
-\textbf{Dekoracja (przed podaniem).} Przesiej odrobinę matchy przez drobne sitko na wierzch. Płatki kokosa, biała czekolada lub cienkie plasterki limonki. Opcj. cienka warstwa przezroczystej galaretki (żelki) dla połysku.\par
+\textbf{Dekoracja (przed podaniem).} Przesiej odrobinę matchy przez drobne sitko na wierzch. Płatki kokosa, biała czekolada lub cienkie plasterki limonki. Opcjonalnie cienka warstwa przezroczystej galaretki (żelki) dla połysku.\par
 
 \subhead{Wskazówki:}
 \begin{itemize}
@@ -1037,25 +1327,5 @@ Masa: gładka, płynna, ale gęsta jak jogurt grecki.\par
 \item Najlepiej dzień wcześniej – po 12–24 h tort ma najlepszą strukturę.
 \item Forma silikonowa do entremetów, zamrozić – gładka powierzchnia pod lustrzaną glazurę.
 
-
-
 \end{itemize}
-\chapter{Ryby: zakup i filetowanie}\label{r53}
-
-
-\begin{ingredients}
-\noindent \textbf{Kupowane ryby:} sandacz – go-to, 1–3 kg, celuj w 1,5 kg · pstrąg tęczowy (hodowlany) · okoń · łosoś bałtycki
-\end{ingredients}
-\subhead{Czyszczenie i filetowanie:}
-\begin{enumerate}
-\item Przepłucz wodą.
-\item Usuń łuski.
-\item Obetnij płetwy.
-\item Jeśli ryba nie była patroszona – wypatrosz: nacięcie na środku, usuń organy, żyły i skrzela.
-\item Filetuj wzdłuż kręgosłupa (V-cut).
-\item Przepłucz wodą, wytrzyj ręcznikiem papierowym.
-
-\end{enumerate}
-Zastosowanie: \hyperref[r31]{czerwone curry z sandaczem}, \hyperref[r18]{stir-fry z rybą i tofu}.\par
-
 \end{document}

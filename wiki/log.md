@@ -44,3 +44,8 @@ Spun off from tost-mascarpone-miod option 8; mascarpone as a modifier at the bot
 ## [2026-12-08] query | idea: Szakszuka – próba 1 jako wersja wyjściowa
 ## [2026-12-08] ingest | accepted: Szakszuka z mascarpone i miodem (new chapter 2 Śniadania; chapters 2–8 → 3–9)
 ## [2026-12-08] lint | no orphans, no duplicate §0 rows, no stale chapter refs; source index line refreshed
+## [2026-12-09] query | idea: Chili z indyka na azjatyckiej marynacie
+## [2026-12-09] ingest | układ książki: „Skomponuj swój obiad” (bazy → mięso → sosy → dodatki → sałatki), curry kurczak+sandacz scalone
+## [2026-12-09] ingest | książka: rozdz. Białko z podrozdziałami i tabelą czasów marynowania; Sosy w 7 podrozdziałach; nazwy sosów bez mięsa; połączenia w przepisach; „opcjonalnie”; strony poziome dla tabel
+## [2026-12-09] ingest | książka: rozdz. 1 → Instrukcja; Białko na 4 stronach; poziomo tylko tabele; pasek fal na stronach poziomych
+## [2026-12-09] lint | brak sierot i duplikatów §0; konflikt: kolejność rozdziałów (wiersz 2026-12-08 vs nowy układ) – do decyzji
