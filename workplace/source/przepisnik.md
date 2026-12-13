@@ -1,20 +1,26 @@
-# Przepiśnik
+# Książka Kucharska
 
 *Grzegorz Jędrzejowski*
 
 ## Podziękowania
 
-Przepisy z tej książki powstawały przy pomocy ChatGPT i Claude, a inspiracji dostarczały też fora internetowe. Wszystko, co tu jest, zostało naprawdę ugotowane, a potem dopracowane po swojemu, na podstawie własnych prób.
+Od zawsze w gotowaniu kieruję się przyczynowością, a nie ilościami czy specyficznymi procedurami. W daniu każdy składnik powinien pełnić swoją rolę i jej znajomość pozwala na jego dowolną zamianę. Ten sam proces myślowy można zastosować do sposobu przygotowania.
 
-Gotuję raczej „na oko” i cały czas sprawdzam, co wychodzi: próbuję, poprawiam, dodaję. Dlatego ilości w przepisach to punkt wyjścia – za każdym razem trochę się zmieniają.
+Poniższe dania przygotowywałem z myślą właśnie o tym. Zawsze miałem określony w głowie cel – danie, które gdzieś widziałem i miałem na nie ochotę. Jako środki do celu brałem składniki i narzędzia, które miałem dostępne.
+
+W ten sposób przy pomocy dużych modeli językowych i metody prób i błędów powstały poniższe przepisy. Są one zatem połączeniem losowości, kreatywności oraz pragmatyzmu. Jednakże na końcu każdego przepisu jest danie ugotowane dla bliskich mi osób. Mam nadzieję, że znajdziecie w tym jakąś wartość.
+
+Dziękuję, że mogę dla Was gotować i sprawiać Wam tym radość.
+
+*Grzegorz Jędrzejowski*
 
 ## Spis treści
 
 1. **Instrukcja**
-2. **Bazy:** [Paitan](#wywar-mętny-paitan-z-kurczaka) · [Rosół z resztek udek](#rosół-z-resztek-udek-kurczaka) · [Bulion z kaczki](#bulion-z-kaczki) · [Rosół z królika](#rosół-z-królika-z-kombu) · [Bulion wołowy](#bulion-wołowy-z-goleni) · [Wywar z pręgi](#wywar-wołowy-esencjonalny-z-pręgi) · [Stock z dorady](#stock-rybny-z-dorady-i-shiitake) · [Pasta chili](#pasta-chili-z-czosnkiem)
+2. **Bazy:** *Płynne:* [Rosół z kurczaka](#rosół-z-kurczaka) · [Paitan](#wywar-mętny-paitan-z-kurczaka) · [Bulion z kaczki](#bulion-z-kaczki) · [Bulion wołowy](#bulion-wołowy-z-goleni) · [Wywar z pręgi](#wywar-wołowy-esencjonalny-z-pręgi) · [Stock z dorady](#stock-rybny-z-dorady-i-shiitake) · [Rosół z królika](#rosół-z-królika-z-kombu) · *Pasty:* [Pasta chili](#pasta-chili-z-czosnkiem)
 3. **Śniadania:** [Szakszuka](#szakszuka-z-mascarpone-i-miodem)
 4. **Białko:** [Drób](#drób) · [Czerwone mięso](#czerwone-mięso) · [Ryby i zamienniki mięsa](#ryby-i-zamienniki-mięsa) · [Marynaty](#marynaty)
-5. **Sosy:** *Stir-fry:* [Chiński stir-fry z kremem tofu – 16 porcji](#chiński-stir-fry-z-kremem-tofu--16-porcji) · [Chiński stir-fry z makaronem i sosem z fasoli sojowej](#chiński-stir-fry-z-makaronem-i-sosem-z-fasoli-sojowej) · [Stir-fry w sosie czosnkowo-imbirowym](#stir-fry-w-sosie-czosnkowo-imbirowym) · [Stir-fry z tofu i edamame](#stir-fry-z-tofu-i-edamame) · [Stir-fry z tofu, dynią hokkaido i batatem](#stir-fry-z-tofu-dynią-hokkaido-i-batatem) · *Gochujang:* [Sos gochujang z miodem i sezamem](#sos-gochujang-z-miodem-i-sezamem) · [Honey-gochujang z ciecierzycą i winem](#honey-gochujang-z-ciecierzycą-i-winem) · [Korean gochujang stir-fry](#korean-gochujang-stir-fry) · [Dak galbi](#dak-galbi) · *Inne azjatyckie:* [Tajski sos z bazylią](#tajski-sos-z-bazylią) · [Ostry sos mango-paprykowy](#ostry-sos-mango-paprykowy) · *Curry:* [Curry z masłem orzechowym](#curry-z-masłem-orzechowym) · [Czerwone curry z bakłażanem i cukinią](#czerwone-curry-z-bakłażanem-i-cukinią) · [Sos orzechowy](#sos-orzechowy) · [Tikka masala](#tikka-masala) · *Ramen:* [Doenjang ramen z shimeji](#doenjang-ramen-z-shimeji) · [Tajski ramen](#tajski-ramen) · *Gulasze:* [Gulasz meksykański](#gulasz-meksykański) · [Pulled chicken chili verde](#pulled-chicken-chili-verde) · [Włoski gulasz z indykiem i fasolą](#włoski-gulasz-z-indykiem-i-fasolą) · [Goleń wołowa w sosie grzybowym](#goleń-wołowa-w-sosie-grzybowym) · *Sosy europejskie:* [Sos cytrynowo-oliwkowy z kaparami](#sos-cytrynowo-oliwkowy-z-kaparami) · [Sos musztardowo-cytrynowy](#sos-musztardowo-cytrynowy) · [Sos romesco](#sos-romesco) · [Wytrawny sos grzybowy z puree i sałatką](#wytrawny-sos-grzybowy-z-puree-i-sałatką)
+5. **Sosy:** *Stir-fry:* [Chiński stir-fry z kremem tofu](#chiński-stir-fry-z-kremem-tofu) · [Chiński stir-fry z makaronem i sosem z fasoli sojowej](#chiński-stir-fry-z-makaronem-i-sosem-z-fasoli-sojowej) · [Stir-fry w sosie czosnkowo-imbirowym](#stir-fry-w-sosie-czosnkowo-imbirowym) · [Stir-fry z tofu i edamame](#stir-fry-z-tofu-i-edamame) · [Stir-fry z tofu, dynią hokkaido i batatem](#stir-fry-z-tofu-dynią-hokkaido-i-batatem) · *Gochujang:* [Sos gochujang z miodem i sezamem](#sos-gochujang-z-miodem-i-sezamem) · [Honey-gochujang z ciecierzycą i winem](#honey-gochujang-z-ciecierzycą-i-winem) · [Korean gochujang stir-fry](#korean-gochujang-stir-fry) · [Dak galbi](#dak-galbi) · *Curry:* [Curry z masłem orzechowym](#curry-z-masłem-orzechowym) · [Czerwone curry z bakłażanem i cukinią](#czerwone-curry-z-bakłażanem-i-cukinią) · [Sos orzechowy](#sos-orzechowy) · [Tikka masala](#tikka-masala) · *Ramen:* [Doenjang ramen z shimeji](#doenjang-ramen-z-shimeji) · [Tajski ramen](#tajski-ramen) · *Inne azjatyckie:* [Tajski sos z bazylią](#tajski-sos-z-bazylią) · [Ostry sos mango-paprykowy](#ostry-sos-mango-paprykowy) · *Gulasze:* [Gulasz meksykański](#gulasz-meksykański) · [Pulled chicken chili verde](#pulled-chicken-chili-verde) · [Włoski gulasz z indykiem i fasolą](#włoski-gulasz-z-indykiem-i-fasolą) · [Goleń wołowa w sosie grzybowym](#goleń-wołowa-w-sosie-grzybowym) · *Sosy europejskie:* [Sos cytrynowo-oliwkowy z kaparami](#sos-cytrynowo-oliwkowy-z-kaparami) · [Sos musztardowo-cytrynowy](#sos-musztardowo-cytrynowy) · [Sos romesco](#sos-romesco) · [Wytrawny sos grzybowy z puree i sałatką](#wytrawny-sos-grzybowy-z-puree-i-sałatką)
 6. **Dodatki:** [Ryż z goździkami](#ryż-z-goździkami) · [Ryż limonkowo-kolendrowy](#ryż-limonkowo-kolendrowy) · [Puree](#puree-ziemniaczane)
 7. **Sałatki:** [Sałatka z dyni](#sałatka-z-dyni-jabłka-i-marchewki) · [Sałatka z rukolą](#sałatka-z-rukolą-i-pomidorem-malinowym)
 8. **Desery:** [Tort matcha–yuzu](#tort-matchayuzu)
@@ -23,17 +29,47 @@ Gotuję raczej „na oko” i cały czas sprawdzam, co wychodzi: próbuję, popr
 
 # 1. Instrukcja
 
-1. **Baza.** Wybierz bulion, jaki masz: [Bazy](#2-bazy). Opcjonalnie: jeśli nie masz własnego, kup bazę drobiową lub wołową w słoiku.
-2. **Mięso.** Kaczka, królik, wołowina, wieprzowina, dorada, tofu itp.: [Białko](#4-białko).
-3. **Sos.** Danie obiadowe, np. curry, gochujang: [Sosy](#5-sosy).
-4. **Dodatek.** Np. [ryż z goździkami](#ryż-z-goździkami) albo [ziemniaki](#puree-ziemniaczane): [Dodatki](#6-dodatki).
-5. **Sałatka** (opcjonalnie): [Sałatki](#7-sałatki).
+Wiele z poniższych dań można przygotować na różne sposoby, a przepis miejscami precyzuje po prostu dobrany przeze mnie wariant.
+
+Co do zasady, gdy tworzę potrawy, kieruję się poniższym schematem:
+
+1. **Białko.** Zaczynam od wyboru źródła białka. Jest to dla mnie szczególnie ważne, bo to podstawowy budulec naszego organizmu. Dostępne opcje można znaleźć w rozdziale [Białko](#4-białko).
+2. **Baza.** Następnie wybieram bazę na sos: [Bazy](#2-bazy). Nie jest ona konieczna, ale poprawia głębię smaku, a gotując rosół, dostarczam w ten sposób kolagenu. Gotowy bulion można też kupić w słoiku.
+3. **Sos.** Mając białko i bazę, uzupełniam ją o przyprawy i powstaje sos: [Sosy](#5-sosy).
+4. **Dodatek.** Całość podaję z jakąś formą węglowodanów, głównie ryżem czy makaronem: [Dodatki](#6-dodatki).
+5. **Sałatka.** Wykonywane przeze mnie dania często zawierają ogromną ilość warzyw, jednakże czasami dokładam do posiłku również sałatkę: [Sałatki](#7-sałatki).
+
+Zachęcam do próbowania własnych połączeń i traktowania tej książki jako inspiracji. Oczywiście, gdy gotujemy coś po raz pierwszy i nie rozumiemy ról poszczególnych składników lub metod, dobrze jest najpierw skupić się na odtwórstwie. Każdy kolejny raz powinien być już modyfikacją pod własne preferencje i możliwości.
 
 ---
 
 # 2. Bazy
 
 Opcjonalnie: jeśli nie masz własnego bulionu, kup bazę drobiową lub wołową w słoiku.
+
+### Płynne
+
+## Rosół z kurczaka
+*Z resztek kurczaka · garnek 8–10 l · ok. 5–6 h*
+
+**Składniki:** kości, skóra i resztki mięsa z ok. 4 kg udek **albo** 2 karkasy obrane z mięsa (piersi, nogi) i skrzydełka w całości · 1 duża marchewka · 1 duża pietruszka · 1 większy kawałek selera (albo 2 łodygi selera naciowego) · 1 por (biała i jasnozielona część) · 1 duża cebula (opalona na patelni lub nad ogniem) · 1 główka czosnku (przekrojona na pół, nieobrana) · 5 liści laurowych · 7 ziaren ziela angielskiego · 10 ziaren czarnego pieprzu · sól do smaku · ok. 6–7 l zimnej wody · opcjonalnie: pęczek natki pietruszki, gałązka lubczyku, kawałek imbiru (dla aromatu)
+**Do cedzenia:** gaza (polecam) lub gęste sito
+
+**Przygotowanie (15–20 min):** kości, skórę i resztki oczyść – nie trzeba bardzo dokładnie. Nóżki z karkasów obierz z mięsa, a mięso wykorzystaj jako białko w innym przepisie ([Drób](#drób)). Marchew, pietruszkę, seler grubo pokrój. Por wypłucz, duże kawałki. Cebulę przekrój na pół w łupinie i opal na suchej patelni (aż ciemna, nawet czarna na brzegach). Główkę czosnku przekrój na pół, nie obieraj.
+
+| Etap | Czas | Co robić |
+|---|---|---|
+| 0 – oczyszczanie (opcjonalnie) | przed startem | Resztki zalej wodą i zagotuj na dużym ogniu. Wylej wszystko, a resztki wyczyść pod strumieniem zimnej wody. |
+| I – kości | 0:00–3:00/4:00 | Kości, skóra, resztki + zimna woda (6–7 l). Średni ogień, **bez przykrycia**. Zbieraj szumowiny; gdy zacznie delikatnie bulgotać – ogień na minimum. Cel: delikatne „mruganie”, NIE gotowanie. **Nie mieszaj!** Same kości 3–4 h. |
+| II – warzywa i przyprawy | ostatnie 2–4 h | Warzywa dodaj dopiero wtedy, gdy do końca gotowania zostały 2–4 h: marchew, pietruszka, seler, por, opalona cebula, czosnek. Od razu z nimi przyprawy: 5 liści laurowych, 7 ziaren ziela, 10 ziaren pieprzu, opcjonalnie 1 gałązka lubczyku lub kilka gałązek natki, opcjonalnie kawałeczek imbiru (1 cm – daje ciepło). **Bez soli.** Minimalny ogień, zwykle ok. 2 h. |
+| III – cedzenie | koniec | Wyłącz gaz, odstaw na 15–20 min. Delikatnie przecedź przez gazę (lub gęste sito) nad dużą miską. Nie wstrząsaj garnkiem, nie mieszaj dna – tam najwięcej osadu. |
+| IV – sól, przechowywanie | po | Dopiero teraz sól – np. 1 łyżeczka na początek, potem stopniowo. Schłodź (mniejsze pojemniki w zimnej wodzie – szybciej schodzi temperatura). Lodówka 4–5 dni; zamrażarka do 6 miesięcy (pojemniki, woreczki, silikonowe kostki). |
+
+**Gaza po użyciu:**
+1. Wyczyść ją pod zimną wodą i zapierz, np. płynem do naczyń.
+2. Wstępnie wyczyszczoną zagotuj w garnku czystej wody; woda ma intensywnie wrzeć ok. 20–40 min.
+3. Wywieś do wyschnięcia.
+4. Suchą wyprasuj i schowaj do hermetycznego woreczka.
 
 ## Wywar mętny (paitan) z kurczaka
 *Garnek 8 l · pod sosy i ramen · wieczór → noc → rano*
@@ -42,21 +78,6 @@ Opcjonalnie: jeśli nie masz własnego bulionu, kup bazę drobiową lub wołową
 2. **Noc – start.** Zalej świeżą wodą (ok. 5–6 l). Konbu 1–2 arkusze – wyjmij tuż przed wrzeniem. Baza: opalona cebula, 10 cm imbiru (plastry), przekrojona główka czosnku, suszone shiitake. Doprowadź do wrzenia, zmniejsz na mały/średni ogień (woda ma wyraźnie bulgotać, by zemulgować tłuszcz). Przykryj, zostaw na 8–10 h.
 3. **Rano – finał.** Dodaj marchew, pietruszkę, seler, por; gotuj jeszcze 1,5 h. Jeśli płynu za dużo – zdejmij pokrywkę i odparuj do pożądanej gęstości.
 4. **Cedzenie i mrożenie.** Przelej przez bardzo gęste sito, mocno wyciskając resztki mięsa i warzyw. **Nie sól!** Zamroź w foremkach do lodu lub małych pojemnikach.
-
-## Rosół z resztek udek kurczaka
-*Z ok. 4 kg udek · garnek 8–10 l · ok. 4 h*
-
-**Składniki:** kości, skóra i resztki mięsa z ok. 4 kg udek · 2 duże marchewki · 2 korzenie pietruszki · 1 większy kawałek selera (albo 2 łodygi selera naciowego) · 2 pory (biała i jasnozielona część) · 2 cebule (opalone na patelni lub nad ogniem) · 5 ząbków czosnku (w łupinkach, rozgniecionych) · 3 liście laurowe · 5 ziaren ziela angielskiego · 10 ziaren czarnego pieprzu · sól do smaku · ok. 6–7 l zimnej wody · opcjonalnie: pęczek natki pietruszki, gałązka lubczyku, kawałek imbiru (dla aromatu)
-
-**Przygotowanie (15–20 min):** kości, skórę i resztki oczyść – nie trzeba bardzo dokładnie. Marchew, pietruszkę, seler grubo pokrój. Por wypłucz, duże kawałki. Cebulę przekrój na pół w łupinie i opal na suchej patelni (aż ciemna, nawet czarna na brzegach). Czosnek lekko rozgnieć w łupinie.
-
-| Etap | Czas | Co robić |
-|---|---|---|
-| I – kości | 0:00–1:00 | Kości, skóra, resztki + zimna woda (6–7 l). Średni ogień, **bez przykrycia**. Zbieraj szumowiny; gdy zacznie delikatnie bulgotać – ogień na minimum. Cel: delikatne „mruganie”, NIE gotowanie. **Nie mieszaj!** |
-| II – warzywa | 1:00–2:30 | Po ok. 1 h (kości już oddają smak): marchew, pietruszka, seler, por, opalona cebula, czosnek. **Jeszcze bez przypraw i soli.** |
-| III – aromaty | 2:30–3:30/4:00 | Po ~2,5 h od startu: 3 liście laurowe, 5 ziaren ziela, 10 ziaren pieprzu, opcjonalnie 1 gałązka lubczyku lub kilka gałązek natki, opcjonalnie kawałeczek imbiru (1 cm – daje ciepło). **Nadal bez soli.** Minimalny ogień do ok. 3,5–4 h. |
-| IV – cedzenie | 3:30/4:00 | Wyłącz gaz, odstaw na 15–20 min. Delikatnie przecedź przez gęste sito lub gazę nad dużą miską. Nie wstrząsaj garnkiem, nie mieszaj dna – tam najwięcej osadu. |
-| V – sól, przechowywanie | po | Dopiero teraz sól – np. 1 łyżeczka na początek, potem stopniowo. Schłodź (mniejsze pojemniki w zimnej wodzie – szybciej schodzi temperatura). Lodówka 4–5 dni; zamrażarka do 6 miesięcy (pojemniki, woreczki, silikonowe kostki). |
 
 ## Bulion z kaczki
 *Ciemny, esencjonalny · 3–4 l · garnek min. 8 l*
@@ -68,19 +89,6 @@ Opcjonalnie: jeśli nie masz własnego bulionu, kup bazę drobiową lub wołową
 1. **Pieczenie.** Kości, skórę, resztki mięsa i warzywa (oprócz pora i pietruszki) ułóż na blasze. 200°C, 30–40 min, aż wszystko porządnie się przyrumieni (na brązowo, nie spalić). Przełóż do garnka.
 2. **Gotowanie.** Zalej zimną wodą (ok. 5–6 l, by wszystko przykryć). Powoli do wrzenia, zdejmij szumowiny. Dodaj przyprawy i resztę warzyw. Minimalny ogień 4–5 h, bez pełnego wrzenia (tylko „mruganie”). Co jakiś czas zbieraj tłuszcz – ale nie cały! Zostaw trochę, on niesie smak.
 3. **Klarowanie i redukcja.** Po 4–5 h odcedź przez drobne sito lub gazę. Na mocny bulion bazowy do sosów – redukuj jeszcze o połowę (do ok. 2–2,5 l). Przestudź, zbierz z wierzchu tłuszcz (możesz zachować do smażenia – kaczy smalec).
-
-## Rosół z królika z kombu
-*Ok. 3–3,5 l*
-
-**Składniki:** kości i tusza królika 1–2 szt. (ok. 1–1,5 kg z kośćmi) · woda 3,5–4 l · kombu 5–7 g (1 niewielki płat, **NIE gotować w wywarze!**)
-**Włoszczyzna:** 2 duże marchewki · 1 pietruszka · 1 mały seler · 1 por (biała część) · 1 cebula (przekrojona + opalona)
-**Przyprawy:** 3–4 ziarna ziela angielskiego · 6–8 ziaren pieprzu · 1–2 liście laurowe
-**Opcjonalnie:** mały kawałek imbiru (2 cm) · suszone shiitake 1–2 szt. · natka pietruszki na końcówkę
-
-1. Jak pozostałe rosoły (np. [rosół z resztek udek](#rosół-z-resztek-udek-kurczaka)): kości i tusza do zimnej wody, powoli do wrzenia, zbieraj szumowiny, potem delikatne „mruganie”; warzywa, opalona cebula i przyprawy w trakcie, sól na końcu.
-2. **Kombu na samym końcu – po wyłączeniu ognia.**
-
-**Uwaga:** królik to słaba baza na wywar – lepiej sprawdzają się kurczak lub kaczka.
 
 ## Bulion wołowy (z goleni)
 *Część idzie do [goleni w sosie grzybowym](#goleń-wołowa-w-sosie-grzybowym)*
@@ -115,6 +123,21 @@ Opcjonalnie: jeśli nie masz własnego bulionu, kup bazę drobiową lub wołową
 3. Zmniejsz do bardzo małego pyrkania, gotuj 20–25 min.
 4. Świeże plasterki shiitake i liście kaffir na ostatnie 5–10 min.
 5. Odcedź, resztki wyrzuć. Część odłóż do stir-fry, resztę zamroź.
+
+## Rosół z królika z kombu
+*Ok. 3–3,5 l*
+
+**Składniki:** kości i tusza królika 1–2 szt. (ok. 1–1,5 kg z kośćmi) · woda 3,5–4 l · kombu 5–7 g (1 niewielki płat, **NIE gotować w wywarze!**)
+**Włoszczyzna:** 2 duże marchewki · 1 pietruszka · 1 mały seler · 1 por (biała część) · 1 cebula (przekrojona + opalona)
+**Przyprawy:** 3–4 ziarna ziela angielskiego · 6–8 ziaren pieprzu · 1–2 liście laurowe
+**Opcjonalnie:** mały kawałek imbiru (2 cm) · suszone shiitake 1–2 szt. · natka pietruszki na końcówkę
+
+1. Jak pozostałe rosoły (np. [rosół z kurczaka](#rosół-z-kurczaka)): kości i tusza do zimnej wody, powoli do wrzenia, zbieraj szumowiny, potem delikatne „mruganie”; warzywa, opalona cebula i przyprawy w trakcie, sól na końcu.
+2. **Kombu na samym końcu – po wyłączeniu ognia.**
+
+**Uwaga:** królik to słaba baza na wywar – lepiej sprawdzają się kurczak lub kaczka.
+
+### Pasty
 
 ## Pasta chili z czosnkiem
 *W przepisach także jako „ostra pasta paprykowa(-czosnkowa)”*
@@ -263,7 +286,7 @@ Zastosowanie: [czerwone curry z sandaczem](#czerwone-curry-z-bakłażanem-i-cuki
 
 ### Stir-fry
 
-## Chiński stir-fry z kremem tofu – 16 porcji
+## Chiński stir-fry z kremem tofu
 *Kurczak, warzywa, kremowy sos tofu · z ryżem jaśminowym z octem ryżowym i goździkami ([Ryż z goździkami](#ryż-z-goździkami))*
 *3 kg kurczaka + 2,5 kg warzyw + 800 g tofu + 1 l bulionu*
 *Sprawdzone: kurczak (pierś) · bulion wołowy + rybny · ryż jaśminowy z octem ryżowym i goździkami*
@@ -431,44 +454,6 @@ Po wszystkich partiach bardzo dokładnie wymieszaj całość w garnku.
 **Opcjonalnie do podania:** szczypiorek i sezam + żółtko marynowane w sosie sojowym albo shimeji obsmażone na maśle.
 **Makro (porcja z ryżem):** białko ~38–42 g · tłuszcz ~18–22 g · węglowodany ~35–45 g (zależnie od ilości ryżu i warzyw)
 
-### Inne azjatyckie
-
-## Tajski sos z bazylią
-*6 porcji · 30–40 min · na domowym rosole*
-*Sprawdzone: kurczak (udka) · bulion drobiowy / rosół · ryż jaśminowy*
-
-**Baza:** 300 ml bulionu drobiowego / rosołu (domowy, klarowny)
-**Mięso:** 900 g udek z [kurczaka](#drób) (bez skóry i kości, paski lub kostka)
-**Aromaty:** 5–6 ząbków czosnku · 2–4 papryczki chili (tajskie bird's eye – ostrość do smaku) · 1 cebula (piórka lub piórka z półkrążków) · 1 marchewka (opcjonalnie, cienkie paski lub julienne)
-**Sos:** 2,5 łyżki jasnego sosu sojowego · 1 łyżka rybnego · 1 łyżka ostrygowego · 1 łyżeczka ciemnego sosu sojowego (opcjonalnie) · 1,5 łyżeczki cukru (najlepiej palmowego lub trzcinowego) · sok z 1 limonki lub 1 łyżka octu ryżowego · 1 łyżeczka skrobi ziemniaczanej lub kukurydzianej + 2 łyżki wody
-**Zioła:** duża garść tajskiej bazylii (sweet basil lub holy basil)
-**Do podania:** ryż jaśminowy · opcjonalnie jajko sadzone
-
-1. **Pasta chili-czosnkowa.** Posiekaj lub utrzyj w moździerzu czosnek i chili; odstaw.
-2. **Mięso.** Ok. 1 łyżka oleju na dużej patelni/woku, kurczak do lekkiego przyrumienienia (~5–7 min). Zdejmij.
-3. **Aromaty.** Na tej samej patelni pasta 20–30 s, potem cebula i ewent. marchew – do zeszklenia.
-4. **Sos i mięso.** Bulion i wszystkie składniki sosu (bez skrobi), mięso – razem 5–6 min.
-5. **Zagęść.** Skrobia wymieszana z wodą, 1–2 min, aż zgęstnieje.
-6. **Bazylia** na koniec, zdejmij z ognia – ma zwiędnąć, ale zachować aromat.
-
-**Uwagi:** można dodać fasolkę szparagową, paprykę, cukinię – ale klasyka to prosty skład. Tajska bazylia: sklepy azjatyckie, bazarki; zwykła jako zamiennik, holy basil daje bardziej anyżkowy aromat.
-**Białko:** kurczak 900 g ≈ 180 g białka → ok. 30 g na porcję
-
-## Ostry sos mango-paprykowy
-*6–8 porcji · na [bulionie z kaczki](#bulion-z-kaczki)*
-*Sprawdzone: kaczka · bulion z kaczki*
-
-**Baza:** 400–500 ml bulionu kaczego (ewent. pół na pół z drobiowym – delikatniej)
-**Mięso:** 1 kg [kaczki](#drób), paski, marynata nocna; rano 1,5 łyżeczki skrobi ziemniaczanej
-**Sos:** 2 łyżki domowej ostrej pasty paprykowo-czosnkowej lub 1 łyżka czerwonej pasty curry · 2 łyżki oleju (lub tłuszczu z kaczki) · 1 cebula (cienko) · 1 marchewka (cienkie paski) · 1 papryka (paski) · 1 świeże mango, dojrzałe ale jędrne, w kostkę (½ do sosu, ½ na koniec dla świeżości) · 1 łyżka sosu sojowego · 1 łyżeczka octu ryżowego lub soku z limonki · 1 łyżeczka cukru trzcinowego (dla balansu przy bardzo ostrej paście)
-**Opcjonalnie:** ½ łyżeczki kurkumy lub papryki wędzonej (kolor) · 1 łyżka mleka kokosowego (łagodzi ostrość – niekonieczne)
-
-1. **Kaczka.** Rozgrzej wok/dużą patelnię; zamarynowana kaczka partiami – krótko obsmaż do lekkiego przyrumienienia. Odłóż (nie musi być całkiem miękka – dojdzie w sosie).
-2. **Aromaty.** Na tej samej patelni olej/tłuszcz, cebula 2–3 min; marchew i papryka 3–4 min; pasta 1 min, aż zacznie pachnieć.
-3. **Sos.** Połowa mango, sos sojowy, ocet/limonka, cukier; zalej bulionem, wymieszaj. 10 min, aż mango się rozpadnie, a sos lekko zgęstnieje.
-4. **Połączenie.** Kaczka z powrotem, 10–15 min na wolnym ogniu (miękkie mięso, gładki, błyszczący sos). Druga połowa mango na koniec.
-5. **Smak końcowy.** Za słodkie → więcej soku z limonki; za ostre → odrobina cukru; brak głębi → odrobina sosu sojowego.
-
 ### Curry
 
 ## Curry z masłem orzechowym
@@ -563,6 +548,44 @@ Po wszystkich partiach bardzo dokładnie wymieszaj całość w garnku.
 2. **Kurczak.** W plasterkach, na oleju – aż się zrumieni i ugotuje. Opcjonalnie wcześniej marynata: odrobina czerwonej pasty curry + sos sojowy.
 3. **Makaron i dodatki.** Makaron wg instrukcji. Jajka na półmiękko, obrane, przekrojone na pół. Grzyby podsmaż osobno albo wrzuć do bulionu na kilka minut przed końcem.
 4. **Podanie.** Do miski makaron, kurczak, grzyby, jajko; zalej gorącym bulionem. Kolendra, dymka, kiełki, chili.
+
+### Inne azjatyckie
+
+## Tajski sos z bazylią
+*6 porcji · 30–40 min · na domowym rosole*
+*Sprawdzone: kurczak (udka) · bulion drobiowy / rosół · ryż jaśminowy*
+
+**Baza:** 300 ml bulionu drobiowego / rosołu (domowy, klarowny)
+**Mięso:** 900 g udek z [kurczaka](#drób) (bez skóry i kości, paski lub kostka)
+**Aromaty:** 5–6 ząbków czosnku · 2–4 papryczki chili (tajskie bird's eye – ostrość do smaku) · 1 cebula (piórka lub piórka z półkrążków) · 1 marchewka (opcjonalnie, cienkie paski lub julienne)
+**Sos:** 2,5 łyżki jasnego sosu sojowego · 1 łyżka rybnego · 1 łyżka ostrygowego · 1 łyżeczka ciemnego sosu sojowego (opcjonalnie) · 1,5 łyżeczki cukru (najlepiej palmowego lub trzcinowego) · sok z 1 limonki lub 1 łyżka octu ryżowego · 1 łyżeczka skrobi ziemniaczanej lub kukurydzianej + 2 łyżki wody
+**Zioła:** duża garść tajskiej bazylii (sweet basil lub holy basil)
+**Do podania:** ryż jaśminowy · opcjonalnie jajko sadzone
+
+1. **Pasta chili-czosnkowa.** Posiekaj lub utrzyj w moździerzu czosnek i chili; odstaw.
+2. **Mięso.** Ok. 1 łyżka oleju na dużej patelni/woku, kurczak do lekkiego przyrumienienia (~5–7 min). Zdejmij.
+3. **Aromaty.** Na tej samej patelni pasta 20–30 s, potem cebula i ewent. marchew – do zeszklenia.
+4. **Sos i mięso.** Bulion i wszystkie składniki sosu (bez skrobi), mięso – razem 5–6 min.
+5. **Zagęść.** Skrobia wymieszana z wodą, 1–2 min, aż zgęstnieje.
+6. **Bazylia** na koniec, zdejmij z ognia – ma zwiędnąć, ale zachować aromat.
+
+**Uwagi:** można dodać fasolkę szparagową, paprykę, cukinię – ale klasyka to prosty skład. Tajska bazylia: sklepy azjatyckie, bazarki; zwykła jako zamiennik, holy basil daje bardziej anyżkowy aromat.
+**Białko:** kurczak 900 g ≈ 180 g białka → ok. 30 g na porcję
+
+## Ostry sos mango-paprykowy
+*6–8 porcji · na [bulionie z kaczki](#bulion-z-kaczki)*
+*Sprawdzone: kaczka · bulion z kaczki*
+
+**Baza:** 400–500 ml bulionu kaczego (ewent. pół na pół z drobiowym – delikatniej)
+**Mięso:** 1 kg [kaczki](#drób), paski, marynata nocna; rano 1,5 łyżeczki skrobi ziemniaczanej
+**Sos:** 2 łyżki domowej ostrej pasty paprykowo-czosnkowej lub 1 łyżka czerwonej pasty curry · 2 łyżki oleju (lub tłuszczu z kaczki) · 1 cebula (cienko) · 1 marchewka (cienkie paski) · 1 papryka (paski) · 1 świeże mango, dojrzałe ale jędrne, w kostkę (½ do sosu, ½ na koniec dla świeżości) · 1 łyżka sosu sojowego · 1 łyżeczka octu ryżowego lub soku z limonki · 1 łyżeczka cukru trzcinowego (dla balansu przy bardzo ostrej paście)
+**Opcjonalnie:** ½ łyżeczki kurkumy lub papryki wędzonej (kolor) · 1 łyżka mleka kokosowego (łagodzi ostrość – niekonieczne)
+
+1. **Kaczka.** Rozgrzej wok/dużą patelnię; zamarynowana kaczka partiami – krótko obsmaż do lekkiego przyrumienienia. Odłóż (nie musi być całkiem miękka – dojdzie w sosie).
+2. **Aromaty.** Na tej samej patelni olej/tłuszcz, cebula 2–3 min; marchew i papryka 3–4 min; pasta 1 min, aż zacznie pachnieć.
+3. **Sos.** Połowa mango, sos sojowy, ocet/limonka, cukier; zalej bulionem, wymieszaj. 10 min, aż mango się rozpadnie, a sos lekko zgęstnieje.
+4. **Połączenie.** Kaczka z powrotem, 10–15 min na wolnym ogniu (miękkie mięso, gładki, błyszczący sos). Druga połowa mango na koniec.
+5. **Smak końcowy.** Za słodkie → więcej soku z limonki; za ostre → odrobina cukru; brak głębi → odrobina sosu sojowego.
 
 ### Gulasze
 
@@ -700,7 +723,7 @@ Po wszystkich partiach bardzo dokładnie wymieszaj całość w garnku.
 
 600 g ryżu → umyj → 15 g soli i 600 ml wody, wymieszaj → 4 goździki, **już nie mieszaj** → największy ogień, pod przykryciem; **ani na chwilę nie unoś pokrywki** → gdy woda zawrze, najmniejszy ogień, jeszcze ok. 15 min (nic się nie stanie, jeśli woda wyparuje – przy małym ogniu) → wyjmij goździki.
 
-**Warianty z notatki:** ryż jaśminowy z octem ryżowym i goździkami ([stir-fry 16 porcji](#chiński-stir-fry-z-kremem-tofu--16-porcji)) · ryż kleisty z octem ryżowym i 2 goździkami ([dorada](#stir-fry-z-tofu-i-edamame)) · ryż kleisty 450 g ([hokkaido](#stir-fry-z-tofu-dynią-hokkaido-i-batatem)).
+**Warianty z notatki:** ryż jaśminowy z octem ryżowym i goździkami ([chiński stir-fry z kremem tofu](#chiński-stir-fry-z-kremem-tofu)) · ryż kleisty z octem ryżowym i 2 goździkami ([dorada](#stir-fry-z-tofu-i-edamame)) · ryż kleisty 450 g ([hokkaido](#stir-fry-z-tofu-dynią-hokkaido-i-batatem)).
 
 **Ocet ryżowy:** dodaj po ugotowaniu, na końcu. Uważaj z ilością – łatwo o zbyt kwaśny ryż; dokładna ilość nie jest ustalona, dodawaj stopniowo i próbuj.
 

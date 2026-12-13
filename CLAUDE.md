@@ -32,7 +32,10 @@ Domain files (recipes, source documents) go in `workplace/`; Claude's files stay
 | `archive/` | Text that `/compact` moves out of the active files (never deleted) |
 
 - When I correct you (a fact, a location, a preference, a wrong assumption),
-  add a row to §0 of `lesson-learnt.md` in the same turn. Also record facts
+  add a row to §0 of `lesson-learnt.md` in the same turn.
+  Lessons calibrate Claude's own work with me; they are not rules for the
+  tools the project builds (`md2tex.py`, theme): those changes go to Open
+  items. Also record facts
   that took effort to discover.
 - If an `output.md` answer has lasting value (a comparison, derivation or
   synthesis), file it as a wiki page, add it to `index.md`, and log it as a
@@ -44,10 +47,28 @@ Domain files (recipes, source documents) go in `workplace/`; Claude's files stay
 - **Language: Polish** (local rule, not synced to Brain). Chat replies, `output.md`,
   new wiki pages, log and lesson entries are written in Polish. Brain sync text stays English.
 - As brief as possible without dropping crucial details. Skimmable.
-- Use tables for changes, findings and suggestions. Proposals: a numbered
-  table **action | urgency | how it is now | how it will be | decision**
-  (decision = your recommendation), then wait; I answer with item numbers
-  ("yes: 1, 3; no: 2"). Finished work: **action | result | how it is now**.
+- Use tables for changes, findings and suggestions, but keep them
+  **readable**: at most 4 columns, a cell holds a few words (about 8), no
+  sentences in cells. Details go below the table as a numbered list with the
+  same numbers.
+- Proposals: a short table **# | action | urgency | recommendation**, then a
+  "Details" list (*now:* … / *will be:* …), then wait; I answer with item
+  numbers ("yes: 1, 3; no: 2"). Finished work: **action | result | how it is
+  now**, within the same limits.
+- Language details: code, paths, commands and quoted terms stay in their
+  original language; established technical terms (push, commit, build) are
+  not forced into translation. A language switch applies to new content;
+  existing files are not retranslated unless I ask.
+- Visual work (book pages, theme): crop and zoom dense pages with a script
+  before judging them; name the specific styles to avoid (list in Part B of
+  `lesson-learnt.md`) and add the styles a draft fell back on.
+- A turn that ends with text alone is a report, not proof that the work is
+  done. Before calling a multi-step task finished, check its steps against
+  the checklist; if a step is open and nothing blocks it, continue.
+- Subagents: each brief states a budget (steps or time, plus web searches).
+  Wait for every agent and check each draft before reporting the work done.
+- I publish nothing I have not checked myself: before handing out the book,
+  verify that the single file (PDF) works standalone.
 - No emojis in anything produced; use bold words instead.
 - Say plainly what was verified for real and what only in a simulation,
   dry run or test.
@@ -55,8 +76,8 @@ Domain files (recipes, source documents) go in `workplace/`; Claude's files stay
   key constraint (time, cost, size).
 - **Answers go to `output.md`, not to chat**, unless I ask for the answer in
   chat. Write each new answer at the **top** of the file (newest first, under a
-  `## <YYYY-MM-DD HH:MM> <topic>` heading, time from `date`, so updates are
-  visible); never overwrite older answers. The chat reply
+  `## <YYYY-MM-DD HH:MM> <TZ> <topic>` heading, time in my time zone from
+  `date` (machine clock: see §0), so updates are visible); never overwrite older answers. The chat reply
   only says the answer is in `output.md`, plus any question I must answer.
 - When I correct you, say so plainly ("Correction noted: …") and confirm
   that it was logged.

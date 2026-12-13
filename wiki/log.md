@@ -51,3 +51,5 @@ Spun off from tost-mascarpone-miod option 8; mascarpone as a modifier at the bot
 ## [2026-12-09] lint | brak sierot i duplikatów §0; konflikt: kolejność rozdziałów (wiersz 2026-12-08 vs nowy układ) – do decyzji
 ## [2026-12-09] lint | bez sierot, bez duplikatów §0, brak sprzeczności
 ## [2026-12-09] ingest | obiad (indyk, leczo, boczniaki) = wariant „Gulasz meksykański” → rework `workplace/rework/gulasz-meksykanski.md`; decyzje otwarte
+
+## [2026-12-13] ingest | rework accepted: Rosół z kurczaka (karkasy, mniej warzyw, czosnek w główce, etap 0, kości 3–4 h, warzywa z przyprawami na koniec, gaza)

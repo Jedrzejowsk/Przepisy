@@ -1,6 +1,6 @@
 # Book theme
 
-Page decoration for the Przepiśnik book, after Susanoo, the Japanese god of storms and the sea.
+Page decoration for the Książka Kucharska book, after Susanoo, the Japanese god of storms and the sea.
 
 | File | Role |
 |---|---|

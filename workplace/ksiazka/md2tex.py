@@ -133,6 +133,12 @@ SPECIAL = {"\\": r"\textbackslash{}", "&": r"\&", "%": r"\%", "$": r"\$", "#": r
            "_": r"\_", "{": r"\{", "}": r"\}", "~": r"\textasciitilde{}", "^": r"\textasciicircum{}"}
 
 
+# chapters with only short text (no recipes): looser spacing between paragraphs and list items
+ROOMY = {"Instrukcja"}
+# text after a table shorter than this (characters) stays landscape with the table
+SHORT_TAIL = 600
+
+
 def esc(s):
     return "".join(SPECIAL.get(c, c) for c in s)
 
@@ -146,6 +152,8 @@ def inline(s, labels):
 
     s = re.sub(r"\[([^\]]+)\]\(#([^)]+)\)", keep, s)
     s = esc(s)
+    # Polish typography: a one-letter word (a, i, o, u, w, z) never ends a line: tie it to the next word
+    s = re.sub(r"(?<![^\s(„\x00])([aiouwzAIOUWZ]) +", r"\1~", s)
     s = re.sub(r"\*\*(.+?)\*\*", r"\\textbf{\1}", s)
     s = re.sub(r"(?<![\w*])\*(?!\s)(.+?)(?<!\s)\*(?![\w*])", r"\\emph{\1}", s)
     s = re.sub(r"`([^`]+)`", r"\\texttt{\1}", s)
@@ -190,7 +198,8 @@ def convert(md):
 
     title = re.match(r"^# (.+)$", lines[0]).group(1)
     author = lines[2].strip().strip("*")
-    a = lines.index("## Podziękowania") + 1
+    a = next(k for k, ln in enumerate(lines) if ln.startswith("## ")) + 1   # intro page (e.g. "## Podziękowania"); a last *italic* line = signature, right-aligned
+    intro = lines[a - 1][3:].strip()
     ack = [ln for ln in lines[a:lines.index("## Spis treści")] if ln.strip()]
 
     out = [PREAMBLE,
@@ -207,8 +216,14 @@ def convert(md):
            r"\end{tcolorbox}",
            r"\vspace*{\fill}",
            r"\end{titlepage}",
-           r"\chapter*{Podziękowania}\thispagestyle{empty}\themenonumber",
-           r"\vspace*{\fill}"] + [r"{\itshape " + inline(p, labels) + r"\par}\medskip" for p in ack] + [
+           rf"\chapter*{{{esc(intro)}}}\thispagestyle{{empty}}\themenonumber",
+           r"\vspace*{\fill}",
+           r"\begingroup\fontsize{11.5}{17}\selectfont\raggedright\setlength{\parindent}{0pt}"
+           r"\setlength{\parskip}{0pt}\hyphenpenalty=10000\exhyphenpenalty=10000"] + [
+               (r"\par\bigskip{\raggedleft\itshape\color{accent} " + inline(p.strip("*"), labels) + r"\par}")
+               if re.fullmatch(r"\*[^*]+\*", p.strip()) else
+               (inline(p, labels) + r"\par\bigskip") for p in ack] + [
+           r"\endgroup",
            r"\vspace*{\fill}", r"\clearpage",
            r"\tableofcontents\thispagestyle{plain}", r"\clearpage"]
 
@@ -227,14 +242,18 @@ def convert(md):
     def table_first(k):
         """True if the first recipe (## block) at or after line k opens with a table
         (only its subtitle and ingredient labels before it): the heading then goes landscape too."""
-        while k < len(lines) and not lines[k].startswith("## "):
+        if not lines[k].startswith("## "):   # chapter / subdivision heading: look ahead within the same chapter only
             k += 1
+            while k < len(lines) and not lines[k].startswith("## "):
+                if lines[k].startswith("# "):   # next chapter reached: no recipe here (e.g. "Instrukcja")
+                    return False
+                k += 1
         k += 1
         while k < len(lines):
             t = lines[k].strip()
             if t.startswith("|"):
                 return True
-            if t and not (re.match(r"^\*[^*].*\*$", t) or LABEL_PARA.match(t)):
+            if t and not re.match(r"^\*[^*].*\*$", t):   # only a subtitle may precede the table
                 return False
             k += 1
         return False
@@ -273,7 +292,8 @@ def convert(md):
             if stack and ind < stack[-1][0]:
                 close_lists(ind)
             if not stack or ind > stack[-1][0]:
-                out.append(rf"\begin{{{env}}}")
+                roomy = chapter in ROOMY and not stack
+                out.append(rf"\begin{{{env}}}" + ("[itemsep=7pt,topsep=12pt]" if roomy else ""))
                 stack.append((ind, env))
             out.append(r"\item " + inline(text, labels))
             i += 1
@@ -289,7 +309,13 @@ def convert(md):
                 rows.append(lines[i])
                 i += 1
             out += table(rows, labels)
-            set_wide(False)
+            # a short tail after the table (until the next heading) stays on the landscape page,
+            # instead of leaving an almost empty upright page
+            k = i
+            while k < len(lines) and not re.match(r"^(#{1,3} |---)", lines[k]):
+                k += 1
+            if len(" ".join(lines[i:k]).strip()) >= SHORT_TAIL:
+                set_wide(False)
             continue
 
         if ln.startswith("# "):
@@ -332,7 +358,7 @@ def convert(md):
                 out += [r"\begin{notebox}", inline(s, labels), r"\end{notebox}"]
         else:
             to_steps()
-            out.append(inline(ln, labels) + r"\par")
+            out.append(inline(ln, labels) + (r"\par\medskip" if chapter in ROOMY else r"\par"))
         i += 1
     close_lists()
     flush_box()

@@ -8,10 +8,26 @@ window closes. Newest entries go at the top of each section.
 
 | Date | Correction / knowledge | Apply as |
 |---|---|---|
+| 2026-12-13 | Tytuł książki: **„Książka Kucharska”** (nie „Przepiśnik”). Nazwy plików (`przepisnik.*`) bez zmian | `przepisnik.md` linia 1; Brain: no |
+| 2026-12-13 | Typografia: jednoliterowe słowa (a, i, o, u, w, z) nigdy na końcu linii – twarda spacja do następnego słowa, w całej książce | `md2tex.py` `inline()`; sprawdzenie: `pdftotext -layout` + grep linii kończących się jedną literą; Brain: no |
+| 2026-12-13 | W tekstach użytkownika zamieniać powtórzenia na synonimy (np. „na wiele sposobów” → „na różne sposoby”), zgłaszając każdą zmianę | Brain: no |
+| 2026-12-13 | Instrukcja = tekst użytkownika w 1. osobie: schemat **Białko → Baza → Sos → Dodatek → Sałatka** (białko pierwsze: budulec organizmu; baza nieobowiązkowa, ale daje głębię smaku, rosół = kolagen); każdy krok linkuje do rozdziału. Uzupełnienia w miejscach „[…]” tylko z treści, którą podał | `przepisnik.md` rozdz. 1; od 2026-12-13 także słoik w kroku 2 i akapit zachęty na końcu; Brain: no |
+| 2026-12-13 | Bazy w dwóch podrozdziałach: **Płynne** (od najpospolitszych: kurczak → kaczka → wołowe → rybny → królik) i **Pasty**. „Rosół z resztek udek kurczaka” → **„Rosół z kurczaka”**; paitan (też kurczak) zaraz po nim. Sosy: „16 porcji” usunięte z nazwy stir-fry z kremem tofu; **Inne azjatyckie po Ramen** (Stir-fry, Gochujang, Curry, Ramen, Inne azjatyckie, Gulasze, Sosy europejskie) | `przepisnik.md` (spis treści + kolejność rozdziałów); Brain: no |
+| 2026-12-13 | Strona **„Podziękowania”** (nazwa zostaje; „Wstęp” cofnięty) ma tekst użytkownika (wzmianka o modelach językowych jest w nim) zakończony „Dziękuję, że mogę dla Was gotować…” i podpisem *Grzegorz Jędrzejowski* w prawym dolnym rogu tekstu; skład przyjazny dla oka: prosto, nie kursywą, 11,5/17 pt, bez przenoszenia wyrazów, wyrównanie do lewej. Dawna treść (ChatGPT, Claude, fora, „na oko”) usunięta na prośbę. Tekst użytkownika odtwarzać dosłownie, poprawiać tylko literówki i myślnik (zgłaszając to) | `przepisnik.md`; `md2tex.py`: ostatnia linia *kursywą* = podpis; Brain: no |
+| 2026-12-13 | Czytelne tabele: max 4 kolumny, kilka słów w komórce, bez zdań; szczegóły jako lista numerowana pod tabelą. Propozycje: **# \| akcja \| pilność \| rekomendacja** + „Szczegóły” (teraz / będzie). Konflikt z formatem 5-kolumnowym rozstrzygnięty przez użytkownika na rzecz Brain | `CLAUDE.md` → Output style; Brain: synced (adopted) |
+| 2026-12-13 | Kod, ścieżki i ugruntowane terminy (push, commit, build) bez tłumaczenia; zmiana języka dotyczy tylko nowych treści | `CLAUDE.md` → Output style; Brain: synced (adopted) |
+| 2026-12-13 | Nagłówki `output.md` ze strefą czasową: `## YYYY-MM-DD HH:MM CET temat` | `CLAUDE.md` → Output style; Brain: synced (adopted) |
+| 2026-12-13 | Zakończenie tekstem to raport, nie dowód ukończenia: sprawdź kroki wg listy; subagenci z budżetem, czekać na wszystkich, sprawdzić każdy szkic | `CLAUDE.md` → Output style; Brain: synced (adopted) |
+| 2026-12-13 | Gęste strony przycinać i powiększać skryptem przed oceną; nazywać konkretne style do unikania (lista w Part B) | `CLAUDE.md` → Output style; Brain: synced (adopted) |
+| 2026-12-13 | Publikować tylko sprawdzony, samodzielnie działający pojedynczy plik (PDF książki) | `CLAUDE.md` → Output style; Brain: synced (adopted) |
+| 2026-12-13 | Lekcje kalibrują pracę Claude'a ze mną, nie reguły narzędzi projektu (`md2tex.py`, motyw) – te idą do Open items | `CLAUDE.md` → Knowledge files; Brain: synced (adopted) |
+| 2026-12-13 | Nie przypisywać osób ani rzeczy przez eliminację jako faktu: pokazać kandydatów, dowody i sposób sprawdzenia | Brain: synced (adopted) |
+| 2026-12-13 | Web: nie iść za przekierowaniami do paywall-proxy (np. `tollbit.*`); szukać innego źródła | Brain: synced (adopted) |
+| 2026-12-13 | Pliki systemowe (`.DS_Store`) w globalnym ignore `~/.config/git/ignore` – już tam są (sprawdzone `git check-ignore`) | Brain: synced (adopted) |
 | 2026-12-09 | Obiad z innym mięsem, bazą lub warzywami niż w przepisie, ale tym samym schematem (np. indyk w marynacie + leczo + boczniaki = „Gulasz meksykański”) to **wariant przepisu z książki** → `/rework`, nie nowy pomysł. Dopasowanie oceniaj po schemacie dania, nie po liście składników | Przy ingest obiadu najpierw szukaj przepisu o tym samym schemacie; Brain: synced (general form) |
 | 2026-12-09 | Sprawdzone połączenia (mięso · baza · dodatek) są **w samym przepisie** (linia „*Sprawdzone: …*” pod tytułem), nie w zbiorczej tabeli rozdziału 1 | Każdy nowy sos dostaje tę linię; Brain: no |
 | 2026-12-09 | W książce pisz „opcjonalnie”, nigdy „opcj.”; legenda „Zapis:” usunięta (niepotrzebna) | `przepisnik.md`; Brain: no |
-| 2026-12-09 | Układ książki: 1 Instrukcja → 2 Bazy → 3 Śniadania → 4 Białko (4 strony, nie strona na każde mięso: Drób, Czerwone mięso, Ryby i zamienniki mięsa, Marynaty z tabelą czasów) → 5 Sosy (podrozdziały wg rodzaju dania: Stir-fry, Gochujang, Inne azjatyckie, Curry, Ramen, Gulasze, Sosy europejskie; bez kategorii „wok”) → 6 Dodatki → 7 Sałatki → 8 Desery. Nazwy sosów bez mięsa, blisko oryginału; dania, gdzie mięso dusi się w sosie, zachowują nazwę | `### Nazwa` = podrozdział (`md2tex.py`); Brain: no |
+| 2026-12-09 | Układ książki: 1 Instrukcja → 2 Bazy (Płynne, Pasty) → 3 Śniadania → 4 Białko (4 strony, nie strona na każde mięso: Drób, Czerwone mięso, Ryby i zamienniki mięsa, Marynaty z tabelą czasów) → 5 Sosy (podrozdziały wg rodzaju dania: Stir-fry, Gochujang, Curry, Ramen, Inne azjatyckie, Gulasze, Sosy europejskie – kolejność od 2026-12-13; bez kategorii „wok”) → 6 Dodatki → 7 Sałatki → 8 Desery. Nazwy sosów bez mięsa, blisko oryginału; dania, gdzie mięso dusi się w sosie, zachowują nazwę | `### Nazwa` = podrozdział (`md2tex.py`); Brain: no |
 | 2026-12-09 | Spis treści hierarchiczny z wcięciami (rozdział → podrozdział kapitalikami → przepis); płaskie wpisy podrozdziałów wyglądały jak błąd formatowania | `md2tex.py` (tocloft); Brain: synced |
 | 2026-12-09 | Książka głównie na ekran: **tylko tabele** na poziomych stronach A5 (tytuł przepisu idzie z nimi, gdy tabela otwiera przepis), reszta pionowo; druk – zajmiemy się, gdy będzie potrzebny. Na stronach poziomych motyw rysuje osobny, szerszy pasek fal | `md2tex.py` `\landscapeon`, `przepisnik-theme.sty` `\theme@wideband`; Brain: no |
 | 2026-12-09 | Linki w tekście książki wyróżnione subtelnie: kolor akcentu (bez ramek i podkreśleń); spis treści bez zmian | `md2tex.py` `\linktext`; Brain: no |
@@ -35,7 +51,6 @@ window closes. Newest entries go at the top of each section.
 | 2026-12-07 | Notes and meta files live outside code repos; ask before writing in protected repos; raw sources are forbidden | `CLAUDE.md` → Permissions |
 | 2026-12-07 | Output style: brief, tables, answers go to `output.md` (not chat), "Correction noted", prompt tips, propose skills for recurring tasks | `CLAUDE.md` → Output style |
 | 2026-12-07 | Conflicts (Brain vs project, old vs new entry) are mine to decide; never resolve by date | `CLAUDE.md` → Conflicts |
-| 2026-12-07 | Proposals as a numbered table (action \| urgency \| now \| will be \| decision + recommendation), answered with item numbers; finished work as a table | `CLAUDE.md` → Output style |
 | 2026-12-07 | No emojis in produced material; bold words instead | — |
 | 2026-12-07 | Commit only when asked or on `/collapse` | `CLAUDE.md` → Permissions |
 | 2026-12-07 | Published material is frozen: checksums recorded, verified after every rebuild | `CLAUDE.md` → Permissions |
@@ -64,35 +79,38 @@ window closes. Newest entries go at the top of each section.
 |---|---|
 | Notes repo | `/Users/grze/Desktop/Repos/Przepisy`, origin `git@github.com:Jedrzejowsk/Przepisy.git`, branch `master`. The local SSH key signs in as **PasiekaFUW**, added as collaborator (default for user repos); push works, `master` tracks `origin/master` |
 | Env | no special rule |
-| Brain | clone at `/Users/grze/Desktop/Repos/Przepisy/Brain` (gitignored); synced at `ec0bcb1` (updated by `/prime` and `/collapse`). Clone via SSH: HTTPS reports "not found" because the repo is private |
+| Brain | clone at `/Users/grze/Desktop/Repos/Przepisy/Brain` (gitignored); synced at `f6171da` (updated by `/prime` and `/collapse`). Clone via SSH: HTTPS reports "not found" because the repo is private |
 | Recipe book PDF | `cd workplace/ksiazka && python3 md2tex.py && latexmk przepisnik.tex` (TeX Live 2025, LuaLaTeX via `latexmkrc`, A5). Page theme (frame, seigaiha waves, wind swirls) in `ksiazka/design/przepisnik-theme.sty`. Always build with `-interaction=nonstopmode` when scripted: a TeX error otherwise waits for input and hangs. The .tex is generated from `workplace/source/przepisnik.md`: edit the markdown, not the .tex |
 | Skills that can't be self-invoked | `/ingest`, `/collapse`, `/accept` have `disable-model-invocation`: only the user's typed command starts them; `/rework` and `/idea` Claude can run |
+| Clock | zegar maszyny = czas lokalny **CET** (sprawdzone 2026-12-13, `date`); nagłówki `output.md` z `date` |
+| Web search limit | Limit wyszukiwań na sesję jest wspólny dla wszystkich subagentów: każdy brief z budżetem wyszukiwań, część zostawić dla głównej sesji |
 | Efficient batch ingest | Parallel read-only reader subagents grouped by topic return drafts, and the main session writes the pages. That keeps the raw text out of the main context. Give each agent its own scratch subfolder: a shared one gets overwritten |
 
 **Open items:**
-- Rework `workplace/rework/gulasz-meksykanski.md` (status `w trakcie`): wariant z indykiem w marynacie, leczo, boczniakami, cukinią, rosołem kaczym, kaffir – zapisany tylko w notatce. Pytania do użytkownika: **A** czosnek 13 g / imbir 8 g w marynacie – proszek czy świeże? **B** kiedy leczo; czy „baza przypraw” = pasta paprykowa + kurkuma + kmin, a „dodać bazę” = rosół? **C** ilości (reszta „na oko”). **D** wynik, co zmienić, czas pod przykryciem.
-- Propozycje do decyzji (rekomendacja: tak dla wszystkich): **1** w przepisie gulaszu sekcja „Wariant (indyk, leczo):” + linia „Sprawdzone:” uzupełniona, wersja wołowa zostaje · **2** idea `chili-indyk-azjatycka-marynata.md` do `archive/idea/` (marynata zużyta w gulaszu) · **3** gramy z tej marynaty jako ilości „Marynaty nocnej” (jeśli A = proszek; zamyka punkt o ilościach marynaty) · **4** ½ gwiazdki anyżu w wariantach „Ryżu z goździkami” · **5** `/ingest`: krok 0 dopasowania po schemacie dania (idea / rework / spis treści) → trasa `/rework` lub `/idea`; koszt +1 przegląd spisu treści.
-- Skill `/accept`: must place new recipes into the new layout (Sosy subdivision, „Sprawdzone:” line, Baza/Mięso labels, Białko page); renumbering note no longer needed for `### ` subdivisions.
-- Peanut-butter curry: step 4 (tomatoes and coconut milk after the stock, chicken back) was written by analogy; confirm or correct.
-- Overnight marinade: amounts of sesame oil and the powders are not set (see item 3 above).
-- Szakszuka: turmeric amount and minutes under the lid not given; honey with or without chili untested.
-- Idea `tost-mascarpone-miod.md`: not cooked yet.
-- Doenjang ramen spills 13 words onto a second page (pre-existing; user: leave).
+- **Review książki (2026-12-13), propozycje bez decyzji** (rekomendacja: tak 1–4, 6–10; nie 11; punkt 5 nieaktualny): **1** „Makro” w sosie cytrynowo-oliwkowym renderuje się jako ciąg kroku 4 (brak pustej linii) · **2** Korean stir-fry: „Sprawdzone” w podtytule → osobna linia · **3** zwroty redakcyjne: „Warianty z notatki”, „nie podany” (tabela marynat), „ilość nie ustalona” · **4** chili verde: masło klarowane brak w składnikach, brak etykiet Baza/Mięso · **6** pisownia: Konbu/kombu, mleko/mleczko kokosowe, „ewent.” (13×) · **7** potoczne: „go-to”, „mrożona OK”, „max” · **8** sformułowania: tautologia w bulionie wołowym, jajka w szakszuce, „piórka lub piórka z półkrążków”, podwójne „paski” w hokkaido · **9** makaron: jedna nazwa pasty chili; linki do marynat (mango, tajski ramen) · **10** podtytuł stir-fry z kremem tofu powtarza ryż · **11** wersaliki zostają.
+- Paitan postawiony zaraz po rosole (oba z kurczaka) – czeka na potwierdzenie.
+- s. 47: „Tajski sos z bazylią” – „Uwagi” i „Białko” przelewają się na osobną stronę (starsze); zostawić czy poprawić?
+- Luki w treści (tylko użytkownik): curry z masłem orzechowym krok 4 (przez analogię) · marynata nocna: ilości oleju sezamowego i proszków · szakszuka: kurkuma, minuty pod przykryciem; miód z chili nietestowany · Korean stir-fry: ilość bulionu · ocet do ryżu: ilość · tort: mała wersja nieprzetestowana, zostaje?
+- Rework `workplace/rework/gulasz-meksykanski.md` (w trakcie): pytania **A** czosnek/imbir w marynacie proszek czy świeże · **B** kiedy leczo, co to „baza przypraw” · **C** ilości · **D** wynik, czas pod przykryciem. Propozycje z 2026-12-09: **1** sekcja „Wariant (indyk, leczo)” w gulaszu · **2** idea `chili-indyk-azjatycka-marynata.md` do archiwum · **3** gramy marynaty jako ilości „Marynaty nocnej” · **4** ½ gwiazdki anyżu w ryżu z goździkami · **5** `/ingest`: krok dopasowania po schemacie dania.
+- Skill `/accept`: dostosować do nowego układu (podrozdziały Sosów i Baz, linia „Sprawdzone:”, etykiety Baza/Mięso, Białko).
+- Idea `tost-mascarpone-miod.md`: jeszcze nie gotowana.
+- Doenjang ramen: 13 słów na drugiej stronie (użytkownik: zostawić).
 
-**Last session (2026-12-09, wieczór):**
-- Pierwszy test pipeline'u „obiad → książka”: obiad z indykiem okazał się wariantem „Gulaszu meksykańskiego”, nie nowym pomysłem, więc poszedł do reworku (kopia przepisu + notatka z gotowania), książka nietknięta.
-- Wniosek o procesie: ingest obiadu musi najpierw szukać przepisu o tym samym schemacie dania (nie tylko po składnikach) i kierować do `/rework` lub `/idea`.
+**Last session (2026-12-13):**
+- Przyjęte reguły z Brain (czytelne tabele 4-kolumnowe, strefa czasowa, budżety subagentów, kontrola ukończenia); konflikt formatu tabel rozstrzygnięty na rzecz Brain.
+- Redakcja książki: nowy tytuł „Książka Kucharska”, podziękowania z podpisem, nowa Instrukcja w głosie autora (schemat białko → baza → sos → dodatek → sałatka), Bazy podzielone na płynne i pasty od najpospolitszych, kolejność sosów.
+- Skład: polskie sierotki w całej książce, poprawki logiki stron poziomych (błąd z Instrukcją, łamana ramka składników, prawie pusta strona po tabeli).
+- Rosół z kurczaka przerobiony (karkasy, krótsza lista warzyw, długie gotowanie samych kości, gaza) i wstawiony przez `/rework`; pełny review książki czeka na decyzje.
 
-**Plan for next session (set by user 2026-12-09):**
-1. Dokończyć rework gulaszu (pytania A–D, decyzje 1–5, wstrzyknięcie do książki).
-2. Krok dopasowania w `/ingest`.
-3. Dostosować `/accept` do nowego układu książki.
+**Plan for next session (set by user 2026-12-13):**
+1. Przejść przez większą liczbę przepisów („następnym razem trzeba przejść przez większą ilość przepisów”).
 
 ---
 
-**Brain rules declined (2026-12-08, do not propose again):**
+**Brain rules declined (2026-12-08 / 2026-12-13, do not propose again):**
 - "Claude never writes an AI acknowledgment": the book's existing acknowledgements page stays as it is (user's decision).
 - Heavy-job RAM/temperature checks, GUI sample files and minimal GUI steps, virtualenv/kernelspec paths after moves, symbolic checks of source formulas: not relevant to this repo.
+- (2026-12-13) `TODO.md` (dublowałby Open items), leak guard, `changes.md` (upstream), VS Code `openRepositoryInParentFolders`: nie dotyczą tego repo.
 
 # Part A: Recipes
 
@@ -124,6 +142,10 @@ window closes. Newest entries go at the top of each section.
 
 # Part B: Book build and design
 
+- Poziome strony, doprecyzowanie (2026-12-13): tytuł przepisu idzie w poziom tylko wtedy, gdy tabelę poprzedza sam podtytuł (wcześniej także ramka składników, przez co ramka rosołu łamała się między stronami). Krótki ogon po tabeli (< `SHORT_TAIL` = 600 znaków do następnego nagłówka, np. „Gaza po użyciu”) zostaje na stronie poziomej, zamiast zostawiać prawie pustą stronę pionową. Zmiana dotknęła tylko rosołu (diff `.tex`).
+- Luźniejsze odstępy (2026-12-13, prośba użytkownika): rozdziały bez przepisów z krótkim tekstem (`ROOMY = {"Instrukcja"}` w `md2tex.py`) mają `\medskip` po akapitach i listę `[itemsep=7pt,topsep=12pt]`; reszta książki bez zmian.
+- Orientacja nagłówka (2026-12-13): `table_first` w `md2tex.py` szukał pierwszego `## ` w całym pliku, więc rozdział bez przepisów („Instrukcja”) przechodził w poziom, gdy pierwszy przepis następnego rozdziału zaczynał się tabelą (po przesunięciu „Rosołu z kurczaka” na początek Baz). Teraz szuka tylko w obrębie rozdziału; rozdział, którego pierwszy przepis otwiera tabela (Bazy, Desery), otwiera się poziomo razem z nim, inaczej strona rozdziału zostaje z jednym zdaniem. Po każdej zmianie kolejności: lista stron poziomych (`pdfinfo` per strona).
+- **Style do unikania** (uzupełniać po każdym szkicu): szara, wyrównana do lewej pagina (wyglądała na przypadkową); płaski spis treści z mieszanymi poziomami; ramki i podkreślenia linków; prawie puste strony z przelanym tekstem.
 - Layout: `md2tex.py` reads `workplace/source/przepisnik.md` and writes the `.tex`; per recipe, "**Label:** text" lines before the first step go into a tinted ingredients box, later ones become notes; each recipe starts on a new page.
 - Theme decisions (user, 2026-12-07): Susanoo motif; seigaiha band at the bottom; page number in a white disc on the band; spirals in the top corners without tails; title page: pale waves over the whole page, white title panel, plain corners; running head = chapter name centred between accent rules (the left-aligned grey head looked accidental).
 - Renumbering chapters: a regex on `^N\. \*\*` also matches recipe steps with a bold lead word; restrict it to the TOC block (before the first `---`) and to `# N.` headings, then diff against the backup (2026-12-08). Brain: synced (general form).

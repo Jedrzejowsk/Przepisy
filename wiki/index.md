@@ -15,7 +15,7 @@ Book recipes being reworked: `workplace/rework/` (back into the book at status `
 - [Cooking profile](concepts/cooking-profile.md) — how the user cooks: batch, protein, Asian-leaning, home stock · 1 source · 2026-12-07
 - [Wok method](concepts/wok-method.md) — shared stir-fry skeleton: marinade, batches, return protein · 1 source · 2026-12-07
 - [Stir-fry sauce formula](concepts/stir-fry-sauce-formula.md) — salt/sweet/sour/aroma/heat/body proportions · 1 source · 2026-12-07
-- [Home stocks](concepts/home-stocks.md) — blanch, roast, staged additions, salt last, storage · 1 source · 2026-12-07
+- [Home stocks](concepts/home-stocks.md) — blanch, roast, staged additions, salt last, storage, gaza · 1 source · 2026-12-13
 - [Creamy thickeners](concepts/creamy-thickeners.md) — tofu cream, edamame, peanut butter, beans, yogurt · 1 source · 2026-12-07
 
 ## Analyses / syntheses
