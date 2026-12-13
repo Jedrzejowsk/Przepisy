@@ -53,3 +53,5 @@ Spun off from tost-mascarpone-miod option 8; mascarpone as a modifier at the bot
 ## [2026-12-09] ingest | obiad (indyk, leczo, boczniaki) = wariant „Gulasz meksykański” → rework `workplace/rework/gulasz-meksykanski.md`; decyzje otwarte
 
 ## [2026-12-13] ingest | rework accepted: Rosół z kurczaka (karkasy, mniej warzyw, czosnek w główce, etap 0, kości 3–4 h, warzywa z przyprawami na koniec, gaza)
+
+## [2026-12-13] lint | bez sierot i duplikatów §0; do decyzji: ogon po tabeli na stronie poziomej vs wiersz 2026-12-09 „tylko tabele poziomo”
