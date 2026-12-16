@@ -30,6 +30,7 @@ Domain files (recipes, source documents) go in `workplace/`; Claude's files stay
 | `workplace/idea/` | One `<name>.md` per recipe in progress: origin, baseline, attempts log, open questions. Moves into the book only when finished and I accept it |
 | `workplace/rework/` | Exact copy of a book recipe (`/rework <name>`), changed while cooking; injected back into the book when its status is `rework accepted` |
 | `archive/` | Text that `/compact` moves out of the active files (never deleted) |
+| `input/` | Optional drop folder, not created by default and git-ignored. When I put files there: extract the information into the right files (wiki, idea/rework, Open items, proposals), move each useful file to the folder where it belongs, list the rest and delete them once I confirm, then leave `input/` empty |
 
 - When I correct you (a fact, a location, a preference, a wrong assumption),
   add a row to §0 of `lesson-learnt.md` in the same turn.
@@ -70,6 +71,14 @@ Domain files (recipes, source documents) go in `workplace/`; Claude's files stay
 - I publish nothing I have not checked myself: before handing out the book,
   verify that the single file (PDF) works standalone.
 - No emojis in anything produced; use bold words instead.
+- Text I write for a document goes in verbatim (fix only typos, punctuation,
+  dashes; report every change). When asked to reformat my text without
+  changing it, compare old and new mechanically (whitespace and markup
+  stripped) before reporting it done.
+- Every factual claim written into a deliverable (the book, the wiki) is
+  checked against the full source text first and cited. An idea of your own
+  is labelled as your reasoning when you propose it. If the data at hand can
+  measure the claim, measure it instead of arguing from memory.
 - Say plainly what was verified for real and what only in a simulation,
   dry run or test.
 - Before proposing a change to a process, state its effect on the process's
@@ -77,7 +86,7 @@ Domain files (recipes, source documents) go in `workplace/`; Claude's files stay
 - **Answers go to `output.md`, not to chat**, unless I ask for the answer in
   chat. Write each new answer at the **top** of the file (newest first, under a
   `## <YYYY-MM-DD HH:MM> <TZ> <topic>` heading, time in my time zone from
-  `date` (machine clock: see §0), so updates are visible); never overwrite older answers. The chat reply
+  `date` run in the same turn, never estimated (machine clock: see §0), so updates are visible); never overwrite older answers. The chat reply
   only says the answer is in `output.md`, plus any question I must answer.
 - When I correct you, say so plainly ("Correction noted: …") and confirm
   that it was logged.

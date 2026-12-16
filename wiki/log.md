@@ -55,3 +55,7 @@ Spun off from tost-mascarpone-miod option 8; mascarpone as a modifier at the bot
 ## [2026-12-13] ingest | rework accepted: Rosół z kurczaka (karkasy, mniej warzyw, czosnek w główce, etap 0, kości 3–4 h, warzywa z przyprawami na koniec, gaza)
 
 ## [2026-12-13] lint | bez sierot i duplikatów §0; do decyzji: ogon po tabeli na stronie poziomej vs wiersz 2026-12-09 „tylko tabele poziomo”
+
+## [2026-12-16] ingest | Tajski ramen z woka (indyk, bulion z kaczki, warzywa julienne z woka) jako drugi przepis w „Ramen”, obok „Tajskiego ramenu”; decyzja użytkownika: drugi przepis, nie zastąpienie
+## [2026-12-16] ingest | Tajski ramen z woka: ilości od użytkownika (pierś z indyka, aromaty, pasty, warzywa, edamame), doprecyzowany krok 3 (warzywa smażone na bazie-paście)
+## [2026-12-16] lint | bez sierot, bez duplikatów §0; nadal do decyzji: ogon po tabeli na stronie poziomej vs wiersz 2026-12-09

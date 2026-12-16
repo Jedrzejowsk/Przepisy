@@ -1,6 +1,6 @@
 ---
 name: collapse
-description: Prepare to close the session. Lint the knowledge base, write every unrecorded correction and lesson into lesson-learnt.md, summarise the session, ask the user for the next session's plan, commit and push the notes repo, and sync general rules to Brain, then clear output.md. Use when the user types /collapse.
+description: Prepare to close the session. Lint the knowledge base, write every unrecorded correction and lesson into lesson-learnt.md, summarise the session, record the next session's plan (default: start where we finished), commit and push the notes repo, and sync general rules to Brain, then clear output.md. Use when the user types /collapse.
 disable-model-invocation: true
 ---
 
@@ -39,16 +39,14 @@ At the end of §0, keep these two blocks, replacing the previous versions:
 - 2–4 bullets covering *what* was done and *why*: the concept, not the details
   (no file lists or numbers; those can be looked up on request)
 
-**Plan for next session (set by user YYYY-MM-DD):**
+**Plan for next session (YYYY-MM-DD):**
 1. …
 ```
 - Write the summary yourself from the conversation.
-- **Ask the user** what the plan for the next session is. Use AskUserQuestion
-  with `multiSelect: true` and 2–4 candidate goals taken from the open items
-  and from where this session stopped. The "Other" option lets them type a
-  free plan. Always include a **None** option. Record their answer in their own
-  terms. Don't invent a plan.
-- If the user skips the question, write `_(not set)_`.
+- **Default plan, no question:** "Zacznij tam, gdzie skończyliśmy", followed by
+  the concrete next steps where this session stopped (from the open items).
+  If the user gave a plan in the `/collapse` arguments or the conversation,
+  record that in their own terms instead. Never ask with AskUserQuestion.
 
 Do this before step 2 so that the summary and plan are committed.
 

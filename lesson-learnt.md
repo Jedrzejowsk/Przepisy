@@ -8,6 +8,13 @@ window closes. Newest entries go at the top of each section.
 
 | Date | Correction / knowledge | Apply as |
 |---|---|---|
+| 2026-12-16 | Ten sam schemat dania, ale inna metoda i proporcje (tajski ramen z woka vs z garnka) → **drugi pełny przepis** obok starego, nie zastąpienie ani krótka sekcja „Wariant” (decyzja użytkownika). Uzupełnia wiersz 2026-12-09 (wariant → `/rework`) | Przy ingest obiadu: proponuj rework/wariant przy tych samych proporcjach, drugi przepis przy innej metodzie; Brain: no |
+| 2026-12-16 | Gdy przepis przelewa się na drugą stronę: skracać tylko własne sformułowania Claude'a (powtórzenia ramki w krokach), nigdy słowa użytkownika; zgłaszać każde skrócenie | Brain: proposed 2026-12-16 |
+| 2026-12-16 | Przeformatowanie tekstu użytkownika „bez zmian”: porównać starą i nową treść mechanicznie (bez białych znaków i znaczników) przed zgłoszeniem | `CLAUDE.md` → Output style; Brain: synced (adopted) |
+| 2026-12-16 | Każde twierdzenie w książce/wiki sprawdzone w pełnym tekście źródła i zacytowane; własne pomysły oznaczone jako rozumowanie; mierzyć, co dane pozwalają zmierzyć | `CLAUDE.md` → Output style; Brain: synced (adopted) |
+| 2026-12-16 | Godzina w nagłówku `output.md` z `date` w tej samej turze, nigdy szacowana | `CLAUDE.md` → Output style; Brain: synced (adopted) |
+| 2026-12-16 | `/collapse` nie pyta o plan: domyślnie „Zacznij tam, gdzie skończyliśmy” + konkretne następne kroki; plan podany przez użytkownika zapisany jego słowami. Zastępuje wiersz 2026-12-07 (pytanie z opcją None) – decyzja użytkownika | `collapse` krok 1b; Brain: synced (adopted) |
+| 2026-12-14 | Opcjonalny folder zrzutu `input/` (gitignored): wyciągnąć informacje, przydatne pliki przenieść na miejsce, resztę usunąć dopiero po potwierdzeniu, folder zostawić pusty | `CLAUDE.md` → Knowledge files, `.gitignore`; Brain: synced (adopted) |
 | 2026-12-13 | Tytuł książki: **„Książka Kucharska”** (nie „Przepiśnik”). Nazwy plików (`przepisnik.*`) bez zmian | `przepisnik.md` linia 1; Brain: no |
 | 2026-12-13 | Typografia: jednoliterowe słowa (a, i, o, u, w, z) nigdy na końcu linii – twarda spacja do następnego słowa, w całej książce | `md2tex.py` `inline()`; sprawdzenie: `pdftotext -layout` + grep linii kończących się jedną literą; Brain: synced |
 | 2026-12-13 | W tekstach użytkownika zamieniać powtórzenia na synonimy (np. „na wiele sposobów” → „na różne sposoby”), zgłaszając każdą zmianę | Brain: synced |
@@ -42,7 +49,7 @@ window closes. Newest entries go at the top of each section.
 | 2026-12-07 | Recipe book must read as written by a person: no mention of AI except the acknowledgements page (ChatGPT, Claude, forums; everything cooked; the user cooks by eye and keeps checking, so amounts vary); no marketing adjectives, "fancy/pro/supreme" labels, editor or second-person notes, em dashes | Edit `workplace/source/przepisnik.md`, then rebuild; Brain: synced |
 | 2026-12-07 | Project skills load only when Claude Code is started in `/Users/grze/Desktop/Repos/Przepisy`; elsewhere run them by reading their SKILL.md | — |
 | 2026-12-07 | Claude files (CLAUDE.md, lessons, wiki, skills) at the repo root; domain files in a subfolder; no symlink/stub workarounds | Set-up Step 2 |
-| 2026-12-07 | Session hand-over: `/collapse` writes a concept-level "Last session" summary and **asks me** for the next session's plan (the question always offers **None**); `/prime` shows both, with details only on request | The blocks at the end of §0 |
+| 2026-12-07 | Session hand-over: `/collapse` writes a concept-level "Last session" summary and the next session's plan (od 2026-12-16 bez pytania, domyślnie „zacznij tam, gdzie skończyliśmy”); `/prime` shows both, with details only on request | The blocks at the end of §0 |
 | 2026-12-07 | Skill limits and thresholds are **soft guidance**, never hard caps | Phrase thresholds as "consider when ~…" |
 | 2026-12-07 | Name wiki source pages by the **real first author**, not the raw filename | `raw_path` keeps the original filename |
 | 2026-12-07 | Ingest: cover all topics evenly by default, and create concept pages generously | Unless I say otherwise |
@@ -79,7 +86,7 @@ window closes. Newest entries go at the top of each section.
 |---|---|
 | Notes repo | `/Users/grze/Desktop/Repos/Przepisy`, origin `git@github.com:Jedrzejowsk/Przepisy.git`, branch `master`. The local SSH key signs in as **PasiekaFUW**, added as collaborator (default for user repos); push works, `master` tracks `origin/master` |
 | Env | no special rule |
-| Brain | clone at `/Users/grze/Desktop/Repos/Przepisy/Brain` (gitignored); synced at `4269386` (updated by `/prime` and `/collapse`). Clone via SSH: HTTPS reports "not found" because the repo is private |
+| Brain | clone at `/Users/grze/Desktop/Repos/Przepisy/Brain` (gitignored); synced at `29c139f` (updated by `/prime` and `/collapse`). Clone via SSH: HTTPS reports "not found" because the repo is private |
 | Recipe book PDF | `cd workplace/ksiazka && python3 md2tex.py && latexmk przepisnik.tex` (TeX Live 2025, LuaLaTeX via `latexmkrc`, A5). Page theme (frame, seigaiha waves, wind swirls) in `ksiazka/design/przepisnik-theme.sty`. Always build with `-interaction=nonstopmode` when scripted: a TeX error otherwise waits for input and hangs. The .tex is generated from `workplace/source/przepisnik.md`: edit the markdown, not the .tex |
 | Skills that can't be self-invoked | `/ingest`, `/collapse`, `/accept` have `disable-model-invocation`: only the user's typed command starts them; `/rework` and `/idea` Claude can run |
 | Clock | zegar maszyny = czas lokalny **CET** (sprawdzone 2026-12-13, `date`); nagłówki `output.md` z `date` |
@@ -93,17 +100,18 @@ window closes. Newest entries go at the top of each section.
 - Luki w treści (tylko użytkownik): curry z masłem orzechowym krok 4 (przez analogię) · marynata nocna: ilości oleju sezamowego i proszków · szakszuka: kurkuma, minuty pod przykryciem; miód z chili nietestowany · Korean stir-fry: ilość bulionu · ocet do ryżu: ilość · tort: mała wersja nieprzetestowana, zostaje?
 - Rework `workplace/rework/gulasz-meksykanski.md` (w trakcie): pytania **A** czosnek/imbir w marynacie proszek czy świeże · **B** kiedy leczo, co to „baza przypraw” · **C** ilości · **D** wynik, czas pod przykryciem. Propozycje z 2026-12-09: **1** sekcja „Wariant (indyk, leczo)” w gulaszu · **2** idea `chili-indyk-azjatycka-marynata.md` do archiwum · **3** gramy marynaty jako ilości „Marynaty nocnej” · **4** ½ gwiazdki anyżu w ryżu z goździkami · **5** `/ingest`: krok dopasowania po schemacie dania.
 - Skill `/accept`: dostosować do nowego układu (podrozdziały Sosów i Baz, linia „Sprawdzone:”, etykiety Baza/Mięso, Białko).
+- „Tajski ramen z woka” (wstawiony 2026-12-16, ilości uzupełnione tego samego dnia): brak porcji, ilości makaronu, liczby liści limonki; kiedy konbu; czy „marynata azjatycka” = Marynata nocna.
 - Idea `tost-mascarpone-miod.md`: jeszcze nie gotowana.
 - Doenjang ramen: 13 słów na drugiej stronie (użytkownik: zostawić).
 
-**Last session (2026-12-13):**
-- Przyjęte reguły z Brain (czytelne tabele 4-kolumnowe, strefa czasowa, budżety subagentów, kontrola ukończenia); konflikt formatu tabel rozstrzygnięty na rzecz Brain.
-- Redakcja książki: nowy tytuł „Książka Kucharska”, podziękowania z podpisem, nowa Instrukcja w głosie autora (schemat białko → baza → sos → dodatek → sałatka), Bazy podzielone na płynne i pasty od najpospolitszych, kolejność sosów.
-- Skład: polskie sierotki w całej książce, poprawki logiki stron poziomych (błąd z Instrukcją, łamana ramka składników, prawie pusta strona po tabeli).
-- Rosół z kurczaka przerobiony (karkasy, krótsza lista warzyw, długie gotowanie samych kości, gaza) i wstawiony przez `/rework`; pełny review książki czeka na decyzje.
+**Last session (2026-12-16):**
+- Nowy przepis z gotowania: tajski ramen z woka (indyk, bulion z kaczki, warzywa smażone na paście z bazy, dużo mleka kokosowego) wstawiony jako drugi przepis obok starego tajskiego ramenu, bo metoda i proporcje są inne.
+- Ilości i technika (warzywa oblepione bazą, smażone, nie gotowane) uzupełnione słowami użytkownika; przepis zmieszczony na jednej stronie skróceniem własnych sformułowań.
+- Przyjęte reguły z Brain: mechaniczne porównanie przy przeformatowaniu, cytowanie źródeł, godzina z `date`, `/collapse` bez pytania o plan.
 
-**Plan for next session (set by user 2026-12-13):**
-1. Przejść przez większą liczbę przepisów („następnym razem trzeba przejść przez większą ilość przepisów”).
+**Plan for next session (2026-12-16):**
+1. Zacznij tam, gdzie skończyliśmy: braki w „Tajskim ramenie z woka” (porcje, makaron, liście limonki, kiedy konbu, która marynata).
+2. Przejść przez większą liczbę przepisów (plan z 2026-12-13, nadal otwarty): decyzje 1–10 z review książki, rework gulaszu meksykańskiego (pytania A–D).
 
 ---
 
@@ -111,6 +119,8 @@ window closes. Newest entries go at the top of each section.
 - "Claude never writes an AI acknowledgment": the book's existing acknowledgements page stays as it is (user's decision).
 - Heavy-job RAM/temperature checks, GUI sample files and minimal GUI steps, virtualenv/kernelspec paths after moves, symbolic checks of source formulas: not relevant to this repo.
 - (2026-12-13) `TODO.md` (dublowałby Open items), leak guard, `changes.md` (upstream), VS Code `openRepositoryInParentFolders`: nie dotyczą tego repo.
+- (2026-12-16) Dzielone zipy z chmury (`…-1-001.zip`): nie dotyczy tego repo.
+- (2026-12-14) Izolowane czytanie wrażliwych źródeł (firewalled reading): w przepisach brak takich źródeł.
 
 # Part A: Recipes
 
@@ -142,7 +152,7 @@ window closes. Newest entries go at the top of each section.
 
 # Part B: Book build and design
 
-- Poziome strony, doprecyzowanie (2026-12-13): tytuł przepisu idzie w poziom tylko wtedy, gdy tabelę poprzedza sam podtytuł (wcześniej także ramka składników, przez co ramka rosołu łamała się między stronami). Krótki ogon po tabeli (< `SHORT_TAIL` = 600 znaków do następnego nagłówka, np. „Gaza po użyciu”) zostaje na stronie poziomej, zamiast zostawiać prawie pustą stronę pionową. Zmiana dotknęła tylko rosołu (diff `.tex`). Brain: synced (general form). **Do decyzji użytkownika:** wiersz §0 2026-12-09 mówi „tylko tabele na poziomych stronach”; ogon po tabeli to wyjątek.
+- Poziome strony, doprecyzowanie (2026-12-13): tytuł przepisu idzie w poziom tylko wtedy, gdy tabelę poprzedza sam podtytuł (wcześniej także ramka składników, przez co ramka rosołu łamała się między stronami). Krótki ogon po tabeli (< `SHORT_TAIL` = 600 znaków do następnego nagłówka, np. „Gaza po użyciu”) zostaje na stronie poziomej, zamiast zostawiać prawie pustą stronę pionową. Zmiana dotknęła tylko rosołu (diff `.tex`). Brain: synced (general form). **Do decyzji użytkownika (nadal otwarte 2026-12-16):** wiersz §0 2026-12-09 mówi „tylko tabele na poziomych stronach”; ogon po tabeli to wyjątek.
 - Luźniejsze odstępy (2026-12-13, prośba użytkownika): rozdziały bez przepisów z krótkim tekstem (`ROOMY = {"Instrukcja"}` w `md2tex.py`) mają `\medskip` po akapitach i listę `[itemsep=7pt,topsep=12pt]`; reszta książki bez zmian.
 - Orientacja nagłówka (2026-12-13): `table_first` w `md2tex.py` szukał pierwszego `## ` w całym pliku, więc rozdział bez przepisów („Instrukcja”) przechodził w poziom, gdy pierwszy przepis następnego rozdziału zaczynał się tabelą (po przesunięciu „Rosołu z kurczaka” na początek Baz). Teraz szuka tylko w obrębie rozdziału; rozdział, którego pierwszy przepis otwiera tabela (Bazy, Desery), otwiera się poziomo razem z nim, inaczej strona rozdziału zostaje z jednym zdaniem. Po każdej zmianie kolejności: lista stron poziomych (`pdfinfo` per strona). Brain: synced (general form).
 - **Style do unikania** (uzupełniać po każdym szkicu): szara, wyrównana do lewej pagina (wyglądała na przypadkową); płaski spis treści z mieszanymi poziomami; ramki i podkreślenia linków; prawie puste strony z przelanym tekstem.
