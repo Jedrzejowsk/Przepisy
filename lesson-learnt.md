@@ -9,7 +9,7 @@ window closes. Newest entries go at the top of each section.
 | Date | Correction / knowledge | Apply as |
 |---|---|---|
 | 2026-12-16 | Ten sam schemat dania, ale inna metoda i proporcje (tajski ramen z woka vs z garnka) → **drugi pełny przepis** obok starego, nie zastąpienie ani krótka sekcja „Wariant” (decyzja użytkownika). Uzupełnia wiersz 2026-12-09 (wariant → `/rework`) | Przy ingest obiadu: proponuj rework/wariant przy tych samych proporcjach, drugi przepis przy innej metodzie; Brain: no |
-| 2026-12-16 | Gdy przepis przelewa się na drugą stronę: skracać tylko własne sformułowania Claude'a (powtórzenia ramki w krokach), nigdy słowa użytkownika; zgłaszać każde skrócenie | Brain: proposed 2026-12-16 |
+| 2026-12-16 | Gdy przepis przelewa się na drugą stronę: skracać tylko własne sformułowania Claude'a (powtórzenia ramki w krokach), nigdy słowa użytkownika; zgłaszać każde skrócenie | Brain: synced |
 | 2026-12-16 | Przeformatowanie tekstu użytkownika „bez zmian”: porównać starą i nową treść mechanicznie (bez białych znaków i znaczników) przed zgłoszeniem | `CLAUDE.md` → Output style; Brain: synced (adopted) |
 | 2026-12-16 | Każde twierdzenie w książce/wiki sprawdzone w pełnym tekście źródła i zacytowane; własne pomysły oznaczone jako rozumowanie; mierzyć, co dane pozwalają zmierzyć | `CLAUDE.md` → Output style; Brain: synced (adopted) |
 | 2026-12-16 | Godzina w nagłówku `output.md` z `date` w tej samej turze, nigdy szacowana | `CLAUDE.md` → Output style; Brain: synced (adopted) |
@@ -86,7 +86,7 @@ window closes. Newest entries go at the top of each section.
 |---|---|
 | Notes repo | `/Users/grze/Desktop/Repos/Przepisy`, origin `git@github.com:Jedrzejowsk/Przepisy.git`, branch `master`. The local SSH key signs in as **PasiekaFUW**, added as collaborator (default for user repos); push works, `master` tracks `origin/master` |
 | Env | no special rule |
-| Brain | clone at `/Users/grze/Desktop/Repos/Przepisy/Brain` (gitignored); synced at `29c139f` (updated by `/prime` and `/collapse`). Clone via SSH: HTTPS reports "not found" because the repo is private |
+| Brain | clone at `/Users/grze/Desktop/Repos/Przepisy/Brain` (gitignored); synced at `df0cbe6` (updated by `/prime` and `/collapse`). Clone via SSH: HTTPS reports "not found" because the repo is private |
 | Recipe book PDF | `cd workplace/ksiazka && python3 md2tex.py && latexmk przepisnik.tex` (TeX Live 2025, LuaLaTeX via `latexmkrc`, A5). Page theme (frame, seigaiha waves, wind swirls) in `ksiazka/design/przepisnik-theme.sty`. Always build with `-interaction=nonstopmode` when scripted: a TeX error otherwise waits for input and hangs. The .tex is generated from `workplace/source/przepisnik.md`: edit the markdown, not the .tex |
 | Skills that can't be self-invoked | `/ingest`, `/collapse`, `/accept` have `disable-model-invocation`: only the user's typed command starts them; `/rework` and `/idea` Claude can run |
 | Clock | zegar maszyny = czas lokalny **CET** (sprawdzone 2026-12-13, `date`); nagłówki `output.md` z `date` |
